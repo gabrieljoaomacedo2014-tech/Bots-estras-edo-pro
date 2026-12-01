@@ -1,22 +1,36 @@
 #!/usr/bin/env bash
 # Equivalente Linux do 2_ABRIR_CAMPANHA.bat.
-# Compila a Campanha (Windows Forms) como app Windows autocontido e roda pelo Wine.
-# Limitações no Wine: o monitor de duelos (Npcap) e o botão "abrir EDOPro" não funcionam.
+#
+# A pasta Campanha/ fica igual à da main (versão Windows). Antes de compilar, este script
+# copia o código para out-linux-wine/fonte e aplica as adaptações para Linux
+# (linux/adaptar_campanha.py). Depois compila como app Windows autocontido e roda pelo Wine.
+# Quando chegar uma versão nova da Campanha, basta substituir a pasta Campanha/ e rodar de novo.
+#
+# Argumentos extras são repassados à Campanha, ex.: ./2_ABRIR_CAMPANHA.sh --self-test-v07
+# Pasta do EDOPro: detectada automaticamente, ou defina EDOPRO_DIR=/caminho/do/EDOPro.
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 SRC="$DIR/Campanha"
+ADAPTER="$DIR/../linux/adaptar_campanha.py"
 OUT="$DIR/out-linux-wine"
-EXE="$OUT/Campanha.exe"
+EXE="$OUT/app/Campanha.exe"
 
 command -v wine >/dev/null || { echo "Wine não encontrado. Instale com: sudo apt install wine"; exit 1; }
 command -v dotnet >/dev/null || { echo ".NET SDK não encontrado. Instale com: sudo apt install dotnet-sdk-10.0"; exit 1; }
+command -v python3 >/dev/null || { echo "python3 não encontrado. Instale com: sudo apt install python3"; exit 1; }
+[ -f "$ADAPTER" ] || { echo "Adaptador não encontrado: $ADAPTER"; exit 1; }
 
-# Recompila se o exe não existir ou se algum fonte for mais novo que ele.
-if [ ! -f "$EXE" ] || [ -n "$(find "$SRC" -maxdepth 1 \( -name '*.cs' -o -name '*.csproj' \) -newer "$EXE")" ]; then
+# Recompila se o exe não existir ou se o código/adaptador for mais novo que ele.
+if [ ! -f "$EXE" ] || [ -n "$(find "$SRC" "$ADAPTER" -maxdepth 1 \( -name '*.cs' -o -name '*.csproj' -o -name '*.py' \) -newer "$EXE")" ]; then
+    echo "Adaptando a Campanha para Linux..."
+    python3 "$ADAPTER" "$SRC" "$OUT/fonte"
     echo "Compilando Campanha para Windows (win-x64)..."
-    dotnet publish "$SRC/Campanha.csproj" -c Release -r win-x64 --self-contained true \
-        -p:EnableWindowsTargeting=true -o "$OUT"
+    dotnet publish "$OUT/fonte/Campanha.csproj" -c Release -r win-x64 --self-contained true \
+        -p:EnableWindowsTargeting=true -o "$OUT/app"
+    # A forja Legendary usa winsqlite3.dll (Windows 10/11), que o Wine não tem.
+    # O e_sqlite3.dll tem a mesma API; com esse nome na pasta do app, ele é usado no lugar.
+    [ -f "$OUT/app/e_sqlite3.dll" ] && cp "$OUT/app/e_sqlite3.dll" "$OUT/app/winsqlite3.dll"
 fi
 
 # Pasta do save: a Campanha (Wine) e o WindBot (Mono, nativo) precisam usar a mesma,
@@ -31,11 +45,17 @@ elif [ ! -L "$LINUX_SAVE" ]; then
     echo "Aviso: $LINUX_SAVE já existe e não é link para o save do Wine; o WindBot pode não entregar resultados."
 fi
 
+# Porta do servidor local do EDOPro (para o monitor).
+if [ -z "${EDOPRO_DIR:-}" ]; then
+    for d in "$DIR/../../EDOPro" "$DIR/../EDOPro" "$HOME/ProjectIgnis" "$HOME/EDOPro"; do
+        [ -d "$d/WindBot" ] && { EDOPRO_DIR="$d"; break; }
+    done
+fi
+PORT=$(grep -iE '^\s*serverport\s*=' "${EDOPRO_DIR:-/nonexistent}/config/system.conf" 2>/dev/null | head -1 | sed 's/.*=\s*//' | tr -dc '0-9' || true)
+PORT="${PORT:-7911}"
+
 # Monitor de duelos: no lugar do Npcap, o tcpdump captura a interface loopback num .pcap
 # que a Campanha lê (variável EDOCAMP_PCAP).
-EDO_CONF="$DIR/../../EDOPro/config/system.conf"
-PORT=$(grep -iE '^\s*serverport\s*=' "$EDO_CONF" 2>/dev/null | head -1 | sed 's/.*=\s*//' | tr -dc '0-9')
-PORT="${PORT:-7911}"
 PCAP="$WINE_SAVE/monitor.pcap"
 TCPDUMP_PID=""
 if command -v tcpdump >/dev/null; then
@@ -56,12 +76,13 @@ if command -v tcpdump >/dev/null; then
     else
         echo "tcpdump sem permissão de captura. Rode uma vez:"
         echo "  sudo setcap cap_net_raw,cap_net_admin=eip $(command -v tcpdump)"
-        kill "$TCPDUMP_PID" 2>/dev/null
+        kill "$TCPDUMP_PID" 2>/dev/null || true
     fi
 else
     echo "tcpdump não instalado (sudo apt install tcpdump); monitor de duelos desativado."
 fi
 
-# A Campanha procura economia.json/produtos.json no diretório atual.
+# A Campanha lê economia.json, produtos.json etc. do diretório atual: usamos a pasta
+# original, assim as configurações editadas no app continuam valendo entre builds.
 cd "$SRC"
 WINEDEBUG="${WINEDEBUG:--all}" wine "$EXE" "$@"
