@@ -6,7 +6,7 @@ A Campanha é um app Windows Forms. No Linux ela é compilada como app Windows e
 ## Instalação (uma vez)
 
 ```bash
-sudo apt install wine dotnet-sdk-10.0 mono-complete python3 tcpdump unrar rsync git
+sudo apt install wine dotnet-sdk-10.0 mono-complete python3 tcpdump unrar git
 sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/tcpdump   # monitor de duelos sem sudo
 git clone -b linux-version https://github.com/gabrieljoaomacedo2014-tech/Bots-estras-edo-pro.git
 ```
@@ -18,6 +18,7 @@ git clone -b linux-version https://github.com/gabrieljoaomacedo2014-tech/Bots-es
 | `2_ABRIR_CAMPANHA.bat`      | `./EDO-Campanha/2_ABRIR_CAMPANHA.sh`                |
 | `1_TESTAR_v07.bat`          | `./EDO-Campanha/2_ABRIR_CAMPANHA.sh --self-test-v07` |
 | `1_COMPILAR.bat` + `2_INSTALAR_BOTS.bat` | `./linux/atualizar-da-main.sh` (compila e instala o WindBot) |
+| `1_INSTALAR_BOTS_2004.bat`, `1_INSTALAR_2005.bat`… | `python3 linux/instalar_bots.py <pacote.rar>` |
 
 Se o EDOPro não estiver em `../EDOPro`, `~/ProjectIgnis` ou `~/EDOPro`, defina
 `EDOPRO_DIR=/caminho/do/EDOPro`.
@@ -30,9 +31,26 @@ git status            # confira o que mudou
 git add -A && git commit -m "Atualiza da main" && git push
 ```
 
-O script faz merge da `main`, extrai o `.rar` mais recente (Campanha e hotfix do motor),
-confere se as adaptações Linux ainda se aplicam, recompila o WindBot e o instala no EDOPro
-com backup.
+A `main` tem o jogo com o código normal de Windows; o script só acrescenta o suporte Linux:
+faz merge da `main`, confere se as adaptações Linux ainda se aplicam, recompila o WindBot e
+o instala no EDOPro com backup. Os bots que você já instalou são preservados: o `bots.json`
+é mesclado e decks/perfis existentes não são sobrescritos. Pacotes de bots que estiverem no
+repositório (pastas com `duelistas-ANO.json`) também são instalados.
+
+## Instalar pacotes de bots (expansões 2004, 2005, ...)
+
+Equivale aos `1_INSTALAR_*.bat`. Aceita o `.rar` ou a pasta extraída:
+
+```bash
+python3 linux/instalar_bots.py ~/Downloads/EDO-Bots-2004.rar --economia EDO-Campanha/Campanha/economia.json
+python3 linux/instalar_bots.py ~/Downloads/EDO-Campanha-Expansao-2005-hotfix03.rar
+```
+
+Feche o EDOPro antes. Se o pacote trouxer `Gerados-ANO/`, usa os decks já gerados; senão
+resolve os nomes das cartas pelo catálogo da Campanha (clique em *Carregar catálogo* antes)
+e para, sem alterar nada, se alguma carta não existir, for de depois do ano ou estiver na
+zona errada. `--economia` registra as recompensas do pacote (quando houver).
+`--so-validar` só confere. O `bots.json` ganha backup (`bots.json.preANO_*.bak`).
 
 ## Como a adaptação funciona
 

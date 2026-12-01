@@ -1,63 +1,51 @@
 #!/usr/bin/env bash
 # Traz as atualizações da main para a branch linux-version e deixa tudo pronto para Linux.
 #
+# A main tem o jogo atualizado (código Windows normal, sem .rar). Este script só acrescenta
+# o suporte Linux:
 #   1. git fetch + merge da origin/main na branch atual (linux-version).
-#   2. Se a main trouxer um .rar com a Campanha / hotfix do motor, extrai e copia o código
-#      para EDO-Campanha/ e WindBot-Modular-2003/WindBot-v04/ (sem bin/obj).
-#   3. Testa se as adaptações Linux ainda se aplicam (linux/adaptar_campanha.py).
-#   4. Recompila o WindBot com Mono e, se achar o EDOPro, instala com backup.
+#   2. Confere se as adaptações Linux da Campanha ainda se aplicam (linux/adaptar_campanha.py).
+#      A Campanha em si é adaptada e compilada pelo EDO-Campanha/2_ABRIR_CAMPANHA.sh.
+#   3. Recompila o WindBot com Mono e instala no EDOPro (com backup), preservando os bots
+#      já instalados: bots.json é MESCLADO e decks/perfis existentes não são sobrescritos.
+#   4. Instala pacotes de bots presentes no repositório (pastas com duelistas-ANO.json),
+#      pelo linux/instalar_bots.py. Bots já instalados iguais são mantidos.
 #
 # Não faz commit nem push: confira com "git status" / "git diff" e faça o commit você mesmo.
-# Requisitos: git, unrar, rsync, python3, mono (xbuild).
+# Requisitos: git, python3, mono (xbuild).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WINDBOT_SRC="$ROOT/WindBot-Modular-2003/WindBot-v04"
 
-for c in git unrar rsync python3 xbuild; do
-    command -v "$c" >/dev/null || { echo "Falta '$c'. Instale: sudo apt install git unrar rsync python3 mono-complete"; exit 1; }
+for c in git python3 xbuild; do
+    command -v "$c" >/dev/null || { echo "Falta '$c'. Instale: sudo apt install git python3 mono-complete"; exit 1; }
 done
 [ -d .git ] || { echo "Rode dentro de um clone do repositório (git clone ... -b linux-version)."; exit 1; }
-if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-    echo "Há alterações não commitadas. Faça commit ou 'git stash' antes de atualizar."; exit 1
-fi
-
-echo "== 1/4 Buscando a main"
+echo "== 1/4 Trazendo a main"
 git fetch origin
-git merge --no-edit origin/main
-
-echo "== 2/4 Procurando pacotes .rar da main"
-# O .rar mais recente adicionado ao repositório (pela data do commit).
-RAR=""
-for f in $(git ls-files '*.rar'); do
-    t=$(git log -1 --format=%ct -- "$f")
-    if [ -z "$RAR" ] || [ "$t" -gt "$RAR_T" ]; then RAR="$f"; RAR_T="$t"; fi
-done
-if [ -n "$RAR" ]; then
-    echo "Pacote: $RAR"
-    TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
-    unrar x -y -idq "$RAR" "$TMP/"
-    # Campanha: a pasta que contém Campanha/Campanha.csproj
-    CAMP=$(find "$TMP" -path '*/Campanha/Campanha.csproj' -not -path '*/bin/*' | head -1)
-    if [ -n "$CAMP" ]; then
-        CAMP_ROOT="$(dirname "$(dirname "$CAMP")")"
-        echo "  Campanha: $(basename "$CAMP_ROOT") -> EDO-Campanha/"
-        rsync -a --exclude bin --exclude obj --exclude out-linux-wine "$CAMP_ROOT/" EDO-Campanha/
-    fi
-    # Hotfix do motor: pasta Fonte/ExecutorBase com o código do WindBot
-    for EB in $(find "$TMP" -type d -path '*/Fonte/ExecutorBase' | sort); do
-        echo "  Motor: $(echo "$EB" | sed "s|$TMP/||") -> WindBot-v04/ExecutorBase/"
-        rsync -a --exclude bin --exclude obj "$EB/" "$WINDBOT_SRC/ExecutorBase/"
-    done
-else
-    echo "Nenhum .rar encontrado (a main deve ter o código direto; o merge já trouxe)."
+# Alterações locais (ex.: economia.json editado no app) são guardadas e reaplicadas depois.
+GUARDOU=0
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+    echo "Guardando alterações locais:"; git status --short --untracked-files=no
+    git stash push -q -m "atualizar-da-main $(date +%F_%T)" && GUARDOU=1
+fi
+if ! git merge --no-edit origin/main; then
+    echo "Conflito no merge com a main. Resolva os arquivos marcados e rode 'git commit'."
+    [ "$GUARDOU" = 1 ] && echo "Suas alterações locais estão guardadas: recupere com 'git stash pop'."
+    exit 1
+fi
+if [ "$GUARDOU" = 1 ] && ! git stash pop -q; then
+    echo "A main mudou os mesmos arquivos que você alterou localmente (veja 'git status')."
+    echo "Resolva os conflitos; sua versão continua guardada em 'git stash list'."
+    exit 1
 fi
 
-echo "== 3/4 Testando as adaptações Linux"
+echo "== 2/4 Conferindo as adaptações Linux da Campanha"
 python3 linux/adaptar_campanha.py EDO-Campanha/Campanha EDO-Campanha/out-linux-wine/fonte
 
-echo "== 4/4 Compilando o WindBot (Mono)"
+echo "== 3/4 Compilando o WindBot (Mono)"
 LOG="$(cd "$WINDBOT_SRC" && xbuild /p:Configuration=Release /p:TargetFrameworkVersion=v4.5 WindBot.csproj 2>&1 || true)"
 if ! grep -q " 0 Error(s)" <<<"$LOG"; then
     grep -E "error" <<<"$LOG" | head -20
@@ -69,14 +57,38 @@ if [ -z "$EDOPRO_DIR" ]; then
         [ -d "$d/WindBot" ] && { EDOPRO_DIR="$(cd "$d" && pwd)"; break; }
     done
 fi
-if [ -n "$EDOPRO_DIR" ]; then
-    BK="$EDOPRO_DIR/WindBot.bak-$(date +%Y%m%d-%H%M%S)"
-    cp -r "$EDOPRO_DIR/WindBot" "$BK"
-    cp -r "$WINDBOT_SRC/bin/Release/." "$EDOPRO_DIR/WindBot/"
-    echo "WindBot instalado em $EDOPRO_DIR/WindBot (backup: $BK)"
-else
-    echo "EDOPro não encontrado; defina EDOPRO_DIR=/caminho/EDOPro para instalar o WindBot."
+if [ -z "$EDOPRO_DIR" ]; then
+    echo "EDOPro não encontrado; defina EDOPRO_DIR=/caminho/EDOPro para instalar."; exit 0
 fi
+if pgrep -x EDOPro >/dev/null; then echo "Feche o EDOPro e rode de novo."; exit 1; fi
+DEST="$EDOPRO_DIR/WindBot"
+BK="$EDOPRO_DIR/WindBot.bak-$(date +%Y%m%d-%H%M%S)"
+cp -r "$DEST" "$BK"
+NEW="$WINDBOT_SRC/bin/Release"
+# Binários e configurações do programa: substitui.
+find "$NEW" -maxdepth 1 -type f ! -name bots.json -exec cp {} "$DEST/" \;
+# Decks, perfis e falas: só acrescenta o que falta (não apaga nem troca o que você instalou).
+for sub in Decks CampaignProfiles Dialogs; do
+    [ -d "$NEW/$sub" ] && cp -r --update=none "$NEW/$sub/." "$DEST/$sub/"
+done
+# bots.json: acrescenta registros novos do repositório, mantendo os já instalados.
+python3 - "$NEW/bots.json" "$DEST/bots.json" <<'EOF'
+import json, sys
+novo, atual = (json.load(open(p, encoding="utf-8-sig")) for p in sys.argv[1:3])
+decks = {b["deck"] for b in atual}
+add = [b for b in novo if b["deck"] not in decks]
+json.dump(atual + add, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=4)
+print(f"bots.json: {len(atual)} mantidos, {len(add)} novos do repositório")
+EOF
+echo "WindBot instalado em $DEST (backup: $BK)"
+
+echo "== 4/4 Pacotes de bots no repositório"
+achou=0
+while IFS= read -r m; do
+    achou=1
+    python3 linux/instalar_bots.py "$(dirname "$m")" --edopro "$EDOPRO_DIR" -s || echo "  (pacote $(dirname "$m") não instalado; veja o erro acima)"
+done < <(git ls-files '*duelistas-*.json')
+[ "$achou" = 1 ] || echo "Nenhum pacote duelistas-ANO.json no repositório."
 
 echo
 echo "Pronto. Abra a Campanha com: ./EDO-Campanha/2_ABRIR_CAMPANHA.sh"
