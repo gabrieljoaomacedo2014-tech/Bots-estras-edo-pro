@@ -32,7 +32,32 @@ internal sealed class LocalDuelMonitor : IDisposable {
     [DllImport(Lib,CallingConvention=CallingConvention.Cdecl)] static extern void pcap_close(IntPtr p);
     [DllImport(Lib,CallingConvention=CallingConvention.Cdecl)] static extern IntPtr pcap_geterr(IntPtr p);
     static string Err(IntPtr p)=>Marshal.PtrToStringAnsi(pcap_geterr(p))??"erro de captura";
-    void Run(){IntPtr p=IntPtr.Zero;try{
+    // Linux/Wine: Npcap não existe. O script 2_ABRIR_CAMPANHA.sh roda tcpdump no Linux gravando um .pcap
+    // e passa o caminho em EDOCAMP_PCAP; aqui lemos esse arquivo enquanto ele cresce.
+    void Run(){string? pcapFile=Environment.GetEnvironmentVariable("EDOCAMP_PCAP");
+        if(!string.IsNullOrEmpty(pcapFile)){RunFromFile(pcapFile);return;}
+        RunNpcap();}
+    void RunFromFile(string path){try{
+        long startSec=DateTimeOffset.UtcNow.ToUnixTimeSeconds()-1; // ignora pacotes antigos do arquivo
+        if(!File.Exists(path))throw new Exception("Captura tcpdump não encontrada. Abra a campanha pelo 2_ABRIR_CAMPANHA.sh.");
+        using var fs=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete);
+        var head=new byte[24]; if(!ReadExactly(fs,head))return;
+        uint magic=BinaryPrimitives.ReadUInt32LittleEndian(head);
+        if(magic!=0xa1b2c3d4&&magic!=0xa1b23c4d)throw new Exception("Arquivo de captura inválido.");
+        int link=(int)BinaryPrimitives.ReadUInt32LittleEndian(head.AsSpan(20)); if(link!=0&&link!=1&&link!=108)throw new Exception("Formato loopback não suportado: "+link);
+        var observer=new ProtocolObserver(Port,e=>Events.Enqueue(e)); Events.Enqueue(new("ready",Message:$"Monitor local ativo (tcpdump) • porta {Port}."));
+        var rec=new byte[16];
+        while(!stop.IsCancellationRequested){
+            if(!ReadExactly(fs,rec))return;
+            long sec=BinaryPrimitives.ReadUInt32LittleEndian(rec); int len=(int)BinaryPrimitives.ReadUInt32LittleEndian(rec.AsSpan(8));
+            if(len<0||len>262144)throw new Exception("Captura corrompida.");
+            var bytes=new byte[len]; if(!ReadExactly(fs,bytes))return;
+            if(sec>=startSec&&len<=65535)observer.Packet(bytes,link);}
+    }catch(Exception ex){if(!stop.IsCancellationRequested)Events.Enqueue(new("error",Message:ex.Message));}}
+    // Lê n bytes, esperando o tcpdump escrever mais quando chega ao fim do arquivo.
+    bool ReadExactly(FileStream fs,byte[] buf){int got=0;while(got<buf.Length){if(stop.IsCancellationRequested)return false;
+        int n=fs.Read(buf,got,buf.Length-got);if(n==0){Thread.Sleep(50);continue;}got+=n;}return true;}
+    void RunNpcap(){IntPtr p=IntPtr.Zero;try{
         var err=new StringBuilder(256); p=pcap_open_live(@"\Device\NPF_Loopback",65535,0,100,err);
         if(p==IntPtr.Zero)throw new Exception("Npcap loopback: "+err);
         int link=pcap_datalink(p); if(link!=0&&link!=1&&link!=108)throw new Exception("Formato loopback não suportado: "+link);

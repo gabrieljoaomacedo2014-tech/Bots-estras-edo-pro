@@ -274,13 +274,13 @@ public class Campaign : Form {
         // Never overwrite a player's edited deck. The alternative filename is also checked.
         for(int i=0;File.Exists(file);i++){if(File.ReadAllLines(file).SequenceEqual(lines))return;file=Path.Combine(dir,$"Campanha - Yugi 2002 (original {i+1}).ydk");}
         File.WriteAllLines(file,lines,new UTF8Encoding(false));}
-    string? FindEdoExe(){if(!Directory.Exists(state.Edo))return null;foreach(var name in new[]{"EDOPro.exe","ygoprodll.exe","ygopro.exe"}){string p=Path.Combine(state.Edo,name);if(File.Exists(p))return p;}return null;}
+    string? FindEdoExe(){if(!Directory.Exists(state.Edo))return null;foreach(var name in new[]{"EDOPro.exe","ygoprodll.exe","ygopro.exe","EDOPro"}){string p=Path.Combine(state.Edo,name);if(File.Exists(p))return p;}return null;}
     void LaunchEdo(){if(loading)return;IdleToken();if(FindEdoExe()==null){if(state.Pending!="")throw new Exception("Caminho do EDOPro inválido. Cancele o duelo pendente e selecione a pasta correta.");ChooseFolder();}
         string exe=FindEdoExe()??throw new Exception("Selecione a raiz que contém EDOPro.exe e WindBot.");
         string processName=Path.GetFileNameWithoutExtension(exe);var running=System.Diagnostics.Process.GetProcessesByName(processName);bool already=running.Length>0;foreach(var proc in running)proc.Dispose();
         if(already){status.Text="EDOPro já aberto. Se as listas foram atualizadas, feche e abra novamente antes do próximo duelo.";return;}
         if(pool.Count>0)Export();ExportStarterDeck();
-        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe){WorkingDirectory=state.Edo,UseShellExecute=true});
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe){WorkingDirectory=state.Edo,UseShellExecute=exe.EndsWith(".exe",StringComparison.OrdinalIgnoreCase)});
         status.Text="EDOPro aberto. Escolha o deck no jogo; validação automática na sala local. Main Deck: 20–60.";}
     int MonitorPort(){
         string custom=Path.Combine(Path.GetDirectoryName(configPath)!,"monitor.json");
