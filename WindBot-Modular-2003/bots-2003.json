@@ -1,0 +1,152 @@
+[
+  {
+    "name": "[2003] Gravekeeper — Necrovalley",
+    "deck": "CMP_2003_01_Gravekeeper",
+    "difficulty": 3,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Archfiend — Xadrez demoníaco",
+    "deck": "CMP_2003_02_Archfiend",
+    "difficulty": 3,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Amazoness — Mai Valentine",
+    "deck": "CMP_2003_03_Amazoness",
+    "difficulty": 3,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Zumbis — Vampire Lord",
+    "deck": "CMP_2003_04_Zumbis",
+    "difficulty": 3,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Guerreiros — Espadas e aço",
+    "deck": "CMP_2003_05_Guerreiros",
+    "difficulty": 2,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Hand Control — Yata-Garasu",
+    "deck": "CMP_2003_06_Hand_Control",
+    "difficulty": 5,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Pegasus — Toon clássico",
+    "deck": "CMP_2003_07_Pegasus_Toon",
+    "difficulty": 3,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Yugi — Ritual do Caos (adaptação TCG)",
+    "deck": "CMP_2003_08_Yugi_Ritual_do_Caos_TCG",
+    "difficulty": 3,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Bandit Keith — Barrel Dragon",
+    "deck": "CMP_2003_09_Bandit_Keith_Barrel_Dragon",
+    "difficulty": 3,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Yugi — Dark Magician",
+    "deck": "CMP_2003_10_Yugi_Dark_Magician",
+    "difficulty": 3,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Kaiba — Blue-Eyes White Dragon",
+    "deck": "CMP_2003_11_Kaiba_Blue_Eyes",
+    "difficulty": 4,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Pegasus — Relinquished",
+    "deck": "CMP_2003_12_Pegasus_Relinquished",
+    "difficulty": 4,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Weevil — Insetos / Great Moth",
+    "deck": "CMP_2003_13_Weevil_Insetos",
+    "difficulty": 2,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Mai — Harpie Lady",
+    "deck": "CMP_2003_14_Mai_Harpia",
+    "difficulty": 2,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "[2003] Mako — Umi / A Legendary Ocean",
+    "deck": "CMP_2003_15_Mako_Umi",
+    "difficulty": 2,
+    "masterRules": [
+      3,
+      4,
+      5
+    ]
+  }
+]

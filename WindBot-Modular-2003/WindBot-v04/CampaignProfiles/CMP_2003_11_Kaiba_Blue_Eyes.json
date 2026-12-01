@@ -1,0 +1,36 @@
+{
+  "Id": "CMP_2003_11_Kaiba_Blue_Eyes",
+  "Name": "Kaiba — Blue-Eyes White Dragon",
+  "Strategy": "Lord of D. + Flute invoca até dois Dragões da mão. Paladin of White Dragon pode se tributar para invocar Blue-Eyes da mão ou Deck, mas esse Blue-Eyes não ataca no turno. Luster/Spear Dragon garantem pressão sem depender do chefe.",
+  "Difficulty": 4,
+  "Reward": 200,
+  "InsectRace": false,
+  "GoSecond": false,
+  "Starters": [
+    17985575,
+    31553716,
+    11091375,
+    23401839,
+    57617178
+  ],
+  "SetMonsters": [],
+  "Bosses": [
+    89631139,
+    73398797
+  ],
+  "Search": [
+    73398797,
+    9786492,
+    89631139,
+    17985575
+  ],
+  "Setup": [
+    43973174,
+    9786492
+  ],
+  "Hold": [
+    80163754,
+    12607053,
+    4206964
+  ]
+}

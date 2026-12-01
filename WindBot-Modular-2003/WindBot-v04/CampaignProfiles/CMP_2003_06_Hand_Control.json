@@ -1,0 +1,34 @@
+{
+  "Id": "CMP_2003_06_Hand_Control",
+  "Name": "Hand Control — Yata-Garasu",
+  "Strategy": "Remova cartas da mão com Duo, Confiscation, Sentry e ataques de Don Zaloog/White Magical Hat. Quando a mão e o campo oponentes estiverem vazios, Yata-Garasu pode bloquear a compra. Não exponha Yata contra monstros; guarde a invocação normal para o momento certo.",
+  "Difficulty": 5,
+  "Reward": 300,
+  "InsectRace": false,
+  "GoSecond": true,
+  "Starters": [
+    76922029,
+    88240808,
+    15150365
+  ],
+  "SetMonsters": [
+    23205979
+  ],
+  "Bosses": [
+    18036057
+  ],
+  "Search": [
+    76922029,
+    3078576,
+    44763025
+  ],
+  "Setup": [
+    55144522,
+    44763025,
+    17375316,
+    42829885,
+    79571449,
+    88279736
+  ],
+  "Hold": []
+}

@@ -1,0 +1,36 @@
+{
+  "Id": "CMP_2003_12_Pegasus_Relinquished",
+  "Name": "Pegasus — Relinquished",
+  "Strategy": "Busque Relinquished com Senju e Black Illusion Ritual com Sonic Bird; qualquer monstro apropriado serve como tributo. Absorva oponente com Relinquished. Funda Relinquished e Thousand-Eyes Idol em Thousand-Eyes Restrict, que paralisa os outros ataques e mudanças de posição.",
+  "Difficulty": 4,
+  "Reward": 200,
+  "InsectRace": false,
+  "GoSecond": false,
+  "Starters": [
+    23401839,
+    57617178,
+    83011277
+  ],
+  "SetMonsters": [
+    26202165,
+    78010363
+  ],
+  "Bosses": [
+    64631466,
+    63519819
+  ],
+  "Search": [
+    64631466,
+    41426869,
+    27125110
+  ],
+  "Setup": [
+    41426869,
+    24094653,
+    33550694
+  ],
+  "Hold": [
+    12607053,
+    14087893
+  ]
+}

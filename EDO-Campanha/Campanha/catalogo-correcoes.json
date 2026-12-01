@@ -1,0 +1,18 @@
+[
+  {
+    "Region": "tcg",
+    "Date": "2002-03-29",
+    "Card": {
+      "Id": 4031928,
+      "Name": "Change of Heart",
+      "Type": "Spell Card",
+      "Arts": [
+        4031928
+      ],
+      "Sets": [
+        "Starter Deck: Yugi",
+        "Metal Raiders"
+      ]
+    }
+  }
+]

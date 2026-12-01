@@ -1,0 +1,343 @@
+﻿EDO CAMPANHA | REINO DOS DUELISTAS E ARQUÉTIPOS DE 2003
+
+15 decks TCG até 31/12/2003 + 1 bônus OCG. Listas personalizadas, não são decks de torneio históricos.
+Use a lista Campanha - Era 2003 e configuração de Main Deck 20–60.
+Não substitua WindBot nem bots.json. Os decks são receitas para testar; ainda não têm novos executores específicos.
+Os valores de recompensa abaixo são sugestões, não configurações aplicadas automaticamente.
+
+01_Gravekeeper_2003 | Gravekeeper — Necrovalley
+Main: 24 / Extra: 0 | Dificuldade sugerida: 3/5 | Recompensa sugerida: 150 moedas
+MAIN
+  3x Gravekeeper's Spy [24317029] (PGD)
+  2x Gravekeeper's Guard [37101832] (PGD)
+  3x Gravekeeper's Spear Soldier [63695531] (PGD)
+  2x Gravekeeper's Assailant [25262697] (PGD)
+  1x Gravekeeper's Chief [62473983] (PGD)
+  1x Gravekeeper's Curse [50712728] (PGD)
+  1x Gravekeeper's Cannonholder [99877698] (PGD)
+  3x Necrovalley [47355498] (PGD)
+  2x Rite of Spirit [30450531] (PGD)
+  1x Royal Tribute [72405967] (PGD)
+  1x Terraforming [73628505] (PGD)
+  1x Book of Moon [14087893] (PGD)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Sakuretsu Armor [56120475] (DCR)
+  1x Bottomless Trap Hole [29401950] (LOD)
+Estratégia: Ative Necrovalley; coloque Spy em defesa para recrutar, use Guard para devolver monstros e Spear Soldier para dano perfurante. Rite of Spirit permite reviver sob Necrovalley. Royal Tribute pode prejudicar a própria mão; use quando favorável.
+
+02_Archfiend_2003 | Archfiend — Xadrez demoníaco
+Main: 24 / Extra: 0 | Dificuldade sugerida: 3/5 | Recompensa sugerida: 150 moedas
+MAIN
+  2x Terrorking Archfiend [35975813] (DCR)
+  2x Shadowknight Archfiend [09603356] (DCR)
+  2x Infernalqueen Archfiend [08581705] (DCR)
+  2x Desrook Archfiend [72192100] (DCR)
+  1x Darkbishop Archfiend [33798491] (DCR)
+  2x Vilepawn Archfiend [73219648] (DCR)
+  1x Skull Archfiend of Lightning [61370518] (DCR)
+  2x Archfiend Soldier [49881766] (DCR)
+  3x Pandemonium [94585852] (DCR)
+  1x Giant Orc [73698349] (MFC)
+  2x Fissure [66788016] (LOB)
+  1x Monster Reborn [83764718] (LOB)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Sakuretsu Armor [56120475] (DCR)
+  1x Waboku [12607053] (SDY)
+Estratégia: Pandemonium evita os pagamentos de manutenção e busca um Archfiend de nível inferior quando um é destruído fora de batalha e enviado ao cemitério. Abra com Archfiend Soldier ou Vilepawn; estabeleça Terrorking com outro Archfiend em campo e preserve Desrook para ressuscitá-lo. Skull Archfiend é o finalizador.
+
+03_Amazoness_2003 | Amazoness — Mai Valentine
+Main: 23 / Extra: 0 | Dificuldade sugerida: 3/5 | Recompensa sugerida: 150 moedas
+MAIN
+  3x Amazoness Paladin [47480070] (MFC)
+  3x Amazoness Swords Woman [94004268] (MFC)
+  2x Amazoness Fighter [55821894] (MFC)
+  2x Amazoness Tiger [10979723] (MFC)
+  1x Amazoness Blowpiper [73574678] (MFC)
+  2x Amazoness Archers [67987611] (MFC)
+  1x Amazoness Spellcaster [81325903] (MFC)
+  1x Reinforcement of the Army [32807846] (LOD)
+  1x The Warrior Returning Alive [95281259] (LOD)
+  2x Rush Recklessly [70046172] (MRL)
+  2x Sakuretsu Armor [56120475] (DCR)
+  1x Fissure [66788016] (LOB)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Waboku [12607053] (SDY)
+Estratégia: Paladin ganha força com Amazonas; Tiger direciona ataques para si. Swords Woman transfere ao oponente o dano de batalha que você sofreria. Use Archers contra múltiplos atacantes e Spellcaster para explorar monstros adversários com ATK elevado.
+
+04_Zumbis_2003 | Zumbis — Vampire Lord
+Main: 24 / Extra: 0 | Dificuldade sugerida: 3/5 | Recompensa sugerida: 150 moedas
+MAIN
+  2x Vampire Lord [53839837] (DCR)
+  3x Pyramid Turtle [77044671] (PGD)
+  2x Spirit Reaper [23205979] (PGD)
+  2x Patrician of Darkness [19153634] (LOD)
+  2x Master Kyonshee [24530661] (PGD)
+  1x Giant Axe Mummy [78266168] (PGD)
+  2x Dragon Zombie [66672569] (MRD)
+  2x Book of Life [02204140] (PGD)
+  1x Call of the Haunted [97077563] (PSV)
+  1x Monster Reborn [83764718] (LOB)
+  1x Creature Swap [31036355] (LOD)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Fissure [66788016] (LOB)
+  2x Sakuretsu Armor [56120475] (DCR)
+  1x Waboku [12607053] (SDY)
+Estratégia: Pyramid Turtle recruta Vampire Lord ou Patrician of Darkness; Book of Life recicla Zumbis e remove uma carta-monstro do cemitério inimigo. Creature Swap pode entregar Turtle ao oponente e ativar seu efeito quando destruída em batalha.
+
+05_Guerreiros_2003 | Guerreiros — Espadas e aço
+Main: 24 / Extra: 0 | Dificuldade sugerida: 2/5 | Recompensa sugerida: 100 moedas
+MAIN
+  3x Marauding Captain [02460565] (LOD)
+  2x Gearfried the Iron Knight [00423705] (PSV)
+  2x Goblin Attack Force [78658564] (PSV)
+  2x D.D. Warrior Lady [07572887] (DCR)
+  2x Exiled Force [74131780] (LOD)
+  1x Freed the Matchless General [49681811] (LOD)
+  2x Hayabusa Knight [21015833] (PSV)
+  1x Zombyra the Dark [88472456] (LON)
+  2x Reinforcement of the Army [32807846] (LOD)
+  2x The Warrior Returning Alive [95281259] (LOD)
+  1x Rush Recklessly [70046172] (MRL)
+  1x Fissure [66788016] (LOB)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Sakuretsu Armor [56120475] (DCR)
+  1x Bottomless Trap Hole [29401950] (LOD)
+Estratégia: Marauding Captain estende o campo e protege outros Guerreiros. ROTA busca o guerreiro apropriado; Exiled Force e D.D. Warrior Lady removem ameaças. Use Hayabusa para dois ataques e Rush Recklessly para ganhar combates.
+
+06_Hand_Control_2003 | Hand Control — Yata-Garasu
+Main: 24 / Extra: 0 | Dificuldade sugerida: 5/5 | Recompensa sugerida: 300 moedas
+MAIN
+  1x Yata-Garasu [03078576] (LOD)
+  3x Don Zaloog [76922029] (PGD)
+  2x White Magical Hat [15150365] (MRD)
+  2x Spirit Reaper [23205979] (PGD)
+  1x Sangan [26202165] (MRD)
+  1x Witch of the Black Forest [78010363] (MRD)
+  2x Kycoo the Ghost Destroyer [88240808] (LON)
+  1x Airknight Parshath [18036057] (LOD)
+  1x Delinquent Duo [44763025] (MRL)
+  1x Confiscation [17375316] (MRL)
+  1x The Forceful Sentry [42829885] (MRL)
+  2x Robbin' Goblin [88279736] (MRD)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  2x Fissure [66788016] (LOB)
+  1x Pot of Greed [55144522] (LOB)
+  1x Graceful Charity [79571449] (SDP)
+  1x Raigeki [12580477] (LOB)
+Estratégia: Remova cartas da mão com Duo, Confiscation, Sentry e ataques de Don Zaloog/White Magical Hat. Quando a mão e o campo oponentes estiverem vazios, Yata-Garasu pode bloquear a compra. Não exponha Yata contra monstros; guarde a invocação normal para o momento certo.
+
+07_Pegasus_Toon_2003 | Pegasus — Toon clássico
+Main: 24 / Extra: 0 | Dificuldade sugerida: 3/5 | Recompensa sugerida: 150 moedas
+MAIN
+  3x Toon World [15259703] (MRL)
+  3x Toon Mermaid [65458948] (MRL)
+  2x Toon Summoned Skull [91842653] (MRL)
+  1x Manga Ryu-Ran [38369349] (MRL)
+  1x Blue-Eyes Toon Dragon [53183600] (MRL)
+  2x Toon Alligator [59383041] (SDP)
+  1x Saggi the Dark Clown [66602787] (MRD)
+  2x Giant Germ [95178994] (MRL)
+  2x Nimble Momonga [22567609] (MRL)
+  1x Mystic Tomato [83011277] (MRL)
+  1x Sangan [26202165] (MRD)
+  2x Waboku [12607053] (SDY)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Giant Trunade [42703248] (MRL)
+  1x Solemn Judgment [41420027] (MRD)
+Estratégia: Estabeleça Toon World; Mermaid é um corpo para tributar por Toon Summoned Skull ou Blue-Eyes Toon Dragon. Preserve LP para custos de ataque e proteção do campo. Toons clássicos têm atraso de ataque; use monstros comuns para se defender. Não inclui Toon Table of Contents (TCG posterior).
+
+08_Yugi_Ritual_do_Caos_TCG_2003 | Yugi — Ritual do Caos (adaptação TCG)
+Main: 24 / Extra: 0 | Dificuldade sugerida: 3/5 | Recompensa sugerida: 150 moedas
+MAIN
+  2x Dark Magician [46986414] (LOB)
+  2x Skilled Dark Magician [73752131] (MFC)
+  3x Senju of the Thousand Hands [23401839] (MRL)
+  3x Sonic Bird [57617178] (MRL)
+  1x Magician of Faith [31560081] (MRD)
+  2x Dark Master - Zorc [97642679] (DCR)
+  2x Contract with the Dark Master [96420087] (DCR)
+  2x Apprentice Magician [09156135] (MFC)
+  1x Old Vindictive Magician [45141844] (MFC)
+  1x Monster Reborn [83764718] (LOB)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Book of Moon [14087893] (PGD)
+  1x Swords of Revealing Light [72302403] (LOB)
+  1x Waboku [12607053] (SDY)
+  1x Sakuretsu Armor [56120475] (DCR)
+Estratégia: Versão compatível com TCG: Zorc substitui Magician of Black Chaos, que só saiu no TCG em 2007. Senju busca o ritual e Sonic Bird busca a magia; Skilled Dark Magician invoca Dark Magician com contadores. Zorc destrói monstros dependendo do dado, inclusive seus próprios em caso de 6.
+
+09_Bandit_Keith_Barrel_Dragon_2003 | Bandit Keith — Barrel Dragon
+Main: 24 / Extra: 0 | Dificuldade sugerida: 3/5 | Recompensa sugerida: 150 moedas
+MAIN
+  2x Barrel Dragon [81480460] (MRD)
+  1x Launcher Spider [87322377] (MRD)
+  2x Mechanicalchaser [07359741] (TP1)
+  2x X-Head Cannon [62651957] (MFC)
+  2x Cannon Soldier [11384280] (MRD)
+  1x Jinzo [77585513] (PSV)
+  2x Roulette Barrel [46303688] (MFC)
+  2x 7 Completed [86198326] (PSV)
+  2x Second Coin Toss [36562627] (LOD)
+  1x Limiter Removal [23171610] (PSV)
+  1x Heavy Storm [19613556] (MRD)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  2x Fissure [66788016] (LOB)
+  2x Trap Hole [04206964] (LOB)
+  1x Sakuretsu Armor [56120475] (DCR)
+Estratégia: Pressione com Máquinas de nível 4 e preserve dois tributos para Barrel Dragon. Second Coin Toss oferece nova tentativa para efeitos de moeda. Limiter Removal pode finalizar, mas destrói as Máquinas na End Phase; Jinzo desliga também suas armadilhas.
+
+10_Yugi_Dark_Magician_2003 | Yugi — Dark Magician
+Main: 24 / Extra: 1 | Dificuldade sugerida: 3/5 | Recompensa sugerida: 150 moedas
+MAIN
+  2x Dark Magician [46986414] (LOB)
+  1x Dark Magician Girl [38033121] (MFC)
+  3x Skilled Dark Magician [73752131] (MFC)
+  2x Apprentice Magician [09156135] (MFC)
+  2x Old Vindictive Magician [45141844] (MFC)
+  1x Breaker the Magical Warrior [71413901] (MFC)
+  1x Buster Blader [78193831] (PSV)
+  1x Skilled White Magician [46363422] (MFC)
+  1x Mystical Elf [15025844] (LOB)
+  2x Polymerization [24094653] (LOB)
+  1x Emblem of Dragon Destroyer [06390406] (MFC)
+  1x Book of Secret Arts [91595718] (LOB)
+  1x Monster Reborn [83764718] (LOB)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Thousand Knives [63391643] (PCY)
+  1x Magic Cylinder [62279055] (LON)
+  1x Waboku [12607053] (SDY)
+  1x Spellbinding Circle [18807108] (MRL)
+EXTRA
+  1x Dark Paladin [98502113] (MFC)
+Estratégia: Skilled Dark Magician acumula três contadores com magias; Apprentice recruta Old Vindictive em defesa. Emblem busca Buster Blader, e Polymerization funde-o com Dark Magician para Dark Paladin. Thousand Knives remove monstro quando Dark Magician está em campo.
+
+11_Kaiba_Blue_Eyes_2003 | Kaiba — Blue-Eyes White Dragon
+Main: 24 / Extra: 0 | Dificuldade sugerida: 4/5 | Recompensa sugerida: 200 moedas
+MAIN
+  3x Blue-Eyes White Dragon [89631139] (LOB)
+  2x Lord of D. [17985575] (SDK)
+  2x The Flute of Summoning Dragon [43973174] (SDK)
+  2x Luster Dragon [11091375] (MFC)
+  2x Spear Dragon [31553716] (LOD)
+  2x Paladin of White Dragon [73398797] (MFC)
+  2x White Dragon Ritual [09786492] (MFC)
+  1x Senju of the Thousand Hands [23401839] (MRL)
+  1x Sonic Bird [57617178] (MRL)
+  1x Dragon's Rage [54178050] (LOD)
+  1x Stamping Destruction [81385346] (LOD)
+  1x Monster Reborn [83764718] (LOB)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Burst Breath [80163754] (LOD)
+  1x Waboku [12607053] (SDY)
+  1x Trap Hole [04206964] (LOB)
+Estratégia: Lord of D. + Flute invoca até dois Dragões da mão. Paladin of White Dragon pode se tributar para invocar Blue-Eyes da mão ou Deck, mas esse Blue-Eyes não ataca no turno. Luster/Spear Dragon garantem pressão sem depender do chefe.
+
+12_Pegasus_Relinquished_2003 | Pegasus — Relinquished
+Main: 25 / Extra: 2 | Dificuldade sugerida: 4/5 | Recompensa sugerida: 200 moedas
+MAIN
+  3x Relinquished [64631466] (MRL)
+  3x Black Illusion Ritual [41426869] (MRL)
+  2x Thousand-Eyes Idol [27125110] (PSV)
+  3x Senju of the Thousand Hands [23401839] (MRL)
+  3x Sonic Bird [57617178] (MRL)
+  2x Mystic Tomato [83011277] (MRL)
+  1x Sangan [26202165] (MRD)
+  1x Witch of the Black Forest [78010363] (MRD)
+  2x Polymerization [24094653] (LOB)
+  1x Fusion Gate [33550694] (LON)
+  1x Monster Reborn [83764718] (LOB)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Waboku [12607053] (SDY)
+  1x Book of Moon [14087893] (PGD)
+EXTRA
+  2x Thousand-Eyes Restrict [63519819] (PSV)
+Estratégia: Busque Relinquished com Senju e Black Illusion Ritual com Sonic Bird; qualquer monstro apropriado serve como tributo. Absorva oponente com Relinquished. Funda Relinquished e Thousand-Eyes Idol em Thousand-Eyes Restrict, que paralisa os outros ataques e mudanças de posição.
+
+13_Weevil_Insetos_2003 | Weevil — Insetos / Great Moth
+Main: 26 / Extra: 0 | Dificuldade sugerida: 2/5 | Recompensa sugerida: 100 moedas
+MAIN
+  3x Flying Kamakiri #1 [84834865] (MRL)
+  2x Man-Eater Bug [54652250] (LOB)
+  2x 4-Starred Ladybug of Doom [83994646] (PSV)
+  2x Arsenal Bug [42364374] (PGD)
+  1x Gokibore [15367030] (MRD)
+  2x Swarm of Scarabs [15383415] (PGD)
+  1x Swarm of Locusts [41872150] (PGD)
+  1x Great Moth [14141448] (MRD)
+  1x Perfectly Ultimate Great Moth [48579379] (TSC)
+  2x Petit Moth [58192742] (MRD)
+  2x Cocoon of Evolution [40240595] (MRD)
+  1x Insect Barrier [23615409] (PSV)
+  1x DNA Surgery [74701381] (PSV)
+  1x Forest [87430998] (LOB)
+  1x Fissure [66788016] (LOB)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  2x Waboku [12607053] (SDY)
+Estratégia: Kamakiri recruta outra cópia de si mesmo; Scarabs e Locusts removem cartas. DNA Surgery declarando Inseto com Insect Barrier pode impedir ataques inimigos. Equipe Cocoon em Petit Moth e proteja-o por quatro turnos para Great Moth ou seis para Perfectly Ultimate Great Moth.
+
+14_Mai_Harpia_2003 | Mai — Harpie Lady
+Main: 25 / Extra: 0 | Dificuldade sugerida: 2/5 | Recompensa sugerida: 100 moedas
+MAIN
+  3x Harpie Lady [76812113] (MRD)
+  2x Harpie Lady Sisters [12206212] (MRD)
+  3x Birdface [45547649] (PGD)
+  1x Harpie's Pet Dragon [52040216] (FMR)
+  2x Flying Kamakiri #1 [84834865] (MRL)
+  2x Sonic Duck [84696266] (MFC)
+  1x Garuda the Wind Spirit [12800777] (LON)
+  3x Elegant Egotist [90219263] (MRD)
+  2x Malevolent Nuzzler [99597615] (MRL)
+  1x Harpie's Feather Duster [18144506] (SDD)
+  1x Mountain [50913601] (LOB)
+  1x Rush Recklessly [70046172] (MRL)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Waboku [12607053] (SDY)
+  1x Sakuretsu Armor [56120475] (DCR)
+Estratégia: Birdface busca Harpie Lady quando destruído em batalha; Elegant Egotist invoca Harpie Lady ou Sisters. Pet Dragon ganha ATK/DEF por Harpie Lady em campo. Mountain, Malevolent Nuzzler e Rush Recklessly ajudam nas batalhas; guarde Feather Duster para campo adversário carregado.
+
+15_Mako_Umi_2003 | Mako — Umi / A Legendary Ocean
+Main: 25 / Extra: 0 | Dificuldade sugerida: 2/5 | Recompensa sugerida: 100 moedas
+MAIN
+  2x Umi [22702055] (LOB)
+  1x A Legendary Ocean [00295517] (LOD)
+  2x The Legendary Fisherman [03643300] (PSV)
+  2x Amphibian Beast [67371383] (LON)
+  2x 7 Colored Fish [23771716] (MRD)
+  2x Aqua Spirit [40916023] (LON)
+  3x Mother Grizzly [57839750] (MRL)
+  2x Gagagigo [49003308] (DCR)
+  1x Island Turtle [04042268] (PSV)
+  1x Star Boy [08201910] (MRD)
+  2x Tornado Wall [18605135] (LON)
+  1x Torrential Tribute [53582587] (LON)
+  1x Gravity Bind [85742772] (PSV)
+  1x Fissure [66788016] (LOB)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Terraforming [73628505] (PGD)
+Estratégia: A Legendary Ocean também conta como Umi e reduz o nível dos WATER da mão/campo, facilitando Fisherman e Amphibian Beast. Mother Grizzly recruta Star Boy, outra Grizzly ou Island Turtle. Tornado Wall protege LP enquanto Umi estiver em campo; Gravity Bind combina com WATER de nível reduzido.
+
+BONUS_Yugi_Magician_of_Black_Chaos_OCG | Yugi — Magician of Black Chaos (bônus OCG)
+Main: 24 / Extra: 0 | Dificuldade sugerida: 3/5 | Recompensa sugerida: 150 moedas
+MAIN
+  2x Dark Magician [46986414] (LOB)
+  2x Skilled Dark Magician [73752131] (MFC)
+  3x Senju of the Thousand Hands [23401839] (MRL)
+  3x Sonic Bird [57617178] (MRL)
+  1x Magician of Faith [31560081] (MRD)
+  2x Magician of Black Chaos [30208479] (OCG 1999 / TCG 2007)
+  2x Black Magic Ritual [76792184] (OCG 1999 / TCG 2007)
+  2x Apprentice Magician [09156135] (MFC)
+  1x Old Vindictive Magician [45141844] (MFC)
+  1x Monster Reborn [83764718] (LOB)
+  1x Mystical Space Typhoon [05318639] (MRL)
+  1x Book of Moon [14087893] (PGD)
+  1x Swords of Revealing Light [72302403] (LOB)
+  1x Waboku [12607053] (SDY)
+  1x Sakuretsu Armor [56120475] (DCR)
+Estratégia: Versão com o ritual original de Yugi, lançado no OCG em 1999, mas não no TCG até 2007. Senju busca Magician of Black Chaos; Sonic Bird busca Black Magic Ritual. Use tributos de nível total 8 ou mais. Não é elegível a moedas na campanha TCG de 2003 sem exceção explícita.
+
+FONTES E LIMITAÇÕES
+Konami: https://www.db.yugioh-card.com/yugiohdb/card_list.action?request_locale=en
+YGOPRODeck: https://ygoprodeck.com/api-guide/
+Consulta complementar de passcodes: https://gamefaqs.gamespot.com/ds/978594-yu-gi-oh-5ds-world-championship-2010-reverse-of-arcadia/faqs/59776
+Os códigos de conjuntos indicam uma impressão histórica, não necessariamente a primeira. A consulta direta da API não estava acessível neste ambiente. O teste de consistência foi local; a importação e a whitelist real do seu EDOPro precisam ser verificadas. Regras/erratas são as implementadas no EDOPro moderno.

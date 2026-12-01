@@ -1,0 +1,95 @@
+EDO CAMPANHA v0.4 — catálogo anual e loja por tipo de produto
+=========================================================
+
+INSTALAÇÃO
+Feche a campanha antiga e o EDOPro. Extraia esta versão em uma nova pasta.
+Execute 2_ABRIR_CAMPANHA.bat. O .NET SDK 10 já instalado é suficiente.
+NÃO instale ou substitua o WindBot. O registro de duelos v0.4 existente continua
+compatível, inclusive o bot Toon. Não é necessário iniciar uma campanha nova.
+O save permanece em %LOCALAPPDATA%\EDOProgression\save.json. Na primeira abertura
+é criado save.json.v04.bak (se ainda não existir). Se a data anterior for menor
+que 31/12/2003, avança gratuitamente para essa data. Mantém saldo, cartas,
+vitórias e histórico. Não reembolsa compras antigas nem entrega novo starter.
+
+CATÁLOGO HISTÓRICO
+O catálogo antigo por data (catalogo-v2-*.json) não é utilizado nesta versão.
+O aplicativo consulta o catálogo de produtos e todas as cartas do YGOPRODeck,
+cruza as impressões TCG (nome e prefixo de set quando disponível) e usa também
+a data de estreia TCG informada por carta. Conserva a primeira data disponível.
+Datas fictícias anteriores a 2002 não são aceitas; tokens, Skills, Rush Duel e
+produtos exclusivos de formatos separados são descartados. Sem evidência de
+lançamento TCG a carta não entra. As receitas verificadas dos decks iniciais e
+catalogo-correcoes.json complementam o histórico. É uma aproximação auditável
+baseada nos dados da API, não um levantamento oficial exaustivo por carta.
+
+O cache novo fica em catalogo-v4-tcg-completo.json, junto do save. A primeira
+consulta precisa de internet; as etapas seguintes reutilizam esse catálogo.
+Carregar catálogo atualiza os dados quando uma campanha já tem seu starter.
+O corte inicial é 31/12/2003. Depois 2004, 2005, ..., 2026, sempre cumulativos.
+Cartas com data posterior à data atual do computador não entram no pool.
+Use Exportar listas anuais para gerar 24 whitelists e um índice TSV com nome,
+ID e data de estreia TCG. Os arquivos ficam na pasta do save (listas-anuais-v4).
+Não são banlists competitivas históricas: até 3 cópias por carta da época.
+
+DUELAR
+Clique Preparar duelo e selecione Campanha - Yugi 2002.ydk ou um deck de sua
+coleção. Agora o programa mostra os nomes das cartas fora da era, a data e o
+nome do arquivo selecionado. O deck inicial permanece com as 40 cartas.
+Na sala local 1x1, use Campanha - Era, não Minha Colecao, e um bot da mesma época.
+O bot pode usar cartas da era que você ainda não possui. Não há validação
+completa das cartas ocultas do jogador no próprio duelo. Mantenha o jogo de
+mão inicial de 5 cartas, Best of 1. Reabra EDOPro após mudanças nas listas.
+
+LOJA
+Booster genérico: 5 cartas, 50 moedas por padrão.
+Booster de set principal cadastrado: 9 cartas, 50 moedas por padrão.
+Box de set principal: 24 boosters de 9 (216 cartas), 1.020 moedas padrão.
+O sorteio é uma simulação uniforme, não reproduz a colação/raridades comerciais.
+Deck fechado: conteúdo fixo com quantidades; preço padrão de 300 moedas.
+SDY/SDK/SDJ: 50 cartas, receita explícita. SDP: 50 cartas distintas verificadas
+por contagem do set; se a API não contiver todas, não entra na loja.
+SD1 Dragon's Roar: receita com 40 cartas, incluindo múltiplas cópias.
+Decks sem receita verificada e produtos sem classificação não são vendidos
+como boosters. Tins, coleções e outros bundles ainda não foram cadastrados.
+Os decks comprados são exportados para a pasta deck do EDOPro (sem sobrescrever).
+Cópias excedentes a 3 permanecem na coleção; a lista de uso e a validação
+continuam limitadas a 3. A animação permite revelar tudo de uma vez.
+
+MODS / CONFIGURAÇÃO
+Campanha/economia.json: valores, recompensas por engine/hash e etapas anuais.
+Campanha/produtos.json: lista de códigos de boosters principais (102 códigos,
+incluindo aliases), preços e receitas de decks. Um deck novo precisa Code,
+Kind=deck, Name (nome do set), Date (AAAA-MM-DD), ExpectedCount e Cards (lista
+com nomes repetidos segundo a quantidade). Ex.: 2 Luster Dragon => duas entradas.
+Booster customizado: Kind=booster, PackSize, PacksPerBox, Price opcional.
+O programa valida conteúdo/quantidade/era antes de cobrar por um deck.
+Preço por código em economia.ProductPrices; para box use CODE-BOX.
+Campanha/starter.json: 40 cartas iniciais gratuitas (adaptadas do SDY).
+Campanha/catalogo-correcoes.json: correções documentadas de datas individuais.
+Após editar os produtos ou correções, clique Carregar catálogo para atualizar.
+Campanha/imagens-produtos: CODE.jpg para booster/deck e CODE-BOX.jpg para box;
+sem imagem de box própria, usa a imagem do set, se disponível.
+
+FONTES
+Konami/Neuron — catálogo oficial de produtos e lançamentos:
+https://www.db.yugioh-card.com/yugiohdb/card_list.action?request_locale=en
+YGOPRODeck API — dados legíveis pelo programa:
+https://ygoprodeck.com/api-guide/
+https://db.ygoprodeck.com/api/v7/cardsets.php
+https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes
+Starter Deck Kaiba: https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&pid=13301001&request_locale=en&rp=99999
+Starter Deck Yugi: https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&pid=13301000&request_locale=en&rp=99999
+Starter Deck Joey/Pegasus: pid=13302000 / 13302001 no mesmo catálogo.
+Receitas e conferência dos códigos: https://www.yugioh-collector.com/pack.php
+Kaiba: https://www.yugioh-collector.com/pack/362/starter-deck-kaiba
+Yugi: https://yugioh-collector.com/pack/361/starter-deck-yugi
+Joey: https://www.cardrascal.com/catalog/yu-gi-oh/starter-deck-joey
+Dragon's Roar: https://www.db.yugioh-card.com/yugiohdb/member_deck.action?cgid=fd6bf0c6cc228cf7f3b2dc6cdfdfea0b&dno=10&request_locale=en (receita publicada por usuário, conferência do produto oficial pid=14401000).
+Cronologia: https://www.yugiohcardguide.com/yugioh-sets-by-date.html
+https://www.yugioh-card.com/en/products/lob/ (9 cartas por booster).
+
+VALIDAÇÃO
+Verificação local de JSON, contagens de receitas, etapas, preservação do
+starter e estrutura do ZIP. Não foi possível compilar/rodar Windows Forms nem
+consultar a API ao vivo com o aplicativo neste ambiente. Envie a mensagem de
+erro se o SDK ou o catálogo falhar. O arquivo de save antigo é preservado.

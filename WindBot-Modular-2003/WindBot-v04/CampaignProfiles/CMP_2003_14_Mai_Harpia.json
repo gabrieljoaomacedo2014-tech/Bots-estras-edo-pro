@@ -1,0 +1,35 @@
+{
+  "Id": "CMP_2003_14_Mai_Harpia",
+  "Name": "Mai — Harpie Lady",
+  "Strategy": "Birdface busca Harpie Lady quando destruído em batalha; Elegant Egotist invoca Harpie Lady ou Sisters. Pet Dragon ganha ATK/DEF por Harpie Lady em campo. Mountain, Malevolent Nuzzler e Rush Recklessly ajudam nas batalhas; guarde Feather Duster para campo adversário carregado.",
+  "Difficulty": 2,
+  "Reward": 100,
+  "InsectRace": false,
+  "GoSecond": false,
+  "Starters": [
+    76812113,
+    45547649,
+    84696266
+  ],
+  "SetMonsters": [
+    45547649
+  ],
+  "Bosses": [
+    52040216,
+    12206212
+  ],
+  "Search": [
+    76812113,
+    90219263
+  ],
+  "Setup": [
+    50913601,
+    90219263,
+    99597615
+  ],
+  "Hold": [
+    70046172,
+    12607053,
+    56120475
+  ]
+}

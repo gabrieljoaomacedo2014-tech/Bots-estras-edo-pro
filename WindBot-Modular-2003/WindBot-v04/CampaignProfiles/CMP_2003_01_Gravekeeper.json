@@ -1,0 +1,35 @@
+{
+  "Id": "CMP_2003_01_Gravekeeper",
+  "Name": "Gravekeeper — Necrovalley",
+  "Strategy": "Ative Necrovalley; coloque Spy em defesa para recrutar, use Guard para devolver monstros e Spear Soldier para dano perfurante. Rite of Spirit permite reviver sob Necrovalley. Royal Tribute pode prejudicar a própria mão; use quando favorável.",
+  "Difficulty": 3,
+  "Reward": 150,
+  "InsectRace": false,
+  "GoSecond": false,
+  "Starters": [
+    63695531,
+    25262697
+  ],
+  "SetMonsters": [
+    24317029,
+    37101832
+  ],
+  "Bosses": [
+    62473983
+  ],
+  "Search": [
+    47355498,
+    24317029,
+    63695531
+  ],
+  "Setup": [
+    47355498,
+    73628505
+  ],
+  "Hold": [
+    14087893,
+    56120475,
+    29401950,
+    30450531
+  ]
+}

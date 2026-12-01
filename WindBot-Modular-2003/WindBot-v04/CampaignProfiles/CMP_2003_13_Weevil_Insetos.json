@@ -1,0 +1,39 @@
+{
+  "Id": "CMP_2003_13_Weevil_Insetos",
+  "Name": "Weevil — Insetos / Great Moth",
+  "Strategy": "Kamakiri recruta outra cópia de si mesmo; Scarabs e Locusts removem cartas. DNA Surgery declarando Inseto com Insect Barrier pode impedir ataques inimigos. Equipe Cocoon em Petit Moth e proteja-o por quatro turnos para Great Moth ou seis para Perfectly Ultimate Great Moth.",
+  "Difficulty": 2,
+  "Reward": 100,
+  "InsectRace": true,
+  "GoSecond": false,
+  "Starters": [
+    84834865,
+    58192742,
+    42364374
+  ],
+  "SetMonsters": [
+    54652250,
+    83994646,
+    15383415,
+    41872150
+  ],
+  "Bosses": [
+    48579379,
+    14141448
+  ],
+  "Search": [
+    40240595,
+    58192742,
+    23615409,
+    74701381
+  ],
+  "Setup": [
+    87430998,
+    23615409,
+    74701381,
+    40240595
+  ],
+  "Hold": [
+    12607053
+  ]
+}

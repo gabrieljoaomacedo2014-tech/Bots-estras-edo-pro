@@ -1,0 +1,33 @@
+{
+  "Id": "CMP_2003_05_Guerreiros",
+  "Name": "Guerreiros — Espadas e aço",
+  "Strategy": "Marauding Captain estende o campo e protege outros Guerreiros. ROTA busca o guerreiro apropriado; Exiled Force e D.D. Warrior Lady removem ameaças. Use Hayabusa para dois ataques e Rush Recklessly para ganhar combates.",
+  "Difficulty": 2,
+  "Reward": 100,
+  "InsectRace": false,
+  "GoSecond": true,
+  "Starters": [
+    2460565,
+    423705,
+    7572887
+  ],
+  "SetMonsters": [],
+  "Bosses": [
+    49681811,
+    78658564
+  ],
+  "Search": [
+    2460565,
+    7572887,
+    74131780
+  ],
+  "Setup": [
+    32807846,
+    95281259
+  ],
+  "Hold": [
+    70046172,
+    56120475,
+    29401950
+  ]
+}

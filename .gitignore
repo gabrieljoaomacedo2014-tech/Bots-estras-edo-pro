@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+**/out/
+.vs/
+*.user
+*.suo
+*.log
+*.bak
+*.pdb
+**/save.json
+**/save.json.*
+**/monitor.json
+.env
+.env.*

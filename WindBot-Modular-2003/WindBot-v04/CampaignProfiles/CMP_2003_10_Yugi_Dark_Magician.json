@@ -1,0 +1,38 @@
+{
+  "Id": "CMP_2003_10_Yugi_Dark_Magician",
+  "Name": "Yugi — Dark Magician",
+  "Strategy": "Skilled Dark Magician acumula três contadores com magias; Apprentice recruta Old Vindictive em defesa. Emblem busca Buster Blader, e Polymerization funde-o com Dark Magician para Dark Paladin. Thousand Knives remove monstro quando Dark Magician está em campo.",
+  "Difficulty": 3,
+  "Reward": 150,
+  "InsectRace": false,
+  "GoSecond": false,
+  "Starters": [
+    73752131,
+    71413901,
+    46363422
+  ],
+  "SetMonsters": [
+    9156135,
+    45141844,
+    15025844
+  ],
+  "Bosses": [
+    46986414,
+    98502113,
+    78193831
+  ],
+  "Search": [
+    46986414,
+    78193831,
+    73752131
+  ],
+  "Setup": [
+    6390406,
+    24094653
+  ],
+  "Hold": [
+    62279055,
+    12607053,
+    18807108
+  ]
+}

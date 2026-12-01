@@ -1,0 +1,35 @@
+{
+  "Id": "CMP_2003_07_Pegasus_Toon",
+  "Name": "Pegasus — Toon clássico",
+  "Strategy": "Estabeleça Toon World; Mermaid é um corpo para tributar por Toon Summoned Skull ou Blue-Eyes Toon Dragon. Preserve LP para custos de ataque e proteção do campo. Toons clássicos têm atraso de ataque; use monstros comuns para se defender. Não inclui Toon Table of Contents (TCG posterior).",
+  "Difficulty": 3,
+  "Reward": 150,
+  "InsectRace": false,
+  "GoSecond": false,
+  "Starters": [
+    95178994,
+    22567609,
+    83011277
+  ],
+  "SetMonsters": [
+    95178994,
+    22567609,
+    26202165
+  ],
+  "Bosses": [
+    53183600,
+    91842653,
+    38369349
+  ],
+  "Search": [
+    15259703,
+    65458948
+  ],
+  "Setup": [
+    15259703
+  ],
+  "Hold": [
+    12607053,
+    41420027
+  ]
+}

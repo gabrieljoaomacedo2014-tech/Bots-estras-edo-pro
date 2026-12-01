@@ -1,0 +1,20 @@
+WINDBOT MODULAR — CAMPANHA 2003 (v0.5 experimental)
+
+A base e o WindBot v0.4 do EDO Campanha v0.1, com ToonLucky e o registro de resultados preservados. NAO substitui o aplicativo EDO Campanha v0.5 automatico, o Npcap, Ollama ou os saves.
+
+1. Extraia este ZIP em uma pasta separada.
+2. Execute 1_COMPILAR.bat (usa SDK e Developer Pack 4.8 ja instalados).
+3. Feche EDOPro e a campanha, execute 2_INSTALAR_BOTS.bat. Aceite C:\ProjectIgnis se for sua pasta. O instalador guarda uma copia integral da pasta WindBot, troca os binarios correspondentes e acrescenta os perfis, decks e registros da lista. Nao sobrescreve perfis/decks ja cadastrados com os mesmos IDs. Se voce alterou o codigo do WindBot localmente desde v0.4, essas alteracoes de codigo nao estao nesta base; mantenha o backup.
+4. Opcional: execute 3_RECOMPENSAS_OPCIONAL.bat, indicando o arquivo economia.json dentro da subpasta Campanha da sua v0.5. Faz backup e acrescenta recompensas por Engine sem substituir regras ja existentes. Sem esse passo, vale a recompensa padrao.
+5. Inicie Ollama, EDO Campanha e EDOPro. Crie sala LOCAL contra IA, configure Main Deck 20–60, use Campanha - Era (nao Minha Colecao) se desejar validar a epoca, e selecione adversario [2003] ... e Deck Engine CMP_2003_... correspondente. Nao selecione outro DeckFile. A validacao automatica da campanha continua a exigir o monitor v0.5 e ambos os decks compatíveis com a era. Use o deck do jogador que respeite a sua colecao.
+
+Registro dos novos bots:
+ type "%LOCALAPPDATA%\WindBot-Campaign\decisions.log"
+START = perfil iniciado; AI = modelo selecionou uma opcao; RULE = escolha unica ou heuristica; FALLBACK = falha na resposta. O Pegasus moderno continua usando WindBot-Toon\decisions.log.
+
+Como adicionar mais bots sem recompilar:
+Copie um perfil JSON de WindBot-v04\CampaignProfiles. Edite Id (prefixo CMP_, unico), Name, Strategy, Difficulty, Reward (informativo; recompensa efetiva e economia.json), Starters (IDs de invocacoes iniciais), SetMonsters (IDs a baixar), Bosses, Search, Setup (efeitos proativos), Hold (guardar para correntes), GoSecond, InsectRace (declarar Inseto). Use IDs de cartas do deck. Edite um YDK correspondente. Execute 4_ADICIONAR_MOD.bat e indique os dois arquivos. Ele adiciona entradas sem recompilar. Tambem e possivel editar esses arquivos diretamente na instalacao com o jogo fechado. Configure recompensas separadamente em economia.json. Perfis nao sao scripts arbitrarios.
+
+Limitacoes: codigo fonte revisado e arquivos validados estruturalmente, nao compilado neste ambiente (sem .NET Framework/Windows). O motor escolhe acoes legais oferecidas, mas nao garante combos perfeitos, materiais de fusao ou estrategias complexas; utiliza rotinas originais para soma ritual, materiais e combate, e heuristicas se o Ollama falhar. Os decks sao os mesmos do lote anterior; datas historicas nao foram revalidadas ao vivo e a campanha podera rejeitar cartas sem datas. Ritual do Caos usa Zorc (versao TCG); o bonus OCG com Magician of Black Chaos nao foi instalado. Os precos sao sugestoes. Nao ha treinamento permanente. Nao use este bot em partidas online.
+
+Rollback: feche o EDOPro, renomeie a pasta WindBot atual e renomeie o backup WindBot_backup_pre_Campanha_... para WindBot. O save fica intacto.

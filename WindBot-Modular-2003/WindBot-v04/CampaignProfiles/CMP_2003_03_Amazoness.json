@@ -1,0 +1,33 @@
+{
+  "Id": "CMP_2003_03_Amazoness",
+  "Name": "Amazoness — Mai Valentine",
+  "Strategy": "Paladin ganha força com Amazonas; Tiger direciona ataques para si. Swords Woman transfere ao oponente o dano de batalha que você sofreria. Use Archers contra múltiplos atacantes e Spellcaster para explorar monstros adversários com ATK elevado.",
+  "Difficulty": 3,
+  "Reward": 150,
+  "InsectRace": false,
+  "GoSecond": true,
+  "Starters": [
+    47480070,
+    94004268,
+    10979723
+  ],
+  "SetMonsters": [],
+  "Bosses": [
+    47480070,
+    94004268
+  ],
+  "Search": [
+    47480070,
+    94004268
+  ],
+  "Setup": [
+    32807846,
+    95281259
+  ],
+  "Hold": [
+    67987611,
+    12607053,
+    70046172,
+    56120475
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "Id": "CMP_2003_09_Bandit_Keith_Barrel_Dragon",
+  "Name": "Bandit Keith — Barrel Dragon",
+  "Strategy": "Pressione com Máquinas de nível 4 e preserve dois tributos para Barrel Dragon. Second Coin Toss oferece nova tentativa para efeitos de moeda. Limiter Removal pode finalizar, mas destrói as Máquinas na End Phase; Jinzo desliga também suas armadilhas.",
+  "Difficulty": 3,
+  "Reward": 150,
+  "InsectRace": false,
+  "GoSecond": true,
+  "Starters": [
+    7359741,
+    62651957,
+    46303688
+  ],
+  "SetMonsters": [],
+  "Bosses": [
+    81480460,
+    77585513
+  ],
+  "Search": [
+    81480460,
+    36562627
+  ],
+  "Setup": [
+    36562627,
+    86198326
+  ],
+  "Hold": [
+    23171610,
+    4206964,
+    56120475
+  ]
+}

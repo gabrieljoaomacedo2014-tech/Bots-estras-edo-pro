@@ -1,0 +1,34 @@
+{
+  "Id": "CMP_2003_04_Zumbis",
+  "Name": "Zumbis — Vampire Lord",
+  "Strategy": "Pyramid Turtle recruta Vampire Lord ou Patrician of Darkness; Book of Life recicla Zumbis e remove uma carta-monstro do cemitério inimigo. Creature Swap pode entregar Turtle ao oponente e ativar seu efeito quando destruída em batalha.",
+  "Difficulty": 3,
+  "Reward": 150,
+  "InsectRace": false,
+  "GoSecond": false,
+  "Starters": [
+    77044671,
+    24530661
+  ],
+  "SetMonsters": [
+    23205979,
+    78266168
+  ],
+  "Bosses": [
+    53839837,
+    19153634
+  ],
+  "Search": [
+    77044671,
+    53839837
+  ],
+  "Setup": [
+    2204140,
+    83764718
+  ],
+  "Hold": [
+    12607053,
+    56120475,
+    97077563
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "Id": "CMP_2003_08_Yugi_Ritual_do_Caos_TCG",
+  "Name": "Yugi — Ritual do Caos (adaptação TCG)",
+  "Strategy": "Versão compatível com TCG: Zorc substitui Magician of Black Chaos, que só saiu no TCG em 2007. Senju busca o ritual e Sonic Bird busca a magia; Skilled Dark Magician invoca Dark Magician com contadores. Zorc destrói monstros dependendo do dado, inclusive seus próprios em caso de 6.",
+  "Difficulty": 3,
+  "Reward": 150,
+  "InsectRace": false,
+  "GoSecond": false,
+  "Starters": [
+    23401839,
+    57617178,
+    73752131
+  ],
+  "SetMonsters": [
+    31560081,
+    9156135,
+    45141844
+  ],
+  "Bosses": [
+    97642679,
+    46986414
+  ],
+  "Search": [
+    97642679,
+    96420087,
+    73752131
+  ],
+  "Setup": [
+    96420087
+  ],
+  "Hold": [
+    14087893,
+    12607053,
+    56120475
+  ]
+}

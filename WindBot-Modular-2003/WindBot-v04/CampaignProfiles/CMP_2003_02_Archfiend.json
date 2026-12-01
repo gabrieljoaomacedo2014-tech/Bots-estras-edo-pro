@@ -1,0 +1,31 @@
+{
+  "Id": "CMP_2003_02_Archfiend",
+  "Name": "Archfiend — Xadrez demoníaco",
+  "Strategy": "Pandemonium evita os pagamentos de manutenção e busca um Archfiend de nível inferior quando um é destruído fora de batalha e enviado ao cemitério. Abra com Archfiend Soldier ou Vilepawn; estabeleça Terrorking com outro Archfiend em campo e preserve Desrook para ressuscitá-lo. Skull Archfiend é o finalizador.",
+  "Difficulty": 3,
+  "Reward": 150,
+  "InsectRace": false,
+  "GoSecond": false,
+  "Starters": [
+    49881766,
+    73219648,
+    35975813
+  ],
+  "SetMonsters": [],
+  "Bosses": [
+    61370518,
+    35975813
+  ],
+  "Search": [
+    94585852,
+    35975813,
+    72192100
+  ],
+  "Setup": [
+    94585852
+  ],
+  "Hold": [
+    12607053,
+    56120475
+  ]
+}

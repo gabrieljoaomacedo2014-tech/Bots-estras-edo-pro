@@ -1,0 +1,1 @@
+Capas locais opcionais: coloque arquivos JPG com o código do produto, por exemplo LOB.jpg ou MRD.jpg. A capa local tem prioridade. Se ausente, o programa tenta baixar a imagem de referência do YGOPRODeck e a guarda no cache. Não é necessário alterar o código.

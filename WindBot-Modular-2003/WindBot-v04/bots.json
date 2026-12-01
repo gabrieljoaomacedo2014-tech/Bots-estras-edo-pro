@@ -1,0 +1,685 @@
+[
+    {
+        "name": "ABC-Dragon Buster",
+        "deck": "ABC",
+        "difficulty": 3,
+        "masterRules": [
+            5
+        ]
+    },
+    {
+        "name": "Altergeist",
+        "deck": "Altergeist",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Apophis",
+        "deck": "Apophis",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Blue-Eyes",
+        "deck": "Blue-Eyes",
+        "difficulty": 2,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Blue-Eyes 2025",
+        "deck": "BE2025",
+        "difficulty": 4,
+        "masterRules": [
+            5
+        ]
+    },
+    {
+        "name": "Blue-Eyes Ritual",
+        "deck": "BlueEyesMaxDragon",
+        "difficulty": 2,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Adventurer",
+        "deck": "Brave",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Branded",
+        "deck": "Albaz",
+        "difficulty": 3,
+        "masterRules": [
+            3,
+            5
+        ]
+    },
+    {
+        "name": "Burn",
+        "deck": "Burn",
+        "difficulty": 0,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Chain Burn",
+        "deck": "ChainBurn",
+        "difficulty": 0,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Cyberse",
+        "deck": "ST1732",
+        "difficulty": 2,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Dark Magician",
+        "deck": "DarkMagician",
+        "difficulty": 3,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Dogmatika",
+        "deck": "Dogmatika",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Dragun of Red-Eyes",
+        "deck": "Dragun",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Dragunity",
+        "deck": "Dragunity",
+        "difficulty": 2,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Exosister",
+        "deck": "Exosister",
+        "difficulty": 3,
+        "masterRules": [
+            5
+        ]
+    },
+    {
+        "name": "Familiar Possessed",
+        "deck": "FamiliarPossessed",
+        "difficulty": 0,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Feelin' Lucky",
+        "deck": "Lucky",
+        "difficulty": 0,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Feelin' Lucky - Toon",
+        "deck": "ToonLucky",
+        "difficulty": 1,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Frog",
+        "deck": "Frog",
+        "difficulty": 1,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Gren Maju Stun",
+        "deck": "GrenMajuThunderBoarder",
+        "difficulty": 0,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Horus",
+        "deck": "Horus",
+        "difficulty": 1,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Invoked Dogmatika",
+        "deck": "Dragma",
+        "difficulty": 3,
+        "masterRules": [
+            5
+        ]
+    },
+    {
+        "name": "Kashtira",
+        "deck": "Kashtira",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Labrynth",
+        "deck": "Labrynth",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Lightsworn Shaddoll Dino",
+        "deck": "LightswornShaddoldinosour",
+        "difficulty": 3,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Maliss",
+        "deck": "Maliss",
+        "difficulty": 3,
+        "masterRules": [
+            5
+        ]
+    },
+    {
+        "name": "Maliss OCG",
+        "deck": "MalissOCG",
+        "difficulty": 3,
+        "masterRules": [
+            5
+        ]
+    },
+    {
+        "name": "Mathmech",
+        "deck": "MathMech",
+        "difficulty": 2,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Normal Monster Mash",
+        "deck": "MokeyMokey",
+        "difficulty": 1,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Normal Monster Mash II",
+        "deck": "MokeyMokeyKing",
+        "difficulty": 1,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Orcust",
+        "deck": "Orcust",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Phantasm",
+        "deck": "Phantasm",
+        "difficulty": 0,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Qliphort",
+        "deck": "Qliphort",
+        "difficulty": 0,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "R5NK",
+        "deck": "Rank V",
+        "difficulty": 2,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Rainbow",
+        "deck": "Rainbow",
+        "difficulty": 2,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Rose Scrap Synchro",
+        "deck": "Level VIII",
+        "difficulty": 2,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Ryzeal",
+        "deck": "Ryzeal",
+        "difficulty": 3,
+        "masterRules": [
+            5
+        ]
+    },
+    {
+        "name": "Sacred Beast",
+        "deck": "SacredBeast",
+        "difficulty": 4,
+        "masterRules": [
+            3,
+            5
+        ]
+    },
+    {
+        "name": "Salamangreat",
+        "deck": "Salamangreat",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Sky Striker",
+        "deck": "SkyStriker",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Superheavy Samurai",
+        "deck": "SuperheavySamurai",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Swordsoul",
+        "deck": "Swordsoul",
+        "difficulty": 3,
+        "masterRules": [
+            5
+        ]
+    },
+    {
+        "name": "Thunder Dragon",
+        "deck": "ThunderDragon",
+        "difficulty": 2,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Tearlaments",
+        "deck": "Tearlaments",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Time Thief",
+        "deck": "TimeThief",
+        "difficulty": 2,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Toadally Awesome",
+        "deck": "Toadally Awesome",
+        "difficulty": 2,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Trickstar",
+        "deck": "Trickstar",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Windwitch Gusto",
+        "deck": "PureWinds",
+        "difficulty": 1,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Witchcrafter Grass",
+        "deck": "Witchcraft",
+        "difficulty": 3,
+        "masterRules": [
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Yosenju",
+        "deck": "Yosenju",
+        "difficulty": 0,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Yubel",
+        "deck": "Yubel",
+        "difficulty": 3,
+        "masterRules": [
+            5
+        ]
+    },
+    {
+        "name": "Yummy",
+        "deck": "Neko",
+        "difficulty": 4,
+        "masterRules": [
+            5
+        ]
+    },
+    {
+        "name": "Zefra",
+        "deck": "Zefra",
+        "difficulty": 3,
+        "masterRules": [
+            5
+        ]
+    },
+    {
+        "name": "ZEXAL Weapon",
+        "deck": "Zexal Weapons",
+        "difficulty": 2,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "Zoodiac",
+        "deck": "Zoodiac",
+        "difficulty": 3,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[Healing JAM]",
+        "deck": "[HealingJAM]",
+        "difficulty": 2,
+        "masterRules": [
+            7
+        ]
+    },
+    {
+        "name": "[Imaginary Ark]",
+        "deck": "[ImaginaryArk]",
+        "difficulty": 2,
+        "masterRules": [
+            7
+        ]
+    },
+    {
+        "name": "[2003] Gravekeeper — Necrovalley",
+        "deck": "CMP_2003_01_Gravekeeper",
+        "difficulty": 3,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Archfiend — Xadrez demoníaco",
+        "deck": "CMP_2003_02_Archfiend",
+        "difficulty": 3,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Amazoness — Mai Valentine",
+        "deck": "CMP_2003_03_Amazoness",
+        "difficulty": 3,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Zumbis — Vampire Lord",
+        "deck": "CMP_2003_04_Zumbis",
+        "difficulty": 3,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Guerreiros — Espadas e aço",
+        "deck": "CMP_2003_05_Guerreiros",
+        "difficulty": 2,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Hand Control — Yata-Garasu",
+        "deck": "CMP_2003_06_Hand_Control",
+        "difficulty": 5,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Pegasus — Toon clássico",
+        "deck": "CMP_2003_07_Pegasus_Toon",
+        "difficulty": 3,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Yugi — Ritual do Caos (adaptação TCG)",
+        "deck": "CMP_2003_08_Yugi_Ritual_do_Caos_TCG",
+        "difficulty": 3,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Bandit Keith — Barrel Dragon",
+        "deck": "CMP_2003_09_Bandit_Keith_Barrel_Dragon",
+        "difficulty": 3,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Yugi — Dark Magician",
+        "deck": "CMP_2003_10_Yugi_Dark_Magician",
+        "difficulty": 3,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Kaiba — Blue-Eyes White Dragon",
+        "deck": "CMP_2003_11_Kaiba_Blue_Eyes",
+        "difficulty": 4,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Pegasus — Relinquished",
+        "deck": "CMP_2003_12_Pegasus_Relinquished",
+        "difficulty": 4,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Weevil — Insetos / Great Moth",
+        "deck": "CMP_2003_13_Weevil_Insetos",
+        "difficulty": 2,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Mai — Harpie Lady",
+        "deck": "CMP_2003_14_Mai_Harpia",
+        "difficulty": 2,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "name": "[2003] Mako — Umi / A Legendary Ocean",
+        "deck": "CMP_2003_15_Mako_Umi",
+        "difficulty": 2,
+        "masterRules": [
+            3,
+            4,
+            5
+        ]
+    }
+]

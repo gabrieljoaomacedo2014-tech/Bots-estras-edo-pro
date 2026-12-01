@@ -1,0 +1,37 @@
+{
+  "Id": "CMP_2003_15_Mako_Umi",
+  "Name": "Mako — Umi / A Legendary Ocean",
+  "Strategy": "A Legendary Ocean também conta como Umi e reduz o nível dos WATER da mão/campo, facilitando Fisherman e Amphibian Beast. Mother Grizzly recruta Star Boy, outra Grizzly ou Island Turtle. Tornado Wall protege LP enquanto Umi estiver em campo; Gravity Bind combina com WATER de nível reduzido.",
+  "Difficulty": 2,
+  "Reward": 100,
+  "InsectRace": false,
+  "GoSecond": false,
+  "Starters": [
+    23771716,
+    49003308,
+    57839750,
+    8201910
+  ],
+  "SetMonsters": [
+    4042268
+  ],
+  "Bosses": [
+    3643300,
+    67371383
+  ],
+  "Search": [
+    295517,
+    22702055,
+    3643300
+  ],
+  "Setup": [
+    295517,
+    22702055,
+    73628505,
+    18605135,
+    85742772
+  ],
+  "Hold": [
+    53582587
+  ]
+}

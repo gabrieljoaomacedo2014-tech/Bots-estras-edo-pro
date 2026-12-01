@@ -1,0 +1,16 @@
+15 perfis e 15 decks; IDs e quantidades comparados ao CSV anterior; não foi feita nova auditoria histórica.
+CMP_2003_01_Gravekeeper: 24 main / 0 extra / 0 side — 150 moedas
+CMP_2003_02_Archfiend: 24 main / 0 extra / 0 side — 150 moedas
+CMP_2003_03_Amazoness: 23 main / 0 extra / 0 side — 150 moedas
+CMP_2003_04_Zumbis: 24 main / 0 extra / 0 side — 150 moedas
+CMP_2003_05_Guerreiros: 24 main / 0 extra / 0 side — 100 moedas
+CMP_2003_06_Hand_Control: 24 main / 0 extra / 0 side — 300 moedas
+CMP_2003_07_Pegasus_Toon: 24 main / 0 extra / 0 side — 150 moedas
+CMP_2003_08_Yugi_Ritual_do_Caos_TCG: 24 main / 0 extra / 0 side — 150 moedas
+CMP_2003_09_Bandit_Keith_Barrel_Dragon: 24 main / 0 extra / 0 side — 150 moedas
+CMP_2003_10_Yugi_Dark_Magician: 24 main / 1 extra / 0 side — 150 moedas
+CMP_2003_11_Kaiba_Blue_Eyes: 24 main / 0 extra / 0 side — 200 moedas
+CMP_2003_12_Pegasus_Relinquished: 25 main / 2 extra / 0 side — 200 moedas
+CMP_2003_13_Weevil_Insetos: 26 main / 0 extra / 0 side — 100 moedas
+CMP_2003_14_Mai_Harpia: 25 main / 0 extra / 0 side — 100 moedas
+CMP_2003_15_Mako_Umi: 25 main / 0 extra / 0 side — 100 moedas
