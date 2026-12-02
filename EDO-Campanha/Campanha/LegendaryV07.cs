@@ -114,7 +114,7 @@ public partial class Campaign {
     int AllowedCopies(int canonical,bool owned)=>LegendaryRules.DeckLimit(Legendary(canonical),state.Owned.GetValueOrDefault(canonical),owned);
     string? LegendaryProblem(int id){var d=Legendary(id);if(d==null)return null;return d.Name+(!LegendaryRules.Unlocked(d,Cutoff)?$" (libera em {d.UnlockYear})":!localLegendary.ContainsKey(id)?" (não encontrada no .cdb local)":" (Legendary)");}
     IEnumerable<(int id,int limit)> LegendaryRows(DateTime date,bool owned,bool filter=false)=>AvailableLegendary(date).Where(d=>!owned||state.Owned.GetValueOrDefault(d.Id)>0).Select(d=>(d.Id,owned&&!filter?AllowedCopies(d.Id,true):d.MaxCopies));
-    void OpenForge(){if(loading)return;ScanLegendary();using var win=new ForgeWindow(this);win.ShowDialog(this);RefreshUi();}
+    void OpenForge(){if(loading)return;ScanLegendary();using var win=new ForgeWindow(this);EDOTheme.Dialog(win);win.ShowDialog(this);RefreshUi();}
     void Forge(LegendaryDefinition def,IWin32Window owner){
         if(def.Source!="craft"||loading||state.Pending!=""||!state.Starter)throw new Exception("Carta exclusiva de coleção ou campanha indisponível.");
         ScanLegendary();var normals=NormalIds();var specials=SpecialIds();if(!localLegendary.ContainsKey(def.Id))throw new Exception("ID não encontrado no banco local do EDOPro. "+legendaryScanMessage);
@@ -129,14 +129,14 @@ public partial class Campaign {
         state=LegendaryRules.Craft(state,def,normals,specials,Cutoff,localLegendary.ContainsKey(def.Id));
         Log($"LEGENDARY: {def.Name} forjada (-{def.CraftCost} excedentes, 0 moedas).");Save();RefreshUi();
         try{Export();status.Text="Carta lendária salva. Reinicie o EDOPro para atualizar as listas.";}catch(Exception ex){status.Text="Carta salva; exportação das listas falhou: "+ex.Message;MessageBox.Show(owner,status.Text,"Forja");}
-        using var reveal=new RevealForm(new[]{localLegendary.GetValueOrDefault(def.Id)??new Card{Id=def.Id,Name=def.Name}},"Legendary Crafting",LoadCardImage,new[]{LegendaryRules.LegendaryRarity});reveal.ShowDialog(owner);
+        using var reveal=new RevealForm(new[]{localLegendary.GetValueOrDefault(def.Id)??new Card{Id=def.Id,Name=def.Name}},"Legendary Crafting",LoadCardImage,new[]{LegendaryRules.LegendaryRarity});EDOTheme.Dialog(reveal);reveal.ShowDialog(owner);
     }
     sealed class ForgeWindow:Form {
         readonly Campaign c;readonly Label count=new(){AutoSize=true,ForeColor=Color.Gold,Font=new Font("Segoe UI",17,FontStyle.Bold)};
         readonly Label help=new(){AutoSize=true,MaximumSize=new Size(870,0)};
         readonly FlowLayoutPanel tiles=new(){Dock=DockStyle.Fill,AutoScroll=true,WrapContents=true};
         readonly List<(LegendaryDefinition def,Label label,Button button)> entries=new();readonly System.Windows.Forms.Timer pulse=new(){Interval=500};bool busy;
-        public ForgeWindow(Campaign parent){c=parent;Text="EDO / LEGENDARY CRAFTING v0.7";Size=new Size(930,680);MinimumSize=new Size(600,500);StartPosition=FormStartPosition.CenterParent;BackColor=Color.FromArgb(22,27,39);ForeColor=Color.White;Font=new Font("Segoe UI",10);
+        public ForgeWindow(Campaign parent){c=parent;Text="EDO / CRAFTING LENDÁRIO v0.1.0";Size=new Size(930,680);MinimumSize=new Size(600,500);StartPosition=FormStartPosition.CenterParent;BackColor=Color.FromArgb(22,27,39);ForeColor=Color.White;Font=new Font("Segoe UI",10);
             var root=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=4,Padding=new Padding(16)};root.RowStyles.Add(new RowStyle(SizeType.AutoSize));root.RowStyles.Add(new RowStyle(SizeType.AutoSize));root.RowStyles.Add(new RowStyle(SizeType.Percent,100));root.RowStyles.Add(new RowStyle(SizeType.AutoSize));root.Controls.Add(count,0,0);root.Controls.Add(help,0,1);root.Controls.Add(tiles,0,2);
             var bar=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoSize=true};var scan=new Button{Text="Verificar cartas locais",AutoSize=true};var save=new Button{Text="Salvar jogo",AutoSize=true};var close=new Button{Text="Voltar",AutoSize=true};bar.Controls.AddRange(new Control[]{scan,save,close});root.Controls.Add(bar,0,3);Controls.Add(root);
             scan.Click+=(_,_)=>{if(busy)return;c.ScanLegendary();UpdateView();};save.Click+=(_,_)=>{try{c.Save();MessageBox.Show(this,"Save gravado.");}catch(Exception ex){MessageBox.Show(this,ex.Message);}};close.Click+=(_,_)=>Close();

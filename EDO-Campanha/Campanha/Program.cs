@@ -83,8 +83,8 @@ public partial class Campaign : Form {
     readonly HttpClient http=new(){Timeout=TimeSpan.FromSeconds(120)};
     readonly HttpClient imagesHttp=new(){Timeout=TimeSpan.FromSeconds(8)};
     readonly Label stats=new(){AutoSize=true}, status=new(){AutoSize=true,MaximumSize=new Size(930,0)};
-    readonly TextBox history=new(){Multiline=true,ReadOnly=true,ScrollBars=ScrollBars.Vertical,Dock=DockStyle.Fill};
-    readonly ListBox collection=new(){Dock=DockStyle.Fill};
+    readonly ListBox history=new(){Dock=DockStyle.Fill,DrawMode=DrawMode.OwnerDrawFixed,ItemHeight=76,IntegralHeight=false,BorderStyle=BorderStyle.None};
+    readonly DataGridView collection=new(){Dock=DockStyle.Fill,VirtualMode=true,ReadOnly=true,AllowUserToAddRows=false,AllowUserToDeleteRows=false,AllowUserToResizeRows=false,RowHeadersVisible=false,SelectionMode=DataGridViewSelectionMode.FullRowSelect,MultiSelect=false};
     readonly System.Windows.Forms.Timer timer=new(){Interval=500};
     readonly ComboBox pack=new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=220};
     readonly Button sync=new(){Text="Carregar catálogo",AutoSize=true};
@@ -119,21 +119,8 @@ public partial class Campaign : Form {
             Save();
         }
         if(Cutoff<StageDate(economy.Stages[0])){state.Cutoff=economy.Stages[0].Date;state.Year=Cutoff.Year;Log("MIGRAÇÃO: acervo anterior a 2004 liberado, sem cobrança. Coleção e saldo preservados.");Save();}
-        Text="EDO • Campanha de Duelistas v0.9"; Size=new Size(1160,820); MinimumSize=new Size(850,600); StartPosition=FormStartPosition.CenterScreen; Font=new Font("Segoe UI",10); BackColor=Color.FromArgb(22,27,39); ForeColor=Color.White;
-        var main=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=5,Padding=new Padding(18)};
-        main.RowStyles.Add(new RowStyle(SizeType.Absolute,48)); main.RowStyles.Add(new RowStyle(SizeType.AutoSize)); main.RowStyles.Add(new RowStyle(SizeType.AutoSize)); main.RowStyles.Add(new RowStyle(SizeType.Percent,100)); main.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-        var header=new Label{Text="EDO / CAMPANHA",Font=new Font("Segoe UI",21,FontStyle.Bold),Dock=DockStyle.Fill,ForeColor=Color.FromArgb(238,191,91)};
-        main.Controls.Add(header,0,0);
-        var setup=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoSize=true,WrapContents=true};
-        setup.Controls.AddRange(new Control[]{eraLabel,shopButton,forgeButton,museumButton,manualSave,sync,advance,folder,launch,export,annual,settings,newGame}); main.Controls.Add(setup,0,1);
-        var actions=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoSize=true,WrapContents=true}; pack.Width=310;
-        actions.Controls.AddRange(new Control[]{starter,arm,cancel,view,groupNetwork,groupClaim,monitorStatus});main.Controls.Add(actions,0,2);
-        var split=new SplitContainer{Dock=DockStyle.Fill,Orientation=Orientation.Vertical,Size=new Size(960,400),SplitterDistance=460};
-        var left=new TableLayoutPanel{Dock=DockStyle.Fill,RowCount=4};left.RowStyles.Add(new RowStyle(SizeType.Absolute,30));left.RowStyles.Add(new RowStyle(SizeType.Absolute,30));left.RowStyles.Add(new RowStyle(SizeType.Absolute,30));left.RowStyles.Add(new RowStyle(SizeType.Percent,100));left.Controls.Add(new Label{Text="COLEÇÃO / quantidade de cópias",Dock=DockStyle.Fill},0,0);left.Controls.Add(search,0,1);left.Controls.Add(onlyOwned,0,2);left.Controls.Add(collection,0,3);split.Panel1.Controls.Add(left);
-        var right=new TableLayoutPanel{Dock=DockStyle.Fill,RowCount=2};right.RowStyles.Add(new RowStyle(SizeType.Absolute,32));right.RowStyles.Add(new RowStyle(SizeType.Percent,100));right.Controls.Add(new Label{Text="DIÁRIO / recompensas",Dock=DockStyle.Fill},0,0);right.Controls.Add(history,0,1);split.Panel2.Controls.Add(right);main.Controls.Add(split,0,3);
-        var bottom=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoSize=true,FlowDirection=FlowDirection.TopDown,WrapContents=false};bottom.Controls.Add(stats);bottom.Controls.Add(saveStatus);bottom.Controls.Add(status);main.Controls.Add(bottom,0,4);Controls.Add(main);
-        foreach(var b in new[]{sync,folder,launch,export,annual,starter,arm,cancel,buy,view,advance,settings,newGame,shopButton,forgeButton,museumButton,manualSave,groupNetwork,groupClaim}){b.FlatStyle=FlatStyle.Flat;b.BackColor=Color.FromArgb(47,61,82);b.ForeColor=Color.White;b.Padding=new Padding(4);}
-        launch.BackColor=Color.FromArgb(49,83,69);collection.BackColor=Color.FromArgb(33,40,54);collection.ForeColor=Color.White;history.BackColor=collection.BackColor;history.ForeColor=Color.White;
+        if(existing&&!File.Exists(savePath+".v010.bak"))File.Copy(savePath,savePath+".v010.bak");
+        BuildDashboard();
         sync.Click+=async (_,_)=>await LoadEra(); advance.Click+=async (_,_)=>await LoadEra(true);
         newGame.Click+=async (_,_)=>{Safe(NewGame);if(!state.Starter&&!loading&&state.Pending=="")await LoadEra();};
         groupNetwork.Click+=(_,_)=>Safe(GroupSettings);groupClaim.Click+=(_,_)=>Safe(ImportGroup);
@@ -207,14 +194,13 @@ public partial class Campaign : Form {
         }
         names.AddRange(HistoricalOptions());
         pack.BeginUpdate();pack.Items.Clear();pack.Items.AddRange(names.Cast<object>().ToArray());int index=names.FindIndex(x=>x.Name==previous);pack.SelectedIndex=Math.Max(0,index);pack.EndUpdate();}
-    void RefreshCollection(){if(collection.IsDisposed)return;var text=search.Text.Trim();collection.BeginUpdate();collection.Items.Clear();foreach(var c in pool.Where(c=>(!onlyOwned.Checked||state.Owned.GetValueOrDefault(c.Id)>0)&&(text.Length==0||c.Name.Contains(text,StringComparison.OrdinalIgnoreCase)||c.Id.ToString().Contains(text))).OrderBy(c=>c.Name))collection.Items.Add($"{state.Owned.GetValueOrDefault(c.Id)}x  {c.Name}  [{c.Id}]"+OwnedSummary(c.Id));
-        foreach(var d in legendary.Where(d=>(!onlyOwned.Checked||state.Owned.GetValueOrDefault(d.Id)>0)&&(text.Length==0||d.Name.Contains(text,StringComparison.OrdinalIgnoreCase)||d.Id.ToString().Contains(text))).OrderBy(d=>d.Name))collection.Items.Add($"{state.Owned.GetValueOrDefault(d.Id)}x  {d.Name}  [{d.Id}] • Legendary"+(!LegendaryRules.Unlocked(d,Cutoff)?$" • libera em {d.UnlockYear}":!localLegendary.ContainsKey(d.Id)?" • ausente no EDOPro":""));
-        if(onlyOwned.Checked)foreach(var p in state.Owned.Where(x=>Legendary(x.Key)==null&&!byId.ContainsKey(x.Key)&&(text.Length==0||x.Key.ToString().Contains(text))))collection.Items.Add($"{p.Value}x  ID {p.Key} (fora do catálogo)");collection.EndUpdate();}
+    void RefreshCollection()=>UpdateCollectionTable();
     void RefreshUi(){stats.Text=$"Era: {state.Region.ToUpperInvariant()} {Cutoff:dd/MM/yyyy}  |  Moedas: {state.Coins}  |  Vitórias: {state.Wins}  |  Derrotas: {state.Losses}  |  Coleção: {state.Owned.Values.Sum()} cartas  |  Pool: {pool.Count} cartas";
-        eraLabel.Text=$"{state.Region.ToUpperInvariant()} • até {Cutoff:dd/MM/yyyy}";RefreshCollection();history.Lines=state.History.ToArray();
+        eraLabel.Text=$"{state.Region.ToUpperInvariant()} • até {Cutoff:dd/MM/yyyy}";RefreshCollection();UpdateHistoryFeed();
         bool ready=pool.Count>0&&!loading&&state.Pending=="";groupNetwork.Enabled=!loading&&state.Pending=="";groupClaim.Enabled=ready&&state.GroupGuestEvidence.Count>0;shopButton.Enabled=pool.Count>0&&!loading;forgeButton.Enabled=!loading;museumButton.Enabled=!loading;manualSave.Enabled=!loading;annual.Enabled=!loading&&allCards.Count>0;sync.Enabled=!loading&&(state.Pending==""||pool.Count==0);starter.Enabled=ready&&!state.Starter;arm.Enabled=!loading&&state.Pending=="";launch.Enabled=!loading;buy.Enabled=ready&&state.Starter&&state.Coins>=PackPrice(SelectedPack);buy.Text=$"{(SelectedPack?.Category==5?"Comprar deck":"Abrir")} ({PackPrice(SelectedPack)} moedas)";export.Enabled=ready;cancel.Enabled=state.Pending!=""&&!loading;folder.Enabled=!loading&&state.Pending=="";pack.Enabled=!loading&&state.Pending=="";newGame.Enabled=!loading&&state.Pending=="";
         var next=NextStage();advance.Text=next==null?"Última etapa":"Avançar: "+next.Name+" ("+next.Cost+" moedas)";advance.Enabled=ready&&state.Starter&&next!=null&&state.Coins>=next.Cost;
         var p=SelectedPack;packDetails.Text=$"{PackCount(p)} cartas • {PackPrice(p)} moedas\n"+(p?.Product is Product pr?$"TCG: {pr.Code} • {pr.Date}\n"+(p.Category==5?"Deck completo — conteúdo fixo":p.Category==6?$"{p.Rule!.PacksPerBox} boosters • sorteio de campanha":"Pacote • sorteio de campanha"):"Seleção aleatória da época");
+        UpdateDashboard();
     }
     async Task<CatalogSnapshot> DownloadCatalog(){
         // Full snapshot: no date or format filter upstream; early prints can be missed by the date endpoint.
@@ -398,7 +384,7 @@ public partial class Campaign : Form {
         if(selected.Category==7&&selected.Rule?.HistoricalId is string itemId&&itemId!="")state.Collectibles.Add(itemId);
         Log($"COMPRA {selected.Name} (-{price}): {drawn.Length} cartas. "+string.Join(" | ",drawn.Select(c=>c.Card.Name+" ["+c.Rarity+"]")));Save();RefreshUi();AutoExport();
         if(selected.Category==5)try{ExportPurchasedDeck(drawn.Select(x=>x.Card).ToArray(),selected.Product!);}catch(Exception ex){Log("Deck comprado, exportação falhou: "+ex.Message);Save();}
-        using(var reveal=new RevealForm(drawn.Select(x=>x.Card).ToArray(),selected.Name,LoadCardImage,drawn.Select(x=>x.Rarity).ToArray()))reveal.ShowDialog(owner);status.Text=$"Compra salva. {drawn.Length} cartas adicionadas à coleção.";
+        using(var reveal=new RevealForm(drawn.Select(x=>x.Card).ToArray(),selected.Name,LoadCardImage,drawn.Select(x=>x.Rarity).ToArray())){EDOTheme.Dialog(reveal);reveal.ShowDialog(owner);}status.Text=$"Compra salva. {drawn.Length} cartas adicionadas à coleção.";
     }
     void ExportPurchasedDeck(Card[] cards,Product pr){if(!Directory.Exists(state.Edo))return;string dir=Path.Combine(state.Edo,"deck");Directory.CreateDirectory(dir);string name="Campanha - "+new string(pr.Name.Select(c=>Path.GetInvalidFileNameChars().Contains(c)?'_':c).ToArray());string path=Path.Combine(dir,name+".ydk");for(int i=2;File.Exists(path);i++)path=Path.Combine(dir,name+" ("+i+").ydk");File.WriteAllLines(path,new[]{"#created by EDO Campanha","#main"}.Concat(cards.Where(c=>!ExtraCard(c)).Select(c=>c.Id.ToString())).Concat(new[]{"#extra"}).Concat(cards.Where(ExtraCard).Select(c=>c.Id.ToString())).Concat(new[]{"!side"}),new UTF8Encoding(false));}
     async Task<Image?> CachedImage(string kind,string key,string url){try{if(!Uri.TryCreate(url,UriKind.Absolute,out var uri)||uri.Scheme!="https"||uri.Host!="images.ygoprodeck.com")return null;string dir=Path.Combine(Home,"imagens",kind);Directory.CreateDirectory(dir);string file=Path.Combine(dir,Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(key)))+".jpg");

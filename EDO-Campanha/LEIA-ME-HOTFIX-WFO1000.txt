@@ -1,0 +1,5 @@
+HOTFIX v0.1.0 — WFO1000
+
+Feche a campanha. Extraia este ZIP na pasta EDO-Campanha, que contém 2_ABRIR_CAMPANHA.bat. Aceite substituir Campanha/DashboardV010.cs. Execute 1_TESTAR_v010.bat e, se concluir sem erros, 2_ABRIR_CAMPANHA.bat.
+
+A propriedade Accent do painel personalizado foi marcada como não serializável pelo designer WinForms, pois a cor é definida em código. Não altera saves, economia, cartas, bots ou a aparência. Compilação Windows não executada neste ambiente.

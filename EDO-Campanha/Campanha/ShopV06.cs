@@ -77,7 +77,7 @@ public partial class Campaign {
         var profile=Profile(p.Product);var eligible=profile.Odds.Where(x=>x.Value>0).Select(x=>x.Key).Append(profile.Fallback).ToHashSet();if(profile.Commons>0)eligible.Add("Common");if(profile.Rares>0)eligible.Add("Rare");
         return Printings(p.Product).Where(x=>eligible.Contains(x.Rarity)&&Match(x.Card.Name,x.Rarity)).OrderBy(x=>x.Card.Name).ThenBy(x=>x.Rarity).Select(x=>$"{x.Card.Name} • {x.Rarity} [{x.Code}]").ToList();
     }
-    void OpenShop(){using var win=new ShopWindow(this);win.ShowDialog(this);RefreshUi();}
+    void OpenShop(){using var win=new ShopWindow(this);EDOTheme.Dialog(win);win.ShowDialog(this);RefreshUi();}
     // Art overrides take priority. Product photos for boxes and decks never fall back to the booster wrapper.
     Task<JsonDocument>? groupTask;
     readonly Dictionary<int,Task<JsonDocument>> productTasks=new();
@@ -94,7 +94,7 @@ public partial class Campaign {
         readonly Label info=new(){Dock=DockStyle.Fill,AutoEllipsis=true};readonly Label count=new(){AutoSize=true};readonly TextBox cardSearch=new(){Dock=DockStyle.Fill,PlaceholderText="Buscar carta no produto"};readonly ComboBox rarity=new(){Dock=DockStyle.Fill,DropDownStyle=ComboBoxStyle.DropDownList};readonly ListBox rows=new(){Dock=DockStyle.Fill,HorizontalScrollbar=true,BackColor=Color.FromArgb(33,40,54),ForeColor=Color.White};
         readonly Button buy=new(){Text="Comprar",Dock=DockStyle.Fill};readonly Button prev=new(){Text="◀",AutoSize=true},next=new(){Text="▶",AutoSize=true};readonly System.Windows.Forms.Timer pulse=new(){Interval=500};
         int page,version;PackOption? selected;bool busy;const int PageSize=12;
-        public ShopWindow(Campaign parent){c=parent;Text="EDO / LOJA v0.8.4";Size=new Size(1240,820);MinimumSize=new Size(900,650);StartPosition=FormStartPosition.CenterParent;BackColor=Color.FromArgb(22,27,39);ForeColor=Color.White;Font=new Font("Segoe UI",10);
+        public ShopWindow(Campaign parent){c=parent;Text="EDO / LOJA v0.1.0";Size=new Size(1240,820);MinimumSize=new Size(900,650);StartPosition=FormStartPosition.CenterParent;BackColor=Color.FromArgb(22,27,39);ForeColor=Color.White;Font=new Font("Segoe UI",10);
             var root=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=3,Padding=new Padding(14)};root.RowStyles.Add(new RowStyle(SizeType.AutoSize));root.RowStyles.Add(new RowStyle(SizeType.Percent,100));root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             var top=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoSize=true,WrapContents=true};kind.Items.AddRange(new object[]{"Todos","Boosters","Boxes","Decks completos","Campanha","Colecionáveis"});kind.SelectedIndex=0;var reload=new Button{Text="Atualizar catálogo",AutoSize=true};var save=new Button{Text="Salvar jogo",AutoSize=true};var photos=new Button{Text="Baixar fotos",AutoSize=true};top.Controls.AddRange(new Control[]{new Label{Text="LOJA DE CARTAS",AutoSize=true,ForeColor=Color.Gold,Font=new Font("Segoe UI",17,FontStyle.Bold)},kind,search,reload,photos,save,balance});root.Controls.Add(top,0,0);
             var split=new SplitContainer{Dock=DockStyle.Fill,Size=new Size(1150,660),SplitterDistance=720,Panel1MinSize=390,Panel2MinSize=330};split.Panel1.Controls.Add(grid);

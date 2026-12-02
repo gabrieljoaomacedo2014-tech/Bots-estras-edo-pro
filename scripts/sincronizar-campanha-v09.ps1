@@ -3,6 +3,7 @@
 param([switch]$Verificar)
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+if (Test-Path -LiteralPath (Join-Path $root 'EDO-Campanha/Campanha/DashboardV010.cs')) { throw 'A v0.1.0 ja esta instalada; o sincronizador v0.9 nao pode sobrescreve-la.' }
 $rar = Join-Path $root 'EDO-Campanha-v07-Legendary-COMPLETO.rar'
 $zip = Join-Path $root 'EDO-Campanha-v09-Duelos-em-Grupo-PATCH.zip'
 if (!(Test-Path -LiteralPath $rar) -or !(Test-Path -LiteralPath $zip)) { throw 'Arquivos de origem ausentes.' }
