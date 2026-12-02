@@ -1,0 +1,98 @@
+v0.8.4 — auditoria de fontes (não são downloads confirmados)
+11 boxes; 11 chaves de revistas com fontes novas; volumes 5/6: todas as 10 edições cadastradas já possuem fontes no catálogo combinado.
+Não substituir por capas de outras edições. Cache anterior permanece intacto.
+HA01: foto da caixa histórica de 36 pacotes; quantidade e preço da campanha NÃO foram alterados.
+SRL: embalagem inglesa europeia; não é a edição comemorativa de 2023.
+URLs .webp podem não ser decodificadas por GDI+; fontes alternativas em JPEG/página foram mantidas onde encontradas.
+
+SRL-BOX
+  https://amazingtoys.cstatic.io/media/09/cc/89/1678200357/spell-ruler-booster-display-sealed-ovp-yu-gi-oh-en-1.jpg
+  page:https://toywiz.com/yugioh-spell-ruler-booster-box-european-edition-sealed/
+  https://tools.toywiz.com/_images/_webp/_products/lg/yugencargammeu.webp
+
+EEN-BOX
+  https://i.ebayimg.com/images/g/rhsAAOSw9Qhhc1WE/s-l1200.jpg
+  page:https://www.ebay.com/itm/284499758773
+
+POTD-BOX
+  https://media.entertainmentearth.com/assets/images/c44fd24517b447f89f007a1650c2ab30lg.jpg
+  page:https://www.steelcitycollectibles.com/i/upper-deck-yu-gi-oh-power-of-the-duelist-1st-edition-booster-box
+
+FOTB-BOX
+  page:https://amazingtoys.ch/en/Force-of-the-Breaker-1st-Edition-Booster-Display-Sealed-Boxed-Yu-Gi-Oh-EN
+  page:https://toywiz.com/yugioh-force-of-the-breaker-booster-box-24-packs-sealed/
+  https://tools.toywiz.com/_images/_webp/_products/lg/yugiohforcebreakerbox.webp
+
+TAEV-BOX
+  https://tcgplayer-cdn.tcgplayer.com/product/57160_in_1000x1000.jpg
+  https://product-images.tcgplayer.com/fit-in/437x437/57160.jpg
+
+ANPR-BOX
+  https://tools.toywiz.com/_images/_webp/_products/lg/yugioh5dsancientprophecy.webp
+  page:https://toywiz.com/yugioh-ancient-prophecy-booster-box-24-packs-sealed/
+  page:https://www.mtgmexico.com/products/ancient-prophecy-booster-box-1st-edition
+
+ABPF-BOX
+  https://cdn11.bigcommerce.com/s-0kvv9/products/259356/images/361464/apiaoiopi__67247.1576697661.500.750.jpg?c=2
+  https://i5.walmartimages.com/seo/Yu-Gi-Oh-Absolute-Powerforce-Booster-Box_9b694414-4f27-4ac3-b876-7606e02b77f5.db9553ea036e6f8fd406aed18cde835d.jpeg
+
+STBL-BOX
+  https://dacardworld1.imgix.net/ygostarstrikeblastbox2.jpg?auto=format%2Ccompress&fm=jpg&h=1800&ixlib=php-3.3.1&s=29a17a608abbc243c51f21cdd8c78315&w=1800
+  page:https://www.dacardworld.com/gaming/konami-yu-gi-oh-starstrike-blast-booster-box
+  https://tools.toywiz.com/_images/_webp/_products/lg/yugiostarstrikeblastbox-inset1.webp
+
+HA01-BOX
+  https://cdn11.bigcommerce.com/s-0kvv9/products/238839/images/330408/hiddenarsenalbox__95582.1519967789.500.750.jpg?c=2
+  page:https://www.steelcitycollectibles.com/i/konami-yu-gi-oh-hidden-arsenal-unlimited-edition-booster-box
+
+HA02-BOX
+  page:https://www.steelcitycollectibles.com/i/konami-yu-gi-oh-hidden-arsenal-2-1st-edition-booster-box
+  page:https://toywiz.com/yugioh-hidden-arsenal-2-booster-box-24-packs-sealed/
+  https://tools.toywiz.com/_images/_webp/_products/lg/hiddenarsenal2box.webp
+
+HA03-BOX
+  https://i.ebayimg.com/images/g/GiMAAOSwkXpktt6N/s-l1200.jpg
+  page:https://toywiz.com/yugioh-hidden-arsenal-3-booster-box-24-packs-sealed/
+
+shonen-jump-vol-4-issue-1-promotional-card
+  https://i.ebayimg.com/images/g/g6YAAOSwr0Vltd-i/s-l1200.jpg
+  page:https://www.ebay.com/itm/285673865490
+
+shonen-jump-vol-5-issue-1-promotional-card
+  https://images.pangobooks.com/images/3aa64240-1609-4a81-a4d0-f5dfb660001f?crop=1%3A1&quality=85&width=1200
+
+shonen-jump-vol-5-issue-4-promotional-card
+  https://retroislandny.com/cdn/shop/files/shonen-jump-magazine-april-2007-volume-5-issue-4-magazine-756316.jpg?v=1713111026
+  page:https://retroislandny.com/products/copy-of-shonen-jump-magazine-december-2010-volume-8-issue-12-magazine
+
+shonen-jump-vol-5-issue-6-promotional-card
+  page:https://www.ebay.com/itm/225092131163
+  page:https://www.mercari.com/us/item/m17461917437/
+
+shonen-jump-vol-5-issue-9-promotional-card
+  page:https://retroislandny.com/products/copy-of-shonen-jump-magazine-july-2007-volume-5-issue-7-magazine
+  page:https://www.ecrater.com/p/19000851/shonen-jump-september-2007-volume-5-issue-9
+
+shonen-jump-vol-5-issue-11-promotional-card
+  https://images.pangobooks.com/images/9e8c4db2-e0f8-4a9e-9b64-bc772ccc92e8?format=auto&quality=85&width=1080
+
+shonen-jump-vol-6-issue-5-promotional-card
+  page:https://retroislandny.com/products/shonen-jump-may-2008-volume-6-issue-5-magazine
+  page:https://www.ecrater.com/p/19000742/shonen-jump-may-2008-volume-6-issue-5
+
+shonen-jump-vol-7-issue-1-promotional-card
+  https://retroislandny.com/cdn/shop/files/shonen-jump-january-2009-volume-7-issue-1-magazine-493053.jpg?v=1714692528&width=1780
+  page:https://retroislandny.com/products/shonen-jump-january-2009-volume-7-issue-1-magazine
+  page:https://www.ebay.com/itm/158325812841
+
+shonen-jump-vol-7-issue-3-promotional-card
+  https://comicvine.gamespot.com/a/uploads/scale_large/11136/111368914/8497634-75%282%29.jpg
+  page:https://retroislandny.com/products/shonen-jump-magazine-march-2009-volume-7-issue-3-magazine
+
+shonen-jump-vol-7-issue-9-promotional-card
+  https://retroislandny.com/cdn/shop/files/shonen-jump-magazine-september-2009-volume-7-issue-9-magazine-160056.jpg?v=1712593740&width=1780
+  page:https://retroislandny.com/products/shonen-jump-magazine-september-2009-volume-7-issue-9-magazine
+
+shonen-jump-vol-8-issue-11-promotional-card
+  https://retroislandny.com/cdn/shop/files/shonen-jump-magazine-november-2010-volume-8-issue-11-magazine-612679.jpg?v=1713111026&width=1780
+  page:https://retroislandny.com/products/copy-of-shonen-jump-magazine-october-2010-volume-8-issue-10-magazine

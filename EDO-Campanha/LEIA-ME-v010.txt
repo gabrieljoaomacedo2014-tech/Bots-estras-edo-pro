@@ -1,0 +1,25 @@
+EDO CAMPANHA — v0.1.0 | Interface renovada (preview)
+
+INSTALAÇÃO
+1. Salve e feche o aplicativo da campanha e o EDOPro. Faça backup de %LOCALAPPDATA%\EDOProgression e da pasta atual do projeto.
+2. Extraia o ZIP completo em uma pasta de sua escolha, ou copie a pasta EDO-Campanha sobre a instalação anterior. Se você personalizou economia.json, produtos.json ou raridades.json, preserve suas versões locais.
+3. Execute 1_TESTAR_v010.bat. Ele compila usando o SDK .NET 10 e roda os autotestes originais da v0.9, sem tocar no save real.
+4. Execute 2_ABRIR_CAMPANHA.bat. O build gera Campanha.exe em Campanha\bin\Release\net10.0-windows. Use o BAT para abrir normalmente.
+5. O save existente continua em %LOCALAPPDATA%\EDOProgression; o primeiro início também cria save.json.v010.bak se ainda não existir.
+
+INTERFACE
+- Dashboard de tema azul-marinho e dourado, inspirado no mockup aprovado.
+- Logo PNG e ícone ICO (16–256 px), incorporados ao projeto e ao executável.
+- Indicadores de moedas, vitórias, derrotas, coleção, pool e ano.
+- Barra lateral: Dashboard, Loja, Crafting lendário, Colecionáveis, Minha coleção, Rede/equipe, Diário e Configurações.
+- Tabela de cartas com miniaturas locais (pics), quantidade, nome, ID e raridade registrada. Se não houver imagem, usa o emblema; se não houver registro de raridade, mantém essa informação. Não inventa raridades.
+- Diário de eventos colorido; clique duplo para abrir o registro completo.
+- Janelas antigas da loja, museu, forja, revelação e rede mantêm suas funções e recebem a paleta escura.
+- A área de rede mantém importação manual dos comprovantes; não há sincronização automática nesta versão.
+
+COMPATIBILIDADE
+Não foram alterados os algoritmos de compras, crafting, raridades, recompensas, validação de decks, protocolo de rede ou o formato do save. As regras de 300 excedentes permanecem. Não há atualização dos bots. Todos os comandos anteriores continuam ligados aos handlers existentes.
+
+VALIDAÇÃO
+Pacote revisado estaticamente. O SDK .NET e o Windows Forms não estão disponíveis no ambiente de criação; não foi possível compilar ou testar o aplicativo visualmente. Esta é uma versão de teste em código-fonte, não um executável pré-compilado. O mockup é a referência visual, não uma captura do programa em execução.
+No Windows: verifique os autotestes; abra o dashboard; alterne entre páginas; busque uma carta; abra e feche loja/forja/museu; confira se os indicadores correspondem ao save; teste a rede e o duelo individual. Não inicie uma nova campanha apenas para testar.

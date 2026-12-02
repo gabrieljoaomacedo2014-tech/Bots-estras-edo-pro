@@ -1,0 +1,7 @@
+EDO Campanha v0.8.4 — acabamento de fotos
+
+Feche o app, extraia sobre a pasta principal da v0.8.2/v0.8.3 e aceite substituir. Execute 2_ABRIR_CAMPANHA.bat. Na loja, clique em Baixar fotos.
+
+Quatro artes de campanha estão incluídas em JPG local; não precisam de internet. Fotos históricas são referências de imagens e páginas, não arquivos baixados. As fontes existentes da v0.8.3 foram preservadas; os novos endereços são tentados primeiro para produtos ainda sem cache. Nenhuma foto previamente baixada é removida.
+
+Não altera save, moedas, conteúdo de produtos, preços, museu ou bots. Não foi possível testar a compilação no Windows nem baixar as fotos históricas neste ambiente. Se houver pendências, consulte %LOCALAPPDATA%\EDOProgression\fotos-pendentes.txt.

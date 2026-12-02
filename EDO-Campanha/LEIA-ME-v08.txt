@@ -1,0 +1,25 @@
+EDO CAMPANHA v0.8 — HISTORICAL SHOP & MUSEU (primeira expansão 2002–2010)
+
+BASE: RAR fornecido pelo jogador, v0.7.1 (300 excedentes), com correção de seleção de boosters v0.7.2 incorporada.
+INSTALAR: feche EDOPro e a campanha; extraia o PATCH na raiz EDO-Campanha (a que contém 2_ABRIR_CAMPANHA.bat). Aceite substituir Program.cs, ShopV06.cs e LegendaryV07.cs. Execute 1_TESTAR_v08.bat; se OK, 2_ABRIR_CAMPANHA.bat. Clique Carregar catálogo se necessário. Não clique Nova campanha. Não altere o WindBot.
+O backup save.json.v08.bak será criado na primeira abertura. Saves antigos iniciam com museu vazio, sem retirar cartas ou moedas.
+
+72 registros novos: 10 decks, 11 Duelist Packs, 3 Hidden Arsenal (também boxes de 24), 46 promoções fixas e 2 McDonald's. 48 itens do museu divididos em 7/15/26. Só entram à venda quando o ano e o catálogo de impressões suportam o produto; não são garantidos 72 itens na tela. Se faltarem cartas, o produto é bloqueado. AUDITORIA-2002-2010.txt contém lista completa do catálogo anterior com registros pendentes.
+Conteúdo fechado: quantidades de Marik (42), Machina Mayhem (40) e Duelist Toolbox (44) com cópias repetidas conferidas; outros decks exigem quantidade exata. McDonald's 2002 (2 cartas/30 moedas), GX 2006 (3 cartas/40 moedas): sorteio uniforme pois as taxas reais não foram confirmadas. Duelist Packs (35 moedas): 3 comuns, 1 rara, 1 comum/foil com taxas estimadas; Hidden Arsenal (75 moedas): 4 Super e 1 Secret. Preços virtuais. Latas, Gold Series, Special Editions, Legendary Collection, demais estruturais e produtos além de 2010 ainda precisam de receitas específicas; não são vendidos como boosters comuns.
+
+MUSEU: Compras de colecionáveis registram o ID estável no save junto com o dinheiro e cartas. Recomprar não conta duas vezes. As coleções têm recompensa única. O mecanismo de resgate está implementado, mas RewardId=0 para cada grupo até selecionar os IDs corretos. Para configurar: adicionar uma entrada no legendary_cards.json com id, name, unlockYear, craftCost=300, maxCopies=1 e source="museum" (não aparece na forja nem pode ser forjada); atribuir seu ID ao RewardId do grupo correspondente no historical_shop.json. O ID precisa existir em .cdb local, e o ano precisa estar desbloqueado. Reinicie a campanha. Nenhum ID inventado foi incluído. As 3 lendárias da forja continuam a 300.
+
+IMAGENS: seis referências de imagem de produto foram configuradas (Tag Force 1/5, Forbidden Memories, McDonald's 2002/2006 e Shonen Jump vol.1 issue 1). Downloads externos podem falhar. Demais itens mostram Sem capa; coloque o arquivo JPG/PNG em Campanha/imagens-produtos/ com o nome Id de historical_shop.json, por exemplo mcdonald-s-promotional-cards.jpg. As imagens não foram baixadas/testadas. Direitos das artes pertencem aos respectivos titulares. Para distribuição pública, verifique permissões.
+
+FONTES HISTÓRICAS (além do catálogo do jogador):
+https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&pid=13305000&request_locale=en
+https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&pid=13305001&request_locale=en&rp=99999
+https://www.yugioh-card.com/en/products/past_products/starter2010/
+https://cubiccreativity.wordpress.com/2023/06/28/structure-deck-review-structure-deck-marik/
+https://cubiccreativity.wordpress.com/2023/09/06/structure-deck-review-machina-mayhem/
+https://cubiccreativity.wordpress.com/2023/09/20/yugioh-deck-review-starter-deck-duelist-toolbox/
+https://ftp.yugipedia.com/wiki/Hidden_Arsenal_(series)
+https://ftp.yugipedia.com/wiki/MDP2
+https://www.ygoprog.com/About
+
+TESTES: conferência estática do JSON e do cruzamento com o catálogo anterior concluída. Autotestes C# incluídos para raridades, crafting, produtos, save antigo, resgate e prevenção de recompensa repetida. Não executados: ambiente Linux sem .NET SDK/Windows Forms. Não foi testado com API atual, base CDB real ou downloads. Se a compilação falhar, envie o resultado-teste-v08.txt ou o erro da janela. Esta versão é um patch de teste, não uma build validada.

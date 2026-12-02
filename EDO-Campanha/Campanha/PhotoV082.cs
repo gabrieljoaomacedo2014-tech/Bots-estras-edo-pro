@@ -63,7 +63,7 @@ public partial class Campaign {
             string dir=Path.Combine(Home,"imagens","fotos-reais-v082");Directory.CreateDirectory(dir);string path=Path.Combine(dir,code+".jpg");var cached=LocalPhoto(path);if(cached!=null)return cached;
             // Do not keep stale failed downloads forever; also allow manual local images immediately.
             if(missingPhotos.TryGetValue(code,out var fail)&&DateTime.UtcNow-fail<TimeSpan.FromMinutes(3))return null;
-            var sources=PhotoSources();var urls=new List<string>();if(sources.TryGetValue(code,out var specific))urls.AddRange(specific);if(promo&&pr.Code!="JUMP"&&pr.Code!="JMP"&&sources.TryGetValue(pr.Code,out var byCode))urls.AddRange(byCode);
+            var sources=PhotoSources();var urls=new List<string>();if(sources.TryGetValue(code,out var specific))urls.AddRange(specific);if(promo&&!Historical(option).Expansion&&pr.Code!="JUMP"&&pr.Code!="JMP"&&sources.TryGetValue(pr.Code,out var byCode))urls.AddRange(byCode);
             if(!promo){try{var original=JsonSerializer.Deserialize<Dictionary<string,string>>(File.ReadAllText(Path.Combine(folder,"fontes.json")));if(original!=null&&original.TryGetValue(code,out var old))urls.Add(old);}catch{}}
             else {var h=Historical(option);if(h.Image!="")urls.Add(h.Image);}
             foreach(string u in urls.Distinct()){string? address=u.StartsWith("page:",StringComparison.Ordinal)?await PageCover(u[5..]):u;var art=await DownloadPhoto(address,path);if(art!=null)return art;}

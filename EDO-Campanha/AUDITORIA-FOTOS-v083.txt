@@ -1,0 +1,69 @@
+AUDITORIA DE IMAGENS — v0.8.3
+Arquivo imagens.rar: 374 JPEGs decodificados sem erro. 46 no cache v0.8.2.
+Escopo: catálogo histórico anterior até 2010; não é a lista ao vivo do jogo.
+Ausência = não há arquivo com a chave no cache v0.8.2. Pode haver imagem local no aplicativo não enviado.
+Fontes novas são referências, não downloads verificados no PC.
+
+COLECIONÁVEIS/DECKS HISTÓRICOS SEM CACHE: 25
+yu-gi-oh-power-of-chaos-yugi-the-destiny-limited-collector-s-edition.jpg | Power of Chaos: Yugi the Destiny | fonte específica nova
+yu-gi-oh-power-of-chaos-joey-the-passion-promotional-cards.jpg | Power of Chaos: Joey the Passion | fonte específica nova
+yu-gi-oh-gx-tag-force-2-promotional-cards.jpg | GX Tag Force 2 (PSP) | fonte específica nova
+yu-gi-oh-gx-tag-force-3-promotional-cards.jpg | GX Tag Force 3 (PSP) | fonte específica nova
+shonen-jump-vol-2-issue-1-promotional-card.jpg | Shonen Jump Vol. 2, Issue 1 | fonte específica nova
+shonen-jump-vol-3-issue-1-promotional-card.jpg | Shonen Jump Vol. 3, Issue 1 | fonte específica nova
+shonen-jump-vol-4-issue-1-promotional-card.jpg | Shonen Jump Vol. 4, Issue 1 | fonte específica nova
+shonen-jump-vol-4-issue-11-promotional-card.jpg | Shonen Jump Vol. 4, Issue 11 | fonte específica nova
+shonen-jump-vol-4-issue-12-promotional-card.jpg | Shonen Jump Vol. 4, Issue 12 | fonte específica nova
+shonen-jump-vol-5-issue-1-promotional-card.jpg | Shonen Jump Vol. 5, Issue 1 | fonte específica nova
+shonen-jump-vol-5-issue-11-promotional-card.jpg | Shonen Jump Vol. 5, Issue 11 | fonte específica nova
+shonen-jump-vol-5-issue-4-promotional-card.jpg | Shonen Jump Vol. 5, Issue 4 | página candidata por edição
+shonen-jump-vol-5-issue-6-promotional-card.jpg | Shonen Jump Vol. 5, Issue 6 | fonte específica nova
+shonen-jump-vol-5-issue-9-promotional-card.jpg | Shonen Jump Vol. 5, Issue 9 | fonte específica nova
+shonen-jump-vol-6-issue-5-promotional-card.jpg | Shonen Jump Vol. 6, Issue 5 | fonte específica nova
+shonen-jump-vol-7-issue-1-promotional-card.jpg | Shonen Jump Vol. 7, Issue 1 | página candidata por edição
+shonen-jump-vol-7-issue-11-promotional-card.jpg | Shonen Jump Vol. 7, Issue 11 | fonte específica nova
+shonen-jump-vol-7-issue-3-promotional-card.jpg | Shonen Jump Vol. 7, Issue 3 | página candidata por edição
+shonen-jump-vol-7-issue-9-promotional-card.jpg | Shonen Jump Vol. 7, Issue 9 | página candidata por edição
+shonen-jump-vol-8-issue-1-promotional-card.jpg | Shonen Jump Vol. 8, Issue 1 | fonte específica nova
+shonen-jump-vol-8-issue-11-promotional-card.jpg | Shonen Jump Vol. 8, Issue 11 | página candidata por edição
+shonen-jump-vol-8-issue-3-promotional-card.jpg | Shonen Jump Vol. 8, Issue 3 | fonte específica nova
+shonen-jump-vol-8-issue-5-promotional-card.jpg | Shonen Jump Vol. 8, Issue 5 | fonte específica nova
+shonen-jump-vol-8-issue-7-promotional-card.jpg | Shonen Jump Vol. 8, Issue 7 | fonte específica nova
+shonen-jump-vol-8-issue-9-promotional-card.jpg | Shonen Jump Vol. 8, Issue 9 | fonte específica nova
+
+BOXES CORE SEM CACHE (até 2010): 30
+MRL-BOX.jpg | Magic Ruler | fonte específica nova
+SRL-BOX.jpg | Spell Ruler | sem fonte nova
+PSV-BOX.jpg | Pharaoh's Servant | fonte específica nova
+LON-BOX.jpg | Labyrinth of Nightmare | fonte específica nova
+PGD-BOX.jpg | Pharaonic Guardian | fonte específica nova
+MFC-BOX.jpg | Magician's Force | fonte específica nova
+DCR-BOX.jpg | Dark Crisis | fonte específica nova
+IOC-BOX.jpg | Invasion of Chaos | fonte específica nova
+AST-BOX.jpg | Ancient Sanctuary | fonte específica nova
+SOD-BOX.jpg | Soul of the Duelist | fonte específica nova
+RDS-BOX.jpg | Rise of Destiny | fonte específica nova
+FET-BOX.jpg | Flaming Eternity | fonte específica nova
+TLM-BOX.jpg | The Lost Millennium | fonte específica nova
+CRV-BOX.jpg | Cybernetic Revolution | fonte específica nova
+EEN-BOX.jpg | Elemental Energy | sem fonte nova
+EOJ-BOX.jpg | Enemy of Justice | fonte específica nova
+POTD-BOX.jpg | Power of the Duelist | sem fonte nova
+CDIP-BOX.jpg | Cyberdark Impact | fonte específica nova
+STON-BOX.jpg | Strike of Neos | fonte específica nova
+FOTB-BOX.jpg | Force of the Breaker | sem fonte nova
+TAEV-BOX.jpg | Tactical Evolution | sem fonte nova
+TDGS-BOX.jpg | The Duelist Genesis | fonte específica nova
+CRMS-BOX.jpg | Crimson Crisis | fonte específica nova
+RGBT-BOX.jpg | Raging Battle | fonte específica nova
+ANPR-BOX.jpg | Ancient Prophecy | fonte específica nova
+SOVR-BOX.jpg | Stardust Overdrive | fonte específica nova
+ABPF-BOX.jpg | Absolute Powerforce | fonte específica nova
+TSHD-BOX.jpg | The Shining Darkness | fonte específica nova
+DREV-BOX.jpg | Duelist Revolution | fonte específica nova
+STBL-BOX.jpg | Starstrike Blast | sem fonte nova
+
+Não trocar fotos existentes. As fotos de box nunca devem ser substituídas por fotos de booster.
+Novos endereços podem bloquear acesso, expirar ou retornar WebP (GDI+ não suporta nativamente).
+As páginas Kapow para edições individuais são alternativas inferidas do padrão do catálogo, não foram todas abertas.
+O botão Baixar fotos existente cria %LOCALAPPDATA%\EDOProgression\fotos-pendentes.txt.

@@ -1,0 +1,7 @@
+EDO Campanha v0.8.3 — atualização de fontes de fotos (requer v0.8.2)
+
+Feche a campanha. Extraia este ZIP na pasta principal da campanha e aceite substituir Campanha/imagens-produtos/fontes-v082.json. Abra o aplicativo e clique LOJA > Baixar fotos.
+
+Não precisa recompilar código por causa deste JSON (o BAT usual pode recompilar). Nenhum save, bot, regra ou imagem existente é substituído. O cache continua no mesmo diretório. A janela continua exibindo v0.8.2: este patch altera apenas dados.
+
+As fontes são URLs de fotos e páginas dos produtos, não arquivos JPEG incorporados. Não foi possível testar os downloads nem a compilação neste ambiente. As imagens já presentes continuam sendo priorizadas. Veja AUDITORIA-FOTOS-v083.txt para as lacunas e limitações.

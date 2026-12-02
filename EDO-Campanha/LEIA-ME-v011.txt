@@ -1,0 +1,34 @@
+EDO CAMPANHA v0.1.1 — EXPANSÃO HISTÓRICA 2010–2026 (primeira etapa)
+
+Instalação: salve e feche a campanha. Copie a pasta %LOCALAPPDATA%\EDOProgression como backup.
+Extraia o PATCH sobre a pasta que contém 2_ABRIR_CAMPANHA.bat. Aceite substituir os arquivos.
+Alternativamente, extraia a versão completa em uma pasta nova. Requer SDK .NET 10 para Windows.
+Execute 1_TESTAR_v011.bat e, se passar, 2_ABRIR_CAMPANHA.bat. Clique Carregar catálogo para atualizar as cartas e os produtos; na loja, clique Baixar fotos.
+Não clique Nova campanha. O cache de fotos, save e economia existentes não foram alterados pelo patch.
+
+111 regras complementares candidatas: 54 decks fechados (51 fixos + 3 com bônus), 52 conjuntos de pacotes especiais, 5 Mega-Tins.
+O arquivo historical_expansion.json define código, nome, ano, tamanho, receita, display, preço e cópias adicionais onde cadastradas. Os boosters principais e produtos anteriores continuam no catálogo original. As regras só geram produtos se houver correspondência no catálogo TCG e o teste de composição passar; o número à venda será menor se houver lacunas de dados. Não é uma contagem de produtos efetivamente verificados em execução.
+Decks: um exemplar por impressão numerada em inglês, com cópias adicionais configuradas; os totais e limites são validados. Para alguns estruturais o inventário oficial completo ainda precisa de auditoria; produtos de bônus só são liberados se a composição puder ser reconstruída. O teste de quantidade não prova identidade completa da lista física. Não sorteia cinco cartas como deck.
+Pacotes: raridades por impressão e receitas específicas. Probabilidades de upgrades não divulgadas são estimadas; boxes simulam pacotes independentes, não a colação industrial. A Rarity Collection I/II usa 1/4 por Secret e 1/6 por Ultra para upgrades; a divisão entre raridades possíveis é estimada. Mega-Tins configuradas: 2020, 2021, 2022 (54 cartas), 2024 e 2025 (39 cartas). Não inclui a de 2023 ainda, pois exige promoção bônus separada.
+Preços existentes preservados. Novos valores propostos em moedas virtuais: 150 para tins e Gold Series 3; Rarity Collection I 75, II 100. Outros perfis seguem as referências do projeto. Preços podem ser ajustados pelo catálogo ou, quando aplicável, pela economia.
+Colecionáveis: descoberta automática de volumes de mangá e edições Shonen Jump posteriores a 2010, se houver uma impressão promocional unívoca e válida. Novos grupos ZEXAL, ARC-V, VRAINS e era moderna, sem IDs de recompensa. Compras continuam exclusivamente na loja.
+Fotos antigas e fontes cadastradas preservadas; novos produtos usam as rotas existentes quando aplicáveis. Imagens novas não foram baixadas/conferidas individualmente. Latas e promoções novas não usam fotos genéricas de códigos compartilhados.
+
+DIAGNÓSTICO: após carregar o catálogo, abra %LOCALAPPDATA%\EDOProgression\catalogo-expansao-2010-2026.txt. Ele registra os conjuntos resolvidos ou pendentes por código/nome, composição e impressão. O ano da campanha e a data real continuam limitando a venda.
+
+PENDÊNCIAS: faltam receitas completas de produtos mistos (Special Editions, Legendary Collections, caixas com vários conjuntos, muitas tins antigas, 2023, 2026, Gold Series além de GLD3, alguns produtos especiais e reedições), videogames posteriores a 2010, mangás e promoções com várias cartas/variações, fotos faltantes. Não foram tratados como boosters comuns. A expansão não é exaustiva.
+
+Verificação: arquivos JSON, regras, integridade do pacote e preservação do código/dados não alterados foram conferidos. Foram adicionados autotestes C# para perfis, contagem, cópias fixas, bloqueio de decks incompletos e bônus. Não foi possível executar o SDK .NET/WinForms ou obter o catálogo completo YGOPRODeck neste ambiente. Use o teste Windows e o diagnóstico antes de considerar o catálogo validado. O patch não inclui bin/obj para evitar executável antigo.
+
+Fontes de referência:
+https://www.yugioh-card.com/en/products/booster-pack/
+https://www.yugioh-card.com/en/products/structure-deck/
+https://www.yugioh-card.com/en/products/tins/
+https://www.yugioh-card.com/en/products/past_products/gs2010/
+https://ftp.yugipedia.com/wiki/Gold_Series_3
+https://www.yugioh-card.com/en/products/ra01/
+https://www.yugioh-card.com/en/products/ra02/
+https://www.yugioh-card.com/en/products/2024tin/
+https://www.yugioh-card.com/en/products/mp25/
+https://www.db.yugioh-card.com/yugiohdb/
+https://ygoprodeck.com/api-guide/

@@ -1,0 +1,39 @@
+name: Sincronizar fontes da campanha v0.9
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sincronizar-campanha-v09.yml'
+permissions:
+  contents: write
+concurrency:
+  group: sincronizar-campanha-v09
+  cancel-in-progress: false
+jobs:
+  sincronizar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Reconstruir e verificar fontes
+        shell: pwsh
+        run: ./scripts/sincronizar-campanha-v09.ps1 -Verificar
+      - name: Publicar arquivos verificados
+        shell: pwsh
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- EDO-Campanha EDO-Motor-Universal-Hotfix-v01
+          if ($LASTEXITCODE -ne 0) { throw 'Falha ao preparar fontes.' }
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { Write-Host 'Nenhuma alteracao.'; exit 0 }
+          if ($LASTEXITCODE -ne 1) { throw 'Falha ao comparar fontes.' }
+          git commit -m 'Sincroniza fontes da campanha v0.9 e hotfix universal'
+          if ($LASTEXITCODE -ne 0) { throw 'Falha no commit.' }
+          git push origin HEAD:main
+          if ($LASTEXITCODE -ne 0) { throw 'Falha no push; confira alteracoes concorrentes ou permissoes.' }
