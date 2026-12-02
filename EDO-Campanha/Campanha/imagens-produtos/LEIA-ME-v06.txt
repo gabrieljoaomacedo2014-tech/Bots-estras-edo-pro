@@ -1,0 +1,5 @@
+Prioridade das imagens: arquivo local, fonte específica em fontes.json, catálogo TCGCSV (selados) ou YGOPRODeck (booster).
+Exemplos de arquivos locais: SOI.jpg (booster), SOI-BOX.jpg (caixa), SDK.jpg (deck).
+Também aceita PNG; WebP depende do suporte do System.Drawing. Nunca use uma foto de booster em -BOX.
+As URLs pesquisadas são fotos reais de produtos, não arquivos de imagem inclusos no ZIP. Podem mudar ou ficar indisponíveis. Se falhar, a loja exibe "Sem foto" e um ícone distinto.
+Fontes de fotos: Fanatics Collect (LOB), Bidsquare (MRD), eBay (LOD/SDY/SDJ), Chaos Cards (SOI), KarmaTCG (SDK), BB Toy Store (SDP), Landry Pop (SD1). Demais: https://tcgcsv.com/docs (dados TCGplayer). Imagens pertencem aos respectivos titulares.

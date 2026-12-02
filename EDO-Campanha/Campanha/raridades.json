@@ -1,0 +1,10 @@
+{
+  "Profiles": {
+    "classic": {"Commons":8,"Rares":0,"Fallback":"Rare","Odds":{"Super Rare":0.1666666667,"Ultra Rare":0.0833333333,"Secret Rare":0.0322580645},"Description":"2002–2004: taxas históricas aproximadas (variavam por edição)."},
+    "gx": {"Commons":8,"Rares":0,"Fallback":"Rare","Odds":{"Super Rare":0.1666666667,"Ultra Rare":0.0833333333,"Secret Rare":0.0322580645,"Ultimate Rare":0.0416666667,"Ghost Rare":0.0034722222},"Description":"2004–2008: Ultimate/Ghost apenas quando impressas no conjunto. Taxas estimadas."},
+    "prefoil": {"Commons":7,"Rares":1,"Fallback":"Common","Odds":{"Super Rare":0.20,"Ultra Rare":0.0833333333,"Secret Rare":0.0416666667,"Ultimate Rare":0.0333333333,"Ghost Rare":0.0034722222},"Description":"2008–2015: uma Rare garantida, foil não garantida. Taxas aproximadas."},
+    "foil": {"Commons":7,"Rares":1,"Fallback":"Super Rare","Odds":{"Ultra Rare":0.1666666667,"Secret Rare":0.0833333333,"Starlight Rare":0.0034722222},"Description":"2016–2020: foil garantida; Ultra 1/6, Secret 1/12. Starlight estimada."},
+    "modern": {"Commons":8,"Rares":0,"Fallback":"Super Rare","Odds":{"Ultra Rare":0.1666666667,"Secret Rare":0.0833333333,"Starlight Rare":0.0034722222,"Quarter Century Secret Rare":0.0138888889},"Description":"2020+: foil garantida. Raridades especiais com taxas estimadas, apenas se presentes."}
+  },
+  "Overrides": {"SOD":"gx","TDGS":"prefoil","BOSH":"foil","ETCO":"modern"}
+}

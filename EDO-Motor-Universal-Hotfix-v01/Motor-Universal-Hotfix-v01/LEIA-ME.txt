@@ -1,0 +1,45 @@
+EDO Duelist Campaign - Motor universal v0.1 (experimental)
+Base: WindBot Modular v0.5.2. Substitui o hotfix Chaos v0.1, se instalado.
+
+INSTALACAO WINDOWS
+1. Feche EDOPro e WindBot.
+2. Execute INSTALAR_CORRECAO.bat. Enter usa C:\ProjectIgnis.
+3. Aguarde o resultado do build. Requer SDK .NET e Developer Pack .NET Framework 4.8.
+4. Abra o EDOPro e teste os bots. Nao precisa baixar modelo ou reinstalar decks.
+O script compila ExecutorBase.dll, verifica identidade da DLL e guarda backup antes da troca.
+Nao altera perfis, decks, bots.json, economia, saves, Ollama nem WindBot.exe.
+Nao use por cima de uma versao futura ou de uma biblioteca com alteracoes locais diferentes.
+
+ESCOPO
+Todos os bots que usam CampaignPilot/CampaignExecutor (CMP_), inclusive 2003 e 2004.
+Bots tradicionais e ToonLucky com seu motor exclusivo nao recebem estas regras.
+- Remocao, destruicao, negacao e controle com candidatos proprios e adversarios no campo:
+  se houver adversarios suficientes, seleciona-os diretamente sem chamar Ollama.
+- Custos com cartas proprias: preserva chefes, starters, buscas e recursos recorrentes.
+- Banimento de cemiterio proprio nao e bloqueado; para chefes Chaos tenta LIGHT/DARK
+  quando o prompt oferece duas cartas e a origem e conhecida.
+- BLS e Chaos Sorcerer: verifica se ha alvo inimigo apropriado antes de oferecer efeito.
+- Regras especificas para Hammer Shot, Snatch Steal, Smashing Ground, Exiled Force e outras.
+- Nao interfere em materiais de fusao/sincro/xyz/link, seletores explicitos ou bots normais.
+- Contexto ambiguo ou zonas misturadas: volta ao piloto existente. Efeitos obrigatorios
+  nao podem ser desfeitos quando o motor do jogo nao aceita cancelar.
+- Excecoes futuras: campo opcional AllowOwnRemoval (array de IDs DAS CARTAS QUE ATIVAM
+  o efeito, nao dos alvos) no JSON do perfil permite ignorar o filtro deterministico
+  para efeitos de auto-remocao estrategica, como destruicao/banimento de recursos proprios.
+  Ainda nao ha deteccao automatica de todos os efeitos/combos. Excecao nao garante que
+  o Ollama va escolher o alvo ideal. Perfis antigos continuam validos sem esse campo.
+
+DIAGNOSTICO
+%LOCALAPPDATA%\WindBot-Campaign\decisions.log: SAFE OFFENSE, SAFE GRAVE, SAFE RESOURCE,
+SAFE RULE skip banish, SAFE WARNING, SAFE CANCEL.
+Teste: Chaos Control com campo vazio adversario, campo misto e invocacao LUZ/TREVAS;
+Arkana com remocao; Rex e Joey com sacrificio; demais bots com armadilhas.
+Se houver problema, feche jogo e bot e restaure o backup ExecutorBase.dll.pre-universal-*.bak
+indicado pelo instalador como ExecutorBase.dll.
+
+LINUX / GITHUB
+Fonte e ALTERACOES.diff incluidos. Diff relativo ao codigo Windows v0.5.2 original.
+Nao altera o repositorio automaticamente. Port Linux deve mesclar as mudancas e compilar.
+Validacao local: integridade do pacote e revisao estatica. Nao houve compilacao .NET nem
+partida neste ambiente; o instalador compila no Windows antes de modificar a instalacao.
+Licencas originais preservadas.
