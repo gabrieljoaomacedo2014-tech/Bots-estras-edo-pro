@@ -1,0 +1,7 @@
+EDO Campanha v0.8.5 — fontes de fotos
+
+Extraia sobre a pasta principal da v0.8.4, com a campanha fechada. Aceite substituir fontes-v082.json. Abra novamente e clique Baixar fotos. Nenhum código, save ou cache é substituído.
+
+Escopo: POTD-BOX e as 5 edições do volume 6 (1, 3, 5, 9, 12). Novas referências e alternativas; as demais entradas foram preservadas. O número da versão da interface pode permanecer igual, pois o patch é apenas de dados.
+
+Os downloads não puderam ser testados neste ambiente. Se alguma foto continuar pendente, abra FOTOS-MANUAIS-v085.html e salve a imagem com o nome indicado em Campanha\imagens-produtos. O aplicativo procura esses arquivos antes de consultar a internet.

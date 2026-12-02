@@ -1,0 +1,13 @@
+EDO Campanha v0.7.1 - custo lendario de 300 excedentes
+
+Requer v0.7 instalada. Feche o EDOPro e a campanha.
+Extraia na pasta raiz da campanha (a que contem 2_ABRIR_CAMPANHA.bat).
+Substitua os tres arquivos dentro de Campanha.
+Execute 1_TESTAR_v07.bat (ja existente), depois 2_ABRIR_CAMPANHA.bat.
+
+Os tres deuses passam a custar 300 excedentes cada (900 no total).
+O save nao e modificado por este patch. Lendarias ja obtidas continuam validas.
+A cobranca, protecao de tres copias, whitelist e raridades continuam iguais.
+O teste agora verifica 300 excedentes aceitos e 299 rejeitados.
+Nao requer alteracoes no WindBot.
+Testes de compilacao Windows nao executados neste ambiente.

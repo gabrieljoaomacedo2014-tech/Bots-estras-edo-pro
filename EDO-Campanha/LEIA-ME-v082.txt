@@ -1,0 +1,20 @@
+EDO Campanha v0.8.2 - Fotos reais de produtos
+
+Requer v0.8 ou v0.8.1. Feche a campanha antes de copiar o patch.
+1. Extraia o ZIP sobre a pasta EDO-Campanha (a que contém 2_ABRIR_CAMPANHA.bat).
+2. Aceite substituir os arquivos .cs. Execute 1_TESTAR_v08.bat se desejar.
+3. Execute 2_ABRIR_CAMPANHA.bat e entre na loja (título v0.8.2).
+4. Use Baixar fotos para tentar todos os produtos reais da era atual. A interface mostra o progresso e, ao terminar, o total de fotos disponíveis e pendentes.
+   As fotos também são carregadas automaticamente ao navegar na loja/museu.
+
+O patch contém referências de fotos encontradas na web, ISBNs verificados para capas dos mangás, busca por edição da Shonen Jump, correção da correspondência de nomes de decks no TCGCSV e uma busca adicional de imagens de embalagem na Yugipedia.
+Os arquivos das imagens NÃO estão embutidos: a conexão externa do ambiente de desenvolvimento não permitiu baixá-los. A disponibilidade depende dos servidores no PC do jogador. Não é garantido que todas as fotos sejam encontradas; endereços de lojas podem expirar. Fotos de algumas edições podem ser de outra região/reimpressão do mesmo produto. O filtro de box não reutiliza o booster.
+
+Cache: %LOCALAPPDATA%\EDOProgression\imagens\fotos-reais-v082\
+Relatório: %LOCALAPPDATA%\EDOProgression\fotos-pendentes.txt
+Para uma foto ainda pendente, coloque um JPG ou PNG com o nome indicado no relatório em Campanha\imagens-produtos. Ex.: GLAS-BOX.jpg, 5DS1.jpg, shonen-jump-vol-7-issue-1-promotional-card.jpg.
+
+Museu continua somente com os itens já obtidos, sem compras. A recompensa por conclusão continua no museu.
+Nenhum save, configuração de economia, raridade, deck, bot ou whitelist é substituído. Não inicie nova campanha.
+
+Verificação: inspeção do código e estrutura do pacote; não foi possível compilar WinForms nem testar os downloads no ambiente Linux sem SDK .NET. Use os testes existentes da v0.8 no Windows.

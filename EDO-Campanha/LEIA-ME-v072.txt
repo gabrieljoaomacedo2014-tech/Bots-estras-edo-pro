@@ -1,0 +1,5 @@
+HOTFIX v0.7.2 - Produtos da loja
+
+Feche a campanha e o EDOPro. Extraia na pasta principal EDO-Campanha (a que contém 2_ABRIR_CAMPANHA.bat). Substitua Campanha/Program.cs. Execute 1_TESTAR_v07.bat e depois 2_ABRIR_CAMPANHA.bat. Na loja, Atualizar catálogo se necessário.
+
+Não modifica saves, custos, bots, arquivos de raridade ou crafting. Mantém a regra de 300 excedentes se a v0.7.1 já estiver instalada. Corrige a seleção de produtos antes de agrupar por código. Não adiciona produtos não classificados, nem fotos. Teste de seleção com catálogo anterior realizado em Python; compilação Windows não executada.

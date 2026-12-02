@@ -1,0 +1,18 @@
+EDO Campanha v0.8.1 - Hotfix Loja/Museu
+
+Mudanças:
+1. Museu histórico agora é apenas visualização dos colecionáveis já obtidos.
+   - Itens não são mais comprados dentro do museu.
+   - Para aparecer no museu, o item precisa ser comprado/obtido na loja.
+2. Loja e museu agora usam fallback visual por produto.
+   - Quando a imagem externa/local não existir, o item ainda aparece com uma capa gerada com tipo, código e nome.
+   - O objetivo é eliminar os blocos vazios/'Sem foto'.
+
+Arquivos alterados:
+- Campanha/HistoricalV08.cs
+- Campanha/ShopV06.cs
+
+Instalação:
+- Feche a campanha.
+- Extraia os arquivos do patch sobre a pasta da campanha v0.8.
+- Substitua os arquivos quando solicitado.
