@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 
 static class Program {
     [STAThread] static void Main(string[] args) {
+        if(args.Contains("--self-test-v09")){try{V06Tests.Run();V07Tests.Run();V08Tests.Run();ProtocolObserver.SelfTest();ProtocolObserver.GroupSelfTest();GroupRules.SelfTest();File.WriteAllText("resultado-teste-v09.txt","OK: testes anteriores, protocolo 1x1 e grupo, equipes, resultado e comprovante.");}catch(Exception e){File.WriteAllText("resultado-teste-v09.txt",e.ToString());Environment.ExitCode=1;}return;}
         if(args.Contains("--self-test-v08")){try{V06Tests.Run();V07Tests.Run();V08Tests.Run();File.WriteAllText("resultado-teste-v08.txt","OK: testes anteriores, produtos históricos e recompensas.");}catch(Exception e){File.WriteAllText("resultado-teste-v08.txt",e.ToString());Environment.ExitCode=1;}return;}
         if(args.Contains("--self-test-v07")){try{V06Tests.Run();V07Tests.Run();File.WriteAllText("resultado-teste-v07.txt","OK: raridades, save, backup, crafting, proteção das 3 cópias, limites, época e leitura CDB.");}catch(Exception e){File.WriteAllText("resultado-teste-v07.txt",e.ToString());Environment.ExitCode=1;}return;}
         if(args.Contains("--self-test")){try{V06Tests.Run();File.WriteAllText("resultado-teste-v06.txt","OK: 5 perfis de raridade, tamanhos, duplicatas, garantia, save e backup.");}catch(Exception e){File.WriteAllText("resultado-teste-v06.txt",e.ToString());Environment.ExitCode=1;}return;}
@@ -27,14 +28,14 @@ public class Card {
 public class CatalogCorrection { public string Region {get;set;}=""; public string Date {get;set;}=""; public Card Card {get;set;}=new(); }
 public class Stage { public string Date {get;set;}=""; public string Name {get;set;}=""; public int Cost {get;set;} }
 public class RewardRule { public string Engine {get;set;}=""; public string DeckHash {get;set;}=""; public int Coins {get;set;} }
-public class Economy { public int DefaultWin {get;set;}=100; public int BoosterPrice {get;set;}=50; public int CardsPerBooster {get;set;}=5; public List<RewardRule> BotRewards {get;set;}=new(); public List<Stage> Stages {get;set;}=new(); public Dictionary<string,int> ProductPrices {get;set;}=new(); }
+public class Economy { public int DefaultWin {get;set;}=100; public int? GroupWin {get;set;} public int BoosterPrice {get;set;}=50; public int CardsPerBooster {get;set;}=5; public List<RewardRule> BotRewards {get;set;}=new(); public List<Stage> Stages {get;set;}=new(); public Dictionary<string,int> ProductPrices {get;set;}=new(); }
 public class ShopRule { public string Code {get;set;}=""; public string Kind {get;set;}=""; public int Price {get;set;}=0; public int PackSize {get;set;}=9; public int PacksPerBox {get;set;}=24; public int ExpectedCount {get;set;}=0; public List<string> Cards {get;set;}=new(); public string Date {get;set;}=""; public string Name {get;set;}=""; public string HistoricalId {get;set;}=""; }
 public class ShopConfig { public List<string> CoreBoosterCodes {get;set;}=new(); public List<ShopRule> Products {get;set;}=new(); public int DeckPrice {get;set;}=300; public int BoxDiscountPercent {get;set;}=15; }
 public class CatalogSnapshot { public int RarityVersion {get;set;} public List<Card> Cards {get;set;}=new(); public List<Product> Products {get;set;}=new(); }
 public class Product { public string Name {get;set;}=""; public string Code {get;set;}=""; public string Date {get;set;}=""; public string Image {get;set;}=""; }
 public record PackOption(string Name, int Category, Product? Product=null, ShopRule? Rule=null) { public override string ToString()=>Name; }
 public class StarterDefinition { public string Name {get;set;}="Starter Deck Yugi"; public List<string> Cards {get;set;}=new(); }
-public class SaveData { public HashSet<string> Collectibles {get;set;}=new(); public HashSet<string> MuseumRewards {get;set;}=new(); public Dictionary<int,Dictionary<string,int>> OwnedPrints {get;set;}=new();
+public class SaveData { public HashSet<string> GroupReceiptIds {get;set;}=new(); public List<GroupGuestEvidence> GroupGuestEvidence {get;set;}=new(); public HashSet<string> Collectibles {get;set;}=new(); public HashSet<string> MuseumRewards {get;set;}=new(); public Dictionary<int,Dictionary<string,int>> OwnedPrints {get;set;}=new();
     public string Cutoff {get;set;}=""; public int Year {get;set;}=2004; public string Region {get;set;}="tcg";
     public int Coins {get;set;}=100; public int Wins {get;set;} public int Losses {get;set;}
     public bool Starter {get;set;} public List<int> StarterIds {get;set;}=new(); public Dictionary<int,int> Owned {get;set;}=new();
@@ -64,7 +65,7 @@ public partial class Campaign : Form {
     static DateTime StageDate(Stage st)=>DateTime.ParseExact(st.Date,"yyyy-MM-dd",CultureInfo.InvariantCulture);
     Stage? NextStage()=>economy.Stages.Where(st=>StageDate(st)>Cutoff).OrderBy(StageDate).FirstOrDefault();
     void ReadEconomy(){var path=Path.GetFullPath(configPath);var e=JsonSerializer.Deserialize<Economy>(File.ReadAllText(path),new JsonSerializerOptions{PropertyNameCaseInsensitive=true})??throw new Exception("economia.json inválido");
-        if(e.DefaultWin<0||e.BoosterPrice<1||e.CardsPerBooster<1||e.CardsPerBooster>20||e.Stages.Count==0||e.Stages.Any(x=>x.Cost<0)||e.BotRewards.Any(x=>x.Coins<0)||e.ProductPrices.Values.Any(x=>x<1))throw new Exception("Preços/recompensas inválidos em economia.json.");
+        if(e.DefaultWin<0||e.GroupWin is <0||e.BoosterPrice<1||e.CardsPerBooster<1||e.CardsPerBooster>20||e.Stages.Count==0||e.Stages.Any(x=>x.Cost<0)||e.BotRewards.Any(x=>x.Coins<0)||e.ProductPrices.Values.Any(x=>x<1))throw new Exception("Preços/recompensas inválidos em economia.json.");
         e.Stages=e.Stages.OrderBy(StageDate).ToList(); if(e.Stages.Select(x=>x.Date).Distinct().Count()!=e.Stages.Count)throw new Exception("Datas repetidas em economia.json.");economy=e;}
     int PackPrice(PackOption? p){if(p?.Product is not Product pr)return economy.BoosterPrice;
         if(p.Rule?.HistoricalId is string h&&h!=""&&p.Category==7)return p.Rule.Price;
@@ -106,6 +107,7 @@ public partial class Campaign : Form {
         saveStatus.Text=existing?"Save carregado: "+File.GetLastWriteTime(savePath).ToString("dd/MM HH:mm:ss"):"Novo save";
         if(existing&&!File.Exists(savePath+".v06.bak"))File.Copy(savePath,savePath+".v06.bak");
         ReadEconomy();ReadShop();ReadMuseum();ReadLegendary();ScanLegendary();
+        if(existing&&!File.Exists(savePath+".v09.bak"))File.Copy(savePath,savePath+".v09.bak");
         if(existing&&!File.Exists(savePath+".v08.bak"))File.Copy(savePath,savePath+".v08.bak");
         if(existing&&!File.Exists(savePath+".v07.bak"))File.Copy(savePath,savePath+".v07.bak");
         if(existing&&!File.Exists(savePath+".v05.bak"))File.Copy(savePath,savePath+".v05.bak");
@@ -117,7 +119,7 @@ public partial class Campaign : Form {
             Save();
         }
         if(Cutoff<StageDate(economy.Stages[0])){state.Cutoff=economy.Stages[0].Date;state.Year=Cutoff.Year;Log("MIGRAÇÃO: acervo anterior a 2004 liberado, sem cobrança. Coleção e saldo preservados.");Save();}
-        Text="EDO • Campanha de Duelistas v0.8"; Size=new Size(1160,820); MinimumSize=new Size(850,600); StartPosition=FormStartPosition.CenterScreen; Font=new Font("Segoe UI",10); BackColor=Color.FromArgb(22,27,39); ForeColor=Color.White;
+        Text="EDO • Campanha de Duelistas v0.9"; Size=new Size(1160,820); MinimumSize=new Size(850,600); StartPosition=FormStartPosition.CenterScreen; Font=new Font("Segoe UI",10); BackColor=Color.FromArgb(22,27,39); ForeColor=Color.White;
         var main=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=1,RowCount=5,Padding=new Padding(18)};
         main.RowStyles.Add(new RowStyle(SizeType.Absolute,48)); main.RowStyles.Add(new RowStyle(SizeType.AutoSize)); main.RowStyles.Add(new RowStyle(SizeType.AutoSize)); main.RowStyles.Add(new RowStyle(SizeType.Percent,100)); main.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         var header=new Label{Text="EDO / CAMPANHA",Font=new Font("Segoe UI",21,FontStyle.Bold),Dock=DockStyle.Fill,ForeColor=Color.FromArgb(238,191,91)};
@@ -125,15 +127,16 @@ public partial class Campaign : Form {
         var setup=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoSize=true,WrapContents=true};
         setup.Controls.AddRange(new Control[]{eraLabel,shopButton,forgeButton,museumButton,manualSave,sync,advance,folder,launch,export,annual,settings,newGame}); main.Controls.Add(setup,0,1);
         var actions=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoSize=true,WrapContents=true}; pack.Width=310;
-        actions.Controls.AddRange(new Control[]{starter,arm,cancel,view,monitorStatus});main.Controls.Add(actions,0,2);
+        actions.Controls.AddRange(new Control[]{starter,arm,cancel,view,groupNetwork,groupClaim,monitorStatus});main.Controls.Add(actions,0,2);
         var split=new SplitContainer{Dock=DockStyle.Fill,Orientation=Orientation.Vertical,Size=new Size(960,400),SplitterDistance=460};
         var left=new TableLayoutPanel{Dock=DockStyle.Fill,RowCount=4};left.RowStyles.Add(new RowStyle(SizeType.Absolute,30));left.RowStyles.Add(new RowStyle(SizeType.Absolute,30));left.RowStyles.Add(new RowStyle(SizeType.Absolute,30));left.RowStyles.Add(new RowStyle(SizeType.Percent,100));left.Controls.Add(new Label{Text="COLEÇÃO / quantidade de cópias",Dock=DockStyle.Fill},0,0);left.Controls.Add(search,0,1);left.Controls.Add(onlyOwned,0,2);left.Controls.Add(collection,0,3);split.Panel1.Controls.Add(left);
         var right=new TableLayoutPanel{Dock=DockStyle.Fill,RowCount=2};right.RowStyles.Add(new RowStyle(SizeType.Absolute,32));right.RowStyles.Add(new RowStyle(SizeType.Percent,100));right.Controls.Add(new Label{Text="DIÁRIO / recompensas",Dock=DockStyle.Fill},0,0);right.Controls.Add(history,0,1);split.Panel2.Controls.Add(right);main.Controls.Add(split,0,3);
         var bottom=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoSize=true,FlowDirection=FlowDirection.TopDown,WrapContents=false};bottom.Controls.Add(stats);bottom.Controls.Add(saveStatus);bottom.Controls.Add(status);main.Controls.Add(bottom,0,4);Controls.Add(main);
-        foreach(var b in new[]{sync,folder,launch,export,annual,starter,arm,cancel,buy,view,advance,settings,newGame,shopButton,forgeButton,museumButton,manualSave}){b.FlatStyle=FlatStyle.Flat;b.BackColor=Color.FromArgb(47,61,82);b.ForeColor=Color.White;b.Padding=new Padding(4);}
+        foreach(var b in new[]{sync,folder,launch,export,annual,starter,arm,cancel,buy,view,advance,settings,newGame,shopButton,forgeButton,museumButton,manualSave,groupNetwork,groupClaim}){b.FlatStyle=FlatStyle.Flat;b.BackColor=Color.FromArgb(47,61,82);b.ForeColor=Color.White;b.Padding=new Padding(4);}
         launch.BackColor=Color.FromArgb(49,83,69);collection.BackColor=Color.FromArgb(33,40,54);collection.ForeColor=Color.White;history.BackColor=collection.BackColor;history.ForeColor=Color.White;
         sync.Click+=async (_,_)=>await LoadEra(); advance.Click+=async (_,_)=>await LoadEra(true);
         newGame.Click+=async (_,_)=>{Safe(NewGame);if(!state.Starter&&!loading&&state.Pending=="")await LoadEra();};
+        groupNetwork.Click+=(_,_)=>Safe(GroupSettings);groupClaim.Click+=(_,_)=>Safe(ImportGroup);
         museumButton.Click+=(_,_)=>Safe(OpenMuseum);shopButton.Click+=(_,_)=>Safe(OpenShop);forgeButton.Click+=(_,_)=>Safe(OpenForge);manualSave.Click+=(_,_)=>Safe(()=>{Save();status.Text="Save gravado • "+DateTime.Now.ToString("HH:mm:ss");});
         launch.Click+=(_,_)=>Safe(LaunchEdo); annual.Click+=(_,_)=>Safe(ExportAnnual);
         search.TextChanged+=(_,_)=>RefreshCollection();onlyOwned.CheckedChanged+=(_,_)=>RefreshCollection();
@@ -146,7 +149,7 @@ public partial class Campaign : Form {
         if(state.Pending!=""&&!File.Exists(Path.Combine(Home,state.Pending+".result"))){Log("Duelo anterior sem resultado: encerrado ao reabrir o monitor.");state.Pending="";Save();}
         if(File.Exists(pendingPath))File.Delete(pendingPath);RefreshUi();
         FormClosed+=(_,_)=>{timer.Stop();monitor?.Dispose();try{if(state.Pending==""&&File.Exists(pendingPath))File.Delete(pendingPath);}catch{}};
-        status.Text=pool.Count==0?"Clique em Carregar catálogo. Internet na primeira consulta.":rarityVersion==0?"Catálogo antigo: clique em Carregar catálogo para ativar raridades. Duelos continuam disponíveis.":"Catálogo local carregado. Duelos locais 1x1, Best of 1.";
+        status.Text=pool.Count==0?"Clique em Carregar catálogo. Internet na primeira consulta.":rarityVersion==0?"Catálogo antigo: clique em Carregar catálogo para ativar raridades. Duelos continuam disponíveis.":"Catálogo local carregado. Duelos 1x1 e grupos, Best of 1.";
         Shown+=async (_,_)=>{if(pool.Count==0||(!state.Starter&&state.Pending==""))await LoadEra();else{Safe(ExportStarterDeck);AutoExport();}Safe(StartMonitor);};
     }
     void NewGame(){if(loading||state.Pending!="")return;ReadEconomy();if(MessageBox.Show("Iniciar nova campanha TCG com todas as cartas anteriores a 2004 disponíveis? O save atual será arquivado e a coleção ativa começará do zero. Os bots não serão alterados.","Nova campanha",MessageBoxButtons.YesNo,MessageBoxIcon.Warning)!=DialogResult.Yes)return;
@@ -209,7 +212,7 @@ public partial class Campaign : Form {
         if(onlyOwned.Checked)foreach(var p in state.Owned.Where(x=>Legendary(x.Key)==null&&!byId.ContainsKey(x.Key)&&(text.Length==0||x.Key.ToString().Contains(text))))collection.Items.Add($"{p.Value}x  ID {p.Key} (fora do catálogo)");collection.EndUpdate();}
     void RefreshUi(){stats.Text=$"Era: {state.Region.ToUpperInvariant()} {Cutoff:dd/MM/yyyy}  |  Moedas: {state.Coins}  |  Vitórias: {state.Wins}  |  Derrotas: {state.Losses}  |  Coleção: {state.Owned.Values.Sum()} cartas  |  Pool: {pool.Count} cartas";
         eraLabel.Text=$"{state.Region.ToUpperInvariant()} • até {Cutoff:dd/MM/yyyy}";RefreshCollection();history.Lines=state.History.ToArray();
-        bool ready=pool.Count>0&&!loading&&state.Pending=="";shopButton.Enabled=pool.Count>0&&!loading;forgeButton.Enabled=!loading;museumButton.Enabled=!loading;manualSave.Enabled=!loading;annual.Enabled=!loading&&allCards.Count>0;sync.Enabled=!loading&&(state.Pending==""||pool.Count==0);starter.Enabled=ready&&!state.Starter;arm.Enabled=!loading&&state.Pending=="";launch.Enabled=!loading;buy.Enabled=ready&&state.Starter&&state.Coins>=PackPrice(SelectedPack);buy.Text=$"{(SelectedPack?.Category==5?"Comprar deck":"Abrir")} ({PackPrice(SelectedPack)} moedas)";export.Enabled=ready;cancel.Enabled=state.Pending!=""&&!loading;folder.Enabled=!loading&&state.Pending=="";pack.Enabled=!loading&&state.Pending=="";newGame.Enabled=!loading&&state.Pending=="";
+        bool ready=pool.Count>0&&!loading&&state.Pending=="";groupNetwork.Enabled=!loading&&state.Pending=="";groupClaim.Enabled=ready&&state.GroupGuestEvidence.Count>0;shopButton.Enabled=pool.Count>0&&!loading;forgeButton.Enabled=!loading;museumButton.Enabled=!loading;manualSave.Enabled=!loading;annual.Enabled=!loading&&allCards.Count>0;sync.Enabled=!loading&&(state.Pending==""||pool.Count==0);starter.Enabled=ready&&!state.Starter;arm.Enabled=!loading&&state.Pending=="";launch.Enabled=!loading;buy.Enabled=ready&&state.Starter&&state.Coins>=PackPrice(SelectedPack);buy.Text=$"{(SelectedPack?.Category==5?"Comprar deck":"Abrir")} ({PackPrice(SelectedPack)} moedas)";export.Enabled=ready;cancel.Enabled=state.Pending!=""&&!loading;folder.Enabled=!loading&&state.Pending=="";pack.Enabled=!loading&&state.Pending=="";newGame.Enabled=!loading&&state.Pending=="";
         var next=NextStage();advance.Text=next==null?"Última etapa":"Avançar: "+next.Name+" ("+next.Cost+" moedas)";advance.Enabled=ready&&state.Starter&&next!=null&&state.Coins>=next.Cost;
         var p=SelectedPack;packDetails.Text=$"{PackCount(p)} cartas • {PackPrice(p)} moedas\n"+(p?.Product is Product pr?$"TCG: {pr.Code} • {pr.Date}\n"+(p.Category==5?"Deck completo — conteúdo fixo":p.Category==6?$"{p.Rule!.PacksPerBox} boosters • sorteio de campanha":"Pacote • sorteio de campanha"):"Seleção aleatória da época");
     }
@@ -321,7 +324,7 @@ public partial class Campaign : Form {
     }
     void StartMonitor(){if(state.Pending!="")return;monitor?.Dispose();monitorReady=false;idleToken="";closedAt=DateTime.MinValue;
         if(File.Exists(pendingPath))File.Delete(pendingPath);
-        monitorStatus.Text="Conectando ao monitor local…";ProtocolObserver.SelfTest();monitor=new LocalDuelMonitor(MonitorPort());
+        monitorStatus.Text="Conectando ao monitor local…";ProtocolObserver.SelfTest();monitor=new LocalDuelMonitor(MonitorPort(),GuestHost());
     }
     void IdleToken(){if(!monitorReady||state.Pending!=""||pool.Count==0||!state.Starter||loading||idleToken!="")return;
         idleToken=Guid.NewGuid().ToString("N");string tmp=pendingPath+".auto.tmp";File.WriteAllText(tmp,idleToken,new UTF8Encoding(false));File.Move(tmp,pendingPath,true);
@@ -340,6 +343,7 @@ public partial class Campaign : Form {
         if(state.Pending!=""){CollectResult();if(state.Pending!=""){Log("Duelo anterior encerrado sem resultado verificável.");ClearPending();}}
         closedAt=DateTime.MinValue;if(idleToken==""){status.Text="Duelo sem prêmio: catálogo ou monitor não estava pronto antes da partida.";return;}
         state.Pending=idleToken;idleToken="";state.AutoOutcome="";state.PendingDeck="Deck real enviado pelo EDOPro";state.AutoHand=start.Hand;
+        if(start.Group!=null){BeginGroup(start);return;}
         state.AutoRivalIds=start.Rival==null?new():start.Rival.MainExtra.Concat(start.Rival.Side).ToList();
         string playerReason=ValidateWire(start.Player,true,out int main,out int extra);state.Main=main;state.Extra=extra;
         // Keep historical opponent restriction from v0.4. Opponent need not own cards from player's collection.
@@ -350,22 +354,22 @@ public partial class Campaign : Form {
         Log(msg);Save();RefreshUi();status.Text=msg;monitorStatus.Text=state.AutoVerified?"Monitor: duelo validado automaticamente.":"Monitor: duelo não elegível.";
     }
     void Cancel(){if(state.Pending=="")return;if(MessageBox.Show("Cancelar a recompensa pendente?","Campanha",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;ClearPending();status.Text="Duelo cancelado.";}
-    void ClearPending(){state.Pending="";state.AutoVerified=false;state.AutoReason="";state.AutoOutcome="";state.AutoRivalIds.Clear();Save();if(File.Exists(pendingPath))File.Delete(pendingPath);idleToken="";closedAt=DateTime.MinValue;RefreshUi();IdleToken();}
+    void ClearPending(){state.Pending="";state.AutoVerified=false;state.AutoReason="";state.AutoOutcome="";state.AutoRivalIds.Clear();Save();activeGroup=null;activeGroupDeck=null;if(File.Exists(pendingPath))File.Delete(pendingPath);idleToken="";closedAt=DateTime.MinValue;RefreshUi();IdleToken();}
     void AutoTick(){
         if(monitor!=null)while(monitor.Events.TryDequeue(out var ev)){
             if(ev.Kind=="ready"){monitorReady=true;monitorStatus.Text=ev.Message;IdleToken();}
             else if(ev.Kind=="error"){monitorReady=false;monitorStatus.Text="Monitor indisponível: "+ev.Message;status.Text="Instale Npcap e reative o monitor. Sem captura não há prêmio.";if(state.Pending==""&&File.Exists(pendingPath))File.Delete(pendingPath);idleToken="";}
             else if(ev.Kind=="start"&&ev.Start!=null){if(!loading)BeginAutomatic(ev.Start);else{if(File.Exists(pendingPath))File.Delete(pendingPath);idleToken="";status.Text="Duelo iniciado durante carregamento; não elegível.";}}
-            else if(ev.Kind=="outcome"&&state.Pending!=""){state.AutoOutcome=ev.Message;Save();}
+            else if(ev.Kind=="outcome"&&state.Pending!=""){state.AutoOutcome=ev.Message;Save();if(activeGroup!=null)FinishGroup();}
             else if(ev.Kind=="closed"&&state.Pending!="")closedAt=DateTime.UtcNow;
         }
-        if(loading)return;CollectResult();if(monitor==null&&state.Pending=="")StartMonitor();
-        if(state.Pending!=""&&closedAt!=DateTime.MinValue&&DateTime.UtcNow-closedAt>TimeSpan.FromSeconds(10)){Log("Duelo encerrado sem resultado do WindBot; sem prêmio.");ClearPending();status.Text="Aguardando próxima partida.";}
+        if(loading)return;if(activeGroup!=null)FinishGroup();else CollectResult();if(monitor==null&&state.Pending=="")StartMonitor();
+        if(state.Pending!=""&&closedAt!=DateTime.MinValue&&DateTime.UtcNow-closedAt>TimeSpan.FromSeconds(10)){Log("Duelo encerrado sem resultado verificável; sem prêmio.");ClearPending();status.Text="Aguardando próxima partida.";}
         // A result with only an idle token means the monitor missed the real deck; never award on the count alone.
         if(state.Pending==""&&idleToken!=""&&File.Exists(Path.Combine(Home,idleToken+".result"))){Log("Sem prêmio: início não capturado. Abra a campanha antes de criar a sala local.");Save();RefreshUi();if(File.Exists(pendingPath))File.Delete(pendingPath);idleToken="";status.Text="Início não capturado; confira a porta do monitor.";}
         IdleToken();
     }
-    void CollectResult(){if(state.Pending=="")return;string token=state.Pending;string file=Path.Combine(Home,token+".result");if(!File.Exists(file))return;var l=File.ReadAllLines(file);if(l.Length!=7||l[0]!=token||!new[]{"WIN","LOSS","DRAW"}.Contains(l[1])){Log("Registro inválido; sem prêmio.");ClearPending();return;}
+    void CollectResult(){if(state.Pending==""||activeGroup!=null)return;string token=state.Pending;string file=Path.Combine(Home,token+".result");if(!File.Exists(file))return;var l=File.ReadAllLines(file);if(l.Length!=7||l[0]!=token||!new[]{"WIN","LOSS","DRAW"}.Contains(l[1])){Log("Registro inválido; sem prêmio.");ClearPending();return;}
         if(state.AutoVerified&&state.AutoOutcome=="")return; // also require the result from the host stream
         var botIds=l[6].Split(',',StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToArray();
         int m=int.Parse(l[4]),e=int.Parse(l[5]);bool countOk=(m==state.Main||m==state.Main-state.AutoHand)&&e==state.Extra;

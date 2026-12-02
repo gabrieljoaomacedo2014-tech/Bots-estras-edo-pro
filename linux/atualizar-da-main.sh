@@ -3,7 +3,9 @@
 #
 # A main tem o jogo atualizado (código Windows normal, sem .rar). Este script só acrescenta
 # o suporte Linux:
-#   1. git fetch + merge da origin/main na branch atual (linux-version).
+#   1. git fetch + merge da origin/main na branch atual (linux-version). Se o merge trouxer um
+#      patch .zip da Campanha (ex.: EDO-Campanha-v09-...-PATCH.zip, com a pasta Campanha/
+#      dentro), ele é extraído sobre EDO-Campanha/ como o LEIA-ME do patch manda fazer.
 #   2. Confere se as adaptações Linux da Campanha ainda se aplicam (linux/adaptar_campanha.py).
 #      A Campanha em si é adaptada e compilada pelo EDO-Campanha/2_ABRIR_CAMPANHA.sh.
 #   3. Recompila o WindBot com Mono e instala no EDOPro (com backup), preservando os bots
@@ -19,8 +21,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WINDBOT_SRC="$ROOT/WindBot-Modular-2003/WindBot-v04"
 
-for c in git python3 xbuild; do
-    command -v "$c" >/dev/null || { echo "Falta '$c'. Instale: sudo apt install git python3 mono-complete"; exit 1; }
+for c in git python3 xbuild unzip; do
+    command -v "$c" >/dev/null || { echo "Falta '$c'. Instale: sudo apt install git python3 mono-complete unzip"; exit 1; }
 done
 [ -d .git ] || { echo "Rode dentro de um clone do repositório (git clone ... -b linux-version)."; exit 1; }
 echo "== 1/4 Trazendo a main"
@@ -31,6 +33,7 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
     echo "Guardando alterações locais:"; git status --short --untracked-files=no
     git stash push -q -m "atualizar-da-main $(date +%F_%T)" && GUARDOU=1
 fi
+ANTES="$(git rev-parse HEAD)"
 if ! git merge --no-edit origin/main; then
     echo "Conflito no merge com a main. Resolva os arquivos marcados e rode 'git commit'."
     [ "$GUARDOU" = 1 ] && echo "Suas alterações locais estão guardadas: recupere com 'git stash pop'."
@@ -41,6 +44,16 @@ if [ "$GUARDOU" = 1 ] && ! git stash pop -q; then
     echo "Resolva os conflitos; sua versão continua guardada em 'git stash list'."
     exit 1
 fi
+
+# Patches da Campanha enviados como .zip na main: aplica sobre EDO-Campanha/.
+while IFS= read -r z; do
+    case "$z" in *.zip|*.ZIP) ;; *) continue ;; esac
+    if unzip -Z1 "$z" 2>/dev/null | grep -q '^Campanha/'; then
+        unzip -o -q "$z" -d EDO-Campanha && echo "Patch aplicado em EDO-Campanha/: $z"
+    else
+        echo "Aviso: $z não tem a pasta Campanha/; extraia manualmente se for preciso."
+    fi
+done < <(git diff --name-only --diff-filter=A "$ANTES" HEAD)
 
 echo "== 2/4 Conferindo as adaptações Linux da Campanha"
 python3 linux/adaptar_campanha.py EDO-Campanha/Campanha EDO-Campanha/out-linux-wine/fonte

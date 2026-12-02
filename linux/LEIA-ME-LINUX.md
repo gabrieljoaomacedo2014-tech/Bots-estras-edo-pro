@@ -6,7 +6,7 @@ A Campanha é um app Windows Forms. No Linux ela é compilada como app Windows e
 ## Instalação (uma vez)
 
 ```bash
-sudo apt install wine dotnet-sdk-10.0 mono-complete python3 tcpdump unrar git
+sudo apt install wine dotnet-sdk-10.0 mono-complete python3 tcpdump unrar unzip git
 sudo setcap cap_net_raw,cap_net_admin=eip /usr/bin/tcpdump   # monitor de duelos sem sudo
 git clone -b linux-version https://github.com/gabrieljoaomacedo2014-tech/Bots-estras-edo-pro.git
 ```
@@ -16,7 +16,7 @@ git clone -b linux-version https://github.com/gabrieljoaomacedo2014-tech/Bots-es
 | Windows (.bat)              | Linux                                               |
 |-----------------------------|-----------------------------------------------------|
 | `2_ABRIR_CAMPANHA.bat`      | `./EDO-Campanha/2_ABRIR_CAMPANHA.sh`                |
-| `1_TESTAR_v07.bat`          | `./EDO-Campanha/2_ABRIR_CAMPANHA.sh --self-test-v07` |
+| `1_TESTAR_v09.bat`          | `./EDO-Campanha/2_ABRIR_CAMPANHA.sh --self-test-v09` (resultado em `Campanha/resultado-teste-v09.txt`) |
 | `1_COMPILAR.bat` + `2_INSTALAR_BOTS.bat` | `./linux/atualizar-da-main.sh` (compila e instala o WindBot) |
 | `1_INSTALAR_BOTS_2004.bat`, `1_INSTALAR_2005.bat`… | `python3 linux/instalar_bots.py <pacote.rar>` |
 
@@ -32,7 +32,8 @@ git add -A && git commit -m "Atualiza da main" && git push
 ```
 
 A `main` tem o jogo com o código normal de Windows; o script só acrescenta o suporte Linux:
-faz merge da `main`, confere se as adaptações Linux ainda se aplicam, recompila o WindBot e
+faz merge da `main` (se vier um patch `.zip` com a pasta `Campanha/`, ele é extraído sobre
+`EDO-Campanha/`), confere se as adaptações Linux ainda se aplicam, recompila o WindBot e
 o instala no EDOPro com backup. Os bots que você já instalou são preservados: o `bots.json`
 é mesclado e decks/perfis existentes não são sobrescritos. Pacotes de bots que estiverem no
 repositório (pastas com `duelistas-ANO.json`) também são instalados.
@@ -52,6 +53,17 @@ e para, sem alterar nada, se alguma carta não existir, for de depois do ano ou 
 zona errada. `--economia` registra as recompensas do pacote (quando houver).
 `--so-validar` só confere. O `bots.json` ganha backup (`bots.json.preANO_*.bak`).
 
+## Duelos em grupo (v0.9)
+
+Siga o `EDO-Campanha/LEIA-ME-v09.txt`; no Linux muda só isto:
+
+- Onde ele pede Npcap, basta o `tcpdump` com o `setcap` da instalação.
+- Abra a Campanha pelo `2_ABRIR_CAMPANHA.sh`. Se mudar a porta em *Rede / equipe* para uma
+  diferente da do EDOPro (`serverport`), feche e abra a Campanha de novo pelo script, que
+  passa a capturar a porta nova (ela fica gravada em `Campanha/monitor.json`).
+- ZeroTier no Linux: `sudo zerotier-cli join <rede>`. O IP do anfitrião aparece em `ip addr`
+  (interface `zt...`).
+
 ## Como a adaptação funciona
 
 O código em `EDO-Campanha/Campanha/` fica **igual ao da main**. Na hora de compilar,
@@ -59,9 +71,13 @@ O código em `EDO-Campanha/Campanha/` fica **igual ao da main**. Na hora de comp
 
 1. **Abrir EDOPro**: procura também o executável Linux `EDOPro` (sem `.exe`) e o inicia
    direto (o Wine executa binários Linux).
-2. **Monitor de duelos**: o Npcap não existe no Wine. O script inicia o `tcpdump` na porta do
-   servidor local e a Campanha lê o `.pcap` (variável `EDOCAMP_PCAP`).
-3. **Forja Legendary (v0.7+)**: o `winsqlite3.dll` do Windows 10/11 não existe no Wine;
+2. **Monitor de duelos**: o Npcap não existe no Wine. O script inicia o `tcpdump` em todas as
+   interfaces (loopback e LAN/ZeroTier) nas portas do EDOPro e a Campanha lê o `.pcap`
+   (variável `EDOCAMP_PCAP`).
+3. **Duelos em grupo (v0.9+)**: o anfitrião só aceita como bot uma conexão aberta por um processo
+   `WindBot.exe`. No Linux o WindBot roda no Mono, fora do Wine, então o script lista essas
+   conexões a cada segundo (`ss`) e a Campanha consulta a lista (`EDOCAMP_WINDBOTS`).
+4. **Forja Legendary (v0.7+)**: o `winsqlite3.dll` do Windows 10/11 não existe no Wine;
    o `e_sqlite3.dll` (mesma API) é incluído no build com esse nome.
 
 Também: a pasta de save do Wine (`~/.wine/.../AppData/Local/EDOProgression`) é ligada a
