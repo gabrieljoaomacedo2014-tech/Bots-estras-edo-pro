@@ -16,7 +16,7 @@ git clone -b linux-version https://github.com/gabrieljoaomacedo2014-tech/Bots-es
 | Windows (.bat)              | Linux                                               |
 |-----------------------------|-----------------------------------------------------|
 | `2_ABRIR_CAMPANHA.bat`      | `./EDO-Campanha/2_ABRIR_CAMPANHA.sh`                |
-| `1_TESTAR_v09.bat`          | `./EDO-Campanha/2_ABRIR_CAMPANHA.sh --self-test-v09` (resultado em `Campanha/resultado-teste-v09.txt`) |
+| `1_TESTAR_v013.bat` (e anteriores) | `./EDO-Campanha/2_ABRIR_CAMPANHA.sh --self-test-v013` (troque pela versão; resultado em `Campanha/resultado-teste-v013.txt`) |
 | `1_COMPILAR.bat` + `2_INSTALAR_BOTS.bat` | `./linux/atualizar-da-main.sh` (compila e instala o WindBot) |
 | `1_INSTALAR_BOTS_2004.bat`, `1_INSTALAR_2005.bat`… | `python3 linux/instalar_bots.py <pacote.rar>` |
 
@@ -32,7 +32,7 @@ git add -A && git commit -m "Atualiza da main" && git push
 ```
 
 A `main` tem o jogo com o código normal de Windows; o script só acrescenta o suporte Linux:
-faz merge da `main` (se vier um patch `.zip` com a pasta `Campanha/`, ele é extraído sobre
+faz merge da `main` (conflitos no código do jogo são resolvidos com a versão da main; se vier um patch `.zip` com a pasta `Campanha/`, ele é extraído sobre
 `EDO-Campanha/`), confere se as adaptações Linux ainda se aplicam, recompila o WindBot e
 o instala no EDOPro com backup. Os bots que você já instalou são preservados: o `bots.json`
 é mesclado e decks/perfis existentes não são sobrescritos. Pacotes de bots que estiverem no

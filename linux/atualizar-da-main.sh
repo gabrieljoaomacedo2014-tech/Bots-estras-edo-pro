@@ -35,9 +35,21 @@ if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
 fi
 ANTES="$(git rev-parse HEAD)"
 if ! git merge --no-edit origin/main; then
-    echo "Conflito no merge com a main. Resolva os arquivos marcados e rode 'git commit'."
-    [ "$GUARDOU" = 1 ] && echo "Suas alterações locais estão guardadas: recupere com 'git stash pop'."
-    exit 1
+    # O código do jogo nesta branch deve ser igual ao da main (o suporte Linux fica em linux/,
+    # no 2_ABRIR_CAMPANHA.sh e no .gitignore). Conflitos fora disso: vale a versão da main.
+    PROPRIOS='^(linux/|EDO-Campanha/2_ABRIR_CAMPANHA\.sh$|\.gitignore$)'
+    while IFS= read -r f; do
+        if ! grep -qE "$PROPRIOS" <<<"$f"; then
+            if git checkout --theirs -- "$f" 2>/dev/null; then git add -- "$f"; else git rm -q -- "$f"; fi
+            echo "  conflito resolvido com a versão da main: $f"
+        fi
+    done < <(git diff --name-only --diff-filter=U)
+    if [ -n "$(git diff --name-only --diff-filter=U)" ] || ! git commit -q --no-edit; then
+        echo "Conflito no merge com a main em arquivos do suporte Linux:"; git diff --name-only --diff-filter=U
+        echo "Resolva os arquivos marcados e rode 'git commit'."
+        [ "$GUARDOU" = 1 ] && echo "Suas alterações locais estão guardadas: recupere com 'git stash pop'."
+        exit 1
+    fi
 fi
 if [ "$GUARDOU" = 1 ] && ! git stash pop -q; then
     echo "A main mudou os mesmos arquivos que você alterou localmente (veja 'git status')."
