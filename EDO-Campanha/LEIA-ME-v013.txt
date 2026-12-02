@@ -1,0 +1,39 @@
+EDO CAMPANHA v0.1.3 — RARIDADES, GARANTIAS E EXPANSÃO ATÉ 2016
+
+INSTALAÇÃO
+1. Salve e feche a campanha. Faça backup de %LOCALAPPDATA%\EDOProgression.
+2. Extraia o PATCH por cima da v0.1.2 (pasta que contém 2_ABRIR_CAMPANHA.bat), ou use o pacote completo.
+3. Execute 1_TESTAR_v013.bat. Se houver erro, não substitua sua instalação funcional.
+4. Abra 2_ABRIR_CAMPANHA.bat e clique Carregar catálogo. Isso importa novamente os dados de cartas e produtos.
+5. Na loja, use os filtros e clique Baixar fotos se necessário.
+A primeira abertura preserva save.json.v013.bak. Não apague o cache nem reinstale WindBot.
+
+RARIDADES
+O catálogo usa set_rarity do YGOPRODeck, referente à impressão TCG, normaliza aliases e mantém a origem. Para uma impressão sem referência, tenta outra entrada com o mesmo conjunto e código e, somente se não houver, misc_info.md_rarity (Master Duel). A origem MD é indicada nos detalhes da loja e na aquisição. Sem ambas as referências, a raridade não é inventada. Não cria impressões que não existem no catálogo. Os dados da API são de terceiros e não equivalem a uma conferência independente de todas as cartas. Boosters fictícios usam a menor raridade TCG conhecida na época, ou MD como alternativa; pesos virtuais C/R/SR/UR/SCR/sem registro = 55/25/12/6/2/5, renormalizados conforme categorias disponíveis. Short Print conhecido recebe 1/3 do peso normal dentro do slot. Não muda as raridades que já constam em OwnedPrints.
+
+PITY
+SR+ a cada no máximo 4 pacotes, UR+ 10 e SCR+ 20, quando o produto admite aquela categoria. Contadores são separados por coleção e compartilhados entre booster e box, gravados no save. Raridade maior satisfaz as inferiores. Um resultado natural também zera a respectiva garantia. Não acrescenta cartas ao pacote: substitui o slot variável, ou um slot de menor raridade nos boosters fictícios. Nas garantias, cartas com menos de 3 cópias têm peso dobrado dentro da raridade elegível. Configuração em Campanha/pity.json. Os produtos com composição fixa não recebem pity; pacotes especiais de raridades fixas conservam as receitas. Nenhum preço de produto existente foi alterado, exceto o ajuste de quantidade da box GLD3 para 5 pacotes. Boxes continuam sendo simulações de pacotes, não colação industrial.
+
+SORTEIO
+Corrigido o sorteio uniforme dos boosters fictícios, que ignorava raridades. Nos boosters principais, as chances dos slots são sorteadas antes das cartas; validação de possibilidade dos slots evita transformar um erro de pool em sorteio silencioso de outra raridade. A sobra das probabilidades de raridades realmente inexistentes permanece no slot-base histórico. Não se garante que todos os relatos de poucas foils sejam causados por bug: os primeiros boosters têm muitos resultados Rare legitimamente. Probabilidades normais continuam estimativas quando a Konami não publica taxas.
+
+EXPANSÃO
+160 regras complementares (73 até 2016), além dos boosters principais e catálogo histórico prévio. 22 novas regras versus v0.1.2. Inclui estruturais antigos, Gold Series, Movie Pack, Super Starters com bônus, Mega Packs e Destiny Soldiers. Revisadas quantidades de cópias repetidas em vários decks de 2011–2015. Decks incompletos ou ambíguos ficam bloqueados, em vez de entregar conteúdo incorreto. Mega Packs são vendidos como pacotes avulsos virtuais; a receita da coleção completa com promos ainda não foi implementada. Produtos anteriores a 2017 são o foco desta expansão; os de 2017–2026 não foram removidos. Nem todos os produtos até 2016 puderam ser confirmados. SD09, SD10, SDZW, Premium Gold I/II, alguns produtos mistos e caixas especiais ainda precisam da conferência de receitas; não são anunciados como completos. As novas fotos dependem das fontes/cache existentes.
+
+RELATÓRIOS
+Após Carregar catálogo, em %LOCALAPPDATA%\EDOProgression:
+- auditoria-raridades-v013.tsv: impressão, carta, data, raridade, fonte TCG/MD/sem referência.
+- auditoria-produtos-v013.tsv: produto, número de cartas/impressões, fontes e estado da receita.
+- catalogo-expansao-2010-2026.txt: diagnóstico dos produtos 2002–2026, incluindo receitas pendentes.
+- auditoria-v013-erro.txt: se houver falha ao gerar relatório.
+AUDITORIA-v013-RECEITAS.csv lista regras cadastradas, não certifica que o catálogo online carregará todas.
+
+REFERÊNCIAS
+https://ygoprodeck.com/api-guide/
+https://www.yugioh-card.com/en/products/
+https://www.db.yugioh-card.com/yugiohdb/card_search.action
+https://ftp.yugipedia.com/wiki/Structure_Deck
+https://ftp.yugipedia.com/wiki/Legendary_Collection_5D%27s_Mega_Pack
+
+TESTES E LIMITAÇÕES
+O pacote inclui autotestes C# para distribuição natural, garantia, persistência, fonte das raridades, peso de proteção, receitas especiais e os testes das versões anteriores. A compilação e execução em Windows/.NET 10 não puderam ser feitas neste ambiente; o download integral da API também não foi possível. Os relatórios auditam automaticamente a base importada, mas não constituem auditoria externa exaustiva já concluída. Guarde os relatórios para comparar e resolver pendências. Nenhuma alteração nos bots, forja, imagens antigas ou economia geral. Não publicado no GitHub.

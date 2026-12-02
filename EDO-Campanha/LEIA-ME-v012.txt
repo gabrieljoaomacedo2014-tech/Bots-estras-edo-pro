@@ -1,0 +1,26 @@
+EDO CAMPANHA v0.1.2 — Loja e expansão histórica
+
+Instalação: feche e salve a campanha. Faça backup da instalação e de %LOCALAPPDATA%\EDOProgression. Extraia o PATCH na pasta EDO-Campanha (a que contém 2_ABRIR_CAMPANHA.bat), sobre v0.1.1. Ou use o ZIP completo em outra pasta. Execute 1_TESTAR_v012.bat; se OK, 2_ABRIR_CAMPANHA.bat. Clique Carregar catálogo e abra Loja. Não clique Nova campanha.
+
+Novos filtros: tipo (boosters físicos, boxes, decks completos, estruturais, iniciais, campanha, colecionáveis e tins), ano de lançamento, ordenação por data/nome/preço. Busca de produto por nome/código. Busca global por carta (nome parcial sem acentos, ID, ID alternativo ou código de impressão) mostra produtos liberados com cartas elegíveis pela receita. Filtros combináveis. A busca não promete obter a carta. Clique no produto para ver as impressões filtradas e use o filtro de raridade. Limpar filtros restaura todos.
+
+A expansão preserva as regras anteriores e acrescenta Battle Packs, Star Packs, Hidden Arsenal/Mega Pack e vários pacotes especiais, além de Spirit Charmers. Bonanza e Stampede separam o pool nostalgia do principal; Monster Mayhem separa o slot Ultra temático. As probabilidades de upgrades são estimadas; boxes simulam pacotes independentes, não colação industrial. Preços novos virtuais, configuráveis; não altera economia.json. Decks completos exigem o número correto de cartas, cópias verificadas e Main/Extra válidos. Bônus não compõem o deck exportado. Produtos de data futura ficam indisponíveis.
+
+ATENÇÃO: as regras são candidatas, não uma lista exaustiva validada ao vivo. Não foi possível executar o SDK Windows nem consultar o catálogo completo do PC. Rarity Collection V, alguns starters mistos e edições especiais ainda precisam de receita própria. AUDITORIA-v012.csv enumera regras e pendências conhecidas; %LOCALAPPDATA%\EDOProgression\catalogo-expansao-2010-2026.txt lista conjuntos reconhecidos, pendências e produtos sem receita encontrados pelo catálogo local. Se um produto estiver ausente, envie esse relatório. Novas fotos dependem das fontes online existentes; cache preservado.
+
+Testes incluídos: regressão v06-v011; busca por nome, ID e impressão; categorias; cartas realmente presentes no pool elegível; receitas especiais e pool nostalgia. Teste Windows: procure Dark Magician, filtre Box e depois Estruturais; combine ano e ordenação; limpe; compare uma compra com a lista de cartas. Não usa o save real nos autotestes.
+
+Fontes de pesquisa (datas e composições):
+https://www.yugioh-card.com/en/products/booster-pack/
+https://www.yugioh-card.com/en/products/past_products/booster-pack-archive/
+https://www.db.yugioh-card.com/yugiohdb/card_list.action?request_locale=en
+https://www.yugioh-card.com/en/products/qcb/
+https://www.yugioh-card.com/en/products/qcs/
+https://ftp.yugipedia.com/wiki/Quarter_Century_Bonanza
+https://ftp.yugipedia.com/wiki/Quarter_Century_Stampede
+https://www.yugioh-card.com/en/products/blmm/
+https://yugipwn.com/sets/battles-of-legend-monster-mayhem/
+https://www.yugioh-card.com/en/products/sdsc/
+https://ftp.yugipedia.com/wiki/Structure_Deck%3A_Spirit_Charmers
+https://www.yugioh-card.com/en/products/past_products/dp_rivals/
+https://www.yugioh-card.com/en/products/past_products/millennium-pack/

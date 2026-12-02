@@ -2,10 +2,13 @@
 
 Projeto experimental de campanha local para Project Ignis: EDOPro, inspirado em Yu-Gi-Oh! Tag Force.
 
-## Campanha v0.1.0 (preview experimental)
+## Campanha v0.1.3 (preview experimental)
 
 - Interface renovada: dashboard azul-marinho e dourado, ícone próprio, navegação lateral, coleção com miniaturas e diário visual.
 - Correção WFO1000 na propriedade Accent do painel WinForms.
+- Loja com filtros combináveis por categoria, ano, nome, preço e busca por carta.
+- Expansão histórica do catálogo até 2026, com foco de revisão até 2016; receitas ainda pendentes são registradas nos relatórios.
+- Raridades por impressão TCG, com Master Duel como referência secundária quando disponível. Pity SR+/UR+/SCR+ de 4/10/20 pacotes, configurável e persistente.
 - Progressão histórica por ano, coleção, moedas, recompensas e monitoramento automático.
 - Loja histórica com boosters, boxes, decks fechados e raridades; revistas, mangás, videogames e promoções.
 - Museu dos colecionáveis adquiridos e fotos dos produtos.
@@ -13,22 +16,22 @@ Projeto experimental de campanha local para Project Ignis: EDOPro, inspirado em 
 - Salvamento automático/manual e validação de decks por época e coleção.
 - Duelos cooperativos em LAN/ZeroTier: times de 1 a 3 humanos contra 1 a 3 bots, com pelo menos três participantes; recompensa integral por jogador. Anfitrião recebe automaticamente e convidados importam o comprovante após a partida. O formato 1x1 permanece disponível.
 
-A v0.1.0 é experimental e mantém as regras da v0.9. Não é um servidor público nem um sistema antitrapaça. Não suporta Relay, PvP ou melhor de três no modo cooperativo. Os comprovantes são para amigos de confiança.
+A v0.1.3 é experimental e mantém as regras da v0.9. Não é um servidor público nem um sistema antitrapaça. Não suporta Relay, PvP ou melhor de três no modo cooperativo. Os comprovantes são para amigos de confiança.
 
 ## Instalação (Windows)
 
-Use a pasta atualizada [EDO-Campanha/](EDO-Campanha/). Consulte [LEIA-ME v0.1.0](EDO-Campanha/LEIA-ME-v010.txt) e [Hotfix WFO1000](EDO-Campanha/LEIA-ME-HOTFIX-WFO1000.txt).
+Use a pasta atualizada [EDO-Campanha/](EDO-Campanha/). Consulte [LEIA-ME v0.1.3](EDO-Campanha/LEIA-ME-v013.txt) e [auditoria de receitas](EDO-Campanha/AUDITORIA-v013-RECEITAS.csv). A auditoria integral ainda está pendente.
 
-Instale o SDK .NET 10 e o Npcap. Feche a campanha, faça backup de `%LOCALAPPDATA%\EDOProgression` e preserve configurações locais personalizadas antes de atualizar. Execute `EDO-Campanha/1_TESTAR_v010.bat` para compilar e testar, depois `2_ABRIR_CAMPANHA.bat` para jogar. As fotos em cache e os saves ficam fora do repositório.
+Instale o SDK .NET 10 e o Npcap. Feche a campanha, faça backup de `%LOCALAPPDATA%\EDOProgression` e preserve configurações locais personalizadas antes de atualizar. Execute `EDO-Campanha/1_TESTAR_v013.bat` para compilar e testar, depois `2_ABRIR_CAMPANHA.bat` para jogar. As fotos em cache e os saves ficam fora do repositório.
 
-Os antigos arquivos RAR v0.7 e PATCH v0.9 são históricos e não incluem a interface atual. Não execute o sincronizador antigo sobre a v0.1.0.
+Os antigos arquivos RAR v0.7 e PATCH v0.9 são históricos e não incluem a interface atual. Não execute o sincronizador antigo sobre a versão atual.
 
 ## WindBot
 
 - [WindBot Modular v0.5.2](WindBot-Modular-2003/LEIA-ME.txt): integração experimental com Ollama/Qwen 2.5 7B, Pegasus moderno e 15 adversários de 2003, com a correção do instalador.
 - O RAR publicado inclui também o pacote do hotfix universal do motor. Ele é independente da campanha.
 - Perfis JSON, decks YDK e configuração de recompensas por adversário.
-- A v0.1.0 da campanha não exige reinstalação dos bots. Para compilar o WindBot, use SDK .NET e Developer Pack .NET Framework 4.8. O modelo é obtido via Ollama (`ollama pull qwen2.5:7b`).
+- A v0.1.3 da campanha não exige reinstalação dos bots. Para compilar o WindBot, use SDK .NET e Developer Pack .NET Framework 4.8. O modelo é obtido via Ollama (`ollama pull qwen2.5:7b`).
 
 O instalador unificado, o launcher e o mundo RPG são metas futuras. As estratégias e o modo em equipe ainda precisam de testes reais no Windows.
 

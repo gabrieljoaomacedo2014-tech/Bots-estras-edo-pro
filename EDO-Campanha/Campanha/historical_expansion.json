@@ -1,0 +1,1624 @@
+{
+  "Products": [
+    {
+      "Code": "SD2",
+      "Name": "Zombie Madness",
+      "Year": 2005,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Despair from the Dark": 1,
+        "Ryu Kokki": 1,
+        "Regenerating Mummy": 1,
+        "Creature Swap": 1,
+        "Book of Life": 1,
+        "Reload": 1,
+        "Compulsory Evacuation Device": 1,
+        "Pyramid Turtle": 2,
+        "Call of the Mummy": 2
+      }
+    },
+    {
+      "Code": "SD3",
+      "Name": "Blaze of Destruction",
+      "Year": 2005,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Inferno": 1,
+        "Solar Flare Dragon": 1,
+        "Ultimate Baseball Kid": 1,
+        "Molten Destruction": 1,
+        "Level Limit - Area B": 1,
+        "Dust Tornado": 1,
+        "Backfire": 1,
+        "UFO Turtle": 2
+      }
+    },
+    {
+      "Code": "SD4",
+      "Name": "Fury from the Deep",
+      "Year": 2005,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Fenrir": 1,
+        "Reload": 1,
+        "Salvage": 1,
+        "Gravity Bind": 1,
+        "Mother Grizzly": 2,
+        "A Legendary Ocean": 2
+      }
+    },
+    {
+      "Code": "SD5",
+      "Name": "Warrior's Triumph",
+      "Year": 2005,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Gearfried the Iron Knight": 1,
+        "Marauding Captain": 1,
+        "Reinforcement of the Army": 1,
+        "Reload": 1
+      }
+    },
+    {
+      "Code": "SD6",
+      "Name": "Spellcaster's Judgment",
+      "Year": 2006,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Magician of Faith": 1,
+        "Skilled Dark Magician": 1,
+        "Apprentice Magician": 1,
+        "Magical Dimension": 1
+      }
+    },
+    {
+      "Code": "SD7",
+      "Name": "Invincible Fortress",
+      "Year": 2006,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Gigantes": 1,
+        "Moai Interceptor Cannons": 1,
+        "Shield & Sword": 1,
+        "Magic Drain": 1,
+        "Ordeal of a Traveler": 1,
+        "Compulsory Evacuation Device": 1,
+        "Giant Rat": 2
+      }
+    },
+    {
+      "Code": "SD8",
+      "Name": "Lord of the Storm",
+      "Year": 2006,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Flying Kamakiri #1": 1,
+        "Harpie Lady Sisters": 1,
+        "Elegant Egotist": 1,
+        "Harpies' Hunting Ground": 1
+      }
+    },
+    {
+      "Code": "SDRL",
+      "Name": "Rise of the Dragon Lords",
+      "Year": 2007,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Kaiser Sea Horse": 1,
+        "Masked Dragon": 1,
+        "Mausoleum of the Emperor": 1
+      }
+    },
+    {
+      "Code": "SDDE",
+      "Name": "The Dark Emperor",
+      "Year": 2008,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Bazoo the Soul-Eater": 1,
+        "D.D. Survivor": 1,
+        "Banisher of the Radiance": 1,
+        "Dimensional Fissure": 1
+      }
+    },
+    {
+      "Code": "SDSC",
+      "Name": "Spellcaster's Command",
+      "Year": 2009,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Apprentice Magician": 1,
+        "Pitch-Black Power Stone": 1
+      }
+    },
+    {
+      "Code": "SDWS",
+      "Name": "Warriors' Strike",
+      "Year": 2009,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Blazewing Butterfly": 1,
+        "Future Samurai": 1
+      }
+    },
+    {
+      "Code": "GLD3",
+      "Name": "Gold Series 3",
+      "Year": 2010,
+      "Kind": "gold25",
+      "Count": 25,
+      "Boxes": 5,
+      "Price": 150
+    },
+    {
+      "Code": "DP10",
+      "Name": "Duelist Pack",
+      "Year": 2011,
+      "Kind": "duelist",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "DP11",
+      "Name": "Duelist Pack",
+      "Year": 2011,
+      "Kind": "duelist",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "GLD4",
+      "Name": "Gold Series 4",
+      "Year": 2011,
+      "Kind": "gold25",
+      "Count": 25,
+      "Boxes": 5,
+      "Price": 150
+    },
+    {
+      "Code": "HA04",
+      "Name": "Hidden Arsenal 4",
+      "Year": 2011,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "HA05",
+      "Name": "Hidden Arsenal 5",
+      "Year": 2011,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "LCGX",
+      "Name": "Mega Pack",
+      "Year": 2011,
+      "Kind": "mega9",
+      "Count": 9,
+      "Boxes": 0,
+      "Price": 50
+    },
+    {
+      "Code": "SDDL",
+      "Name": "Dragunity Legion",
+      "Year": 2011,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Masked Dragon": 1
+      }
+    },
+    {
+      "Code": "SDGU",
+      "Name": "Gates of the Underworld",
+      "Year": 2011,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Gateway to Dark World": 1
+      }
+    },
+    {
+      "Code": "SDLS",
+      "Name": "Lost Sanctuary",
+      "Year": 2011,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "The Sanctuary in the Sky": 1,
+        "Miraculous Descent": 1
+      }
+    },
+    {
+      "Code": "YMP1",
+      "Name": "Movie Pack",
+      "Year": 2011,
+      "Kind": "secret5",
+      "Count": 5,
+      "Boxes": 0,
+      "Price": 50
+    },
+    {
+      "Code": "YS11",
+      "Name": "Dawn of the Xyz",
+      "Year": 2011,
+      "Kind": "deck",
+      "Count": 43,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "BP01",
+      "Name": "Epic Dawn",
+      "Year": 2012,
+      "Kind": "battle1",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "GLD5",
+      "Name": "Haunted Mine",
+      "Year": 2012,
+      "Kind": "goldghost25",
+      "Count": 25,
+      "Boxes": 5,
+      "Price": 150
+    },
+    {
+      "Code": "HA06",
+      "Name": "Hidden Arsenal 6",
+      "Year": 2012,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "LCYW",
+      "Name": "Mega Pack",
+      "Year": 2012,
+      "Kind": "mega9",
+      "Count": 9,
+      "Boxes": 0,
+      "Price": 50
+    },
+    {
+      "Code": "RYMP",
+      "Name": "Ra Yellow Mega",
+      "Year": 2012,
+      "Kind": "mega11",
+      "Count": 11,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "SDDC",
+      "Name": "Dragons Collide",
+      "Year": 2012,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDRE",
+      "Name": "Realm of the Sea Emperor",
+      "Year": 2012,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDWA",
+      "Name": "Samurai Warlords",
+      "Year": 2012,
+      "Kind": "deck",
+      "Count": 41,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "YS12",
+      "Name": "Xyz Symphony",
+      "Year": 2012,
+      "Kind": "deck",
+      "Count": 45,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Giant Rat": 1,
+        "Shining Angel": 1
+      }
+    },
+    {
+      "Code": "BP02",
+      "Name": "War of the Giants",
+      "Year": 2013,
+      "Kind": "battle2",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "HA07",
+      "Name": "Hidden Arsenal 7",
+      "Year": 2013,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "LCJW",
+      "Name": "Mega Pack",
+      "Year": 2013,
+      "Kind": "mega9",
+      "Count": 9,
+      "Boxes": 0,
+      "Price": 50
+    },
+    {
+      "Code": "NUMH",
+      "Name": "Number Hunters",
+      "Year": 2013,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "SDBE",
+      "Name": "Saga of Blue-Eyes White Dragon",
+      "Year": 2013,
+      "Kind": "deck",
+      "Count": 41,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Shining Angel": 1
+      }
+    },
+    {
+      "Code": "SDOK",
+      "Name": "Onslaught of the Fire Kings",
+      "Year": 2013,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SP13",
+      "Name": "Star Pack 2013",
+      "Year": 2013,
+      "Kind": "star3",
+      "Count": 3,
+      "Boxes": 50,
+      "Price": 35
+    },
+    {
+      "Code": "YS13",
+      "Name": "V for Victory",
+      "Year": 2013,
+      "Kind": "starterplus",
+      "Count": 52,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "YSKR",
+      "Name": "Kaiba Reloaded",
+      "Year": 2013,
+      "Kind": "deck",
+      "Count": 50,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Kaiser Sea Horse": 1
+      }
+    },
+    {
+      "Code": "YSYR",
+      "Name": "Yugi Reloaded",
+      "Year": 2013,
+      "Kind": "deck",
+      "Count": 50,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Skilled White Magician": 1,
+        "Skilled Dark Magician": 1,
+        "Silent Swordsman LV3": 1
+      }
+    },
+    {
+      "Code": "BP03",
+      "Name": "Monster League",
+      "Year": 2014,
+      "Kind": "battle3",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "DRLG",
+      "Name": "Dragons of Legend",
+      "Year": 2014,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "LC5D",
+      "Name": "Mega Pack",
+      "Year": 2014,
+      "Kind": "mega9",
+      "Count": 9,
+      "Boxes": 0,
+      "Price": 50
+    },
+    {
+      "Code": "SDCR",
+      "Name": "Cyber Dragon Revolution",
+      "Year": 2014,
+      "Kind": "deck",
+      "Count": 42,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Cyber Dragon": 1,
+        "Cyber Dragon Zwei": 1,
+        "Proto-Cyber Dragon": 1,
+        "Cyber Larva": 1
+      }
+    },
+    {
+      "Code": "SDGR",
+      "Name": "Geargia Rampage",
+      "Year": 2014,
+      "Kind": "deck",
+      "Count": 42,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Geargiano": 1,
+        "Geargiano Mk-II": 1,
+        "Green Gadget": 1,
+        "Red Gadget": 1,
+        "Yellow Gadget": 1,
+        "Giant Rat": 1,
+        "Geartown": 1
+      }
+    },
+    {
+      "Code": "SDLI",
+      "Name": "Realm of Light",
+      "Year": 2014,
+      "Kind": "deck",
+      "Count": 41,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SP14",
+      "Name": "Star Pack 2014",
+      "Year": 2014,
+      "Kind": "star3",
+      "Count": 3,
+      "Boxes": 50,
+      "Price": 35
+    },
+    {
+      "Code": "YS14",
+      "Name": "Space-Time Showdown",
+      "Year": 2014,
+      "Kind": "starterplus",
+      "Count": 50,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "DPBC",
+      "Name": "Duelist Pack",
+      "Year": 2015,
+      "Kind": "duelist",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "DRL2",
+      "Name": "Dragons of Legend 2",
+      "Year": 2015,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "HSRD",
+      "Name": "High-Speed Riders",
+      "Year": 2015,
+      "Kind": "foil9",
+      "Count": 9,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "SDHS",
+      "Name": "HERO Strike",
+      "Year": 2015,
+      "Kind": "deck",
+      "Count": 45,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDMP",
+      "Name": "Master of Pendulum",
+      "Year": 2015,
+      "Kind": "deck",
+      "Count": 43,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDSE",
+      "Name": "Synchron Extreme",
+      "Year": 2015,
+      "Kind": "deck",
+      "Count": 44,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Junk Synchron": 1
+      }
+    },
+    {
+      "Code": "SP15",
+      "Name": "Star Pack ARC",
+      "Year": 2015,
+      "Kind": "shatter3",
+      "Count": 3,
+      "Boxes": 50,
+      "Price": 35
+    },
+    {
+      "Code": "THSF",
+      "Name": "Secret Forces",
+      "Year": 2015,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "WSUP",
+      "Name": "World Superstars",
+      "Year": 2015,
+      "Kind": "world5",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "YS15",
+      "Name": "Dark Legion",
+      "Year": 2015,
+      "Kind": "deck",
+      "Count": 41,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "YS15-ENL03": 1,
+        "YS15-ENL05": 1,
+        "YS15-ENL06": 1,
+        "YS15-ENL07": 1,
+        "YS15-ENL08": 1,
+        "YS15-ENL10": 1,
+        "YS15-ENL11": 1,
+        "YS15-ENL17": 1,
+        "YS15-ENL18": 1,
+        "YS15-ENL24": 1,
+        "YS15-ENL25": 1,
+        "YS15-ENL27": 1
+      }
+    },
+    {
+      "Code": "YS15",
+      "Name": "Saber Force",
+      "Year": 2015,
+      "Kind": "deck",
+      "Count": 41,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "YS15-ENF01": 1,
+        "YS15-ENF02": 1,
+        "YS15-ENF05": 1,
+        "YS15-ENF06": 1,
+        "YS15-ENF07": 1,
+        "YS15-ENF09": 1,
+        "YS15-ENF10": 1,
+        "YS15-ENF11": 1,
+        "YS15-ENF16": 1,
+        "YS15-ENF17": 1,
+        "YS15-ENF24": 1,
+        "YS15-ENF25": 1,
+        "YS15-ENF26": 1
+      }
+    },
+    {
+      "Code": "DESO",
+      "Name": "Destiny Soldiers",
+      "Year": 2016,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "DPRP",
+      "Name": "Rivals of the Pharaoh",
+      "Year": 2016,
+      "Kind": "duelist",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "DRL3",
+      "Name": "Dragons of Legend",
+      "Year": 2016,
+      "Kind": "legend5",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "MIL1",
+      "Name": "Millennium Pack",
+      "Year": 2016,
+      "Kind": "ld5",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "MVP1",
+      "Name": "The Dark Side of Dimensions Movie Pack",
+      "Year": 2016,
+      "Kind": "ultra5",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "PGL3",
+      "Name": "Infinite Gold",
+      "Year": 2016,
+      "Kind": "gold5",
+      "Count": 5,
+      "Boxes": 3,
+      "Price": 75
+    },
+    {
+      "Code": "SDKS",
+      "Name": "Seto Kaiba",
+      "Year": 2016,
+      "Kind": "deck",
+      "Count": 45,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDMY",
+      "Name": "Yugi Muto",
+      "Year": 2016,
+      "Kind": "deck",
+      "Count": 45,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SR01",
+      "Name": "Emperor of Darkness",
+      "Year": 2016,
+      "Kind": "deck",
+      "Count": 41,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SR02",
+      "Name": "Rise of the True Dragons",
+      "Year": 2016,
+      "Kind": "deck",
+      "Count": 41,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "WIRA",
+      "Name": "Wing Raiders",
+      "Year": 2016,
+      "Kind": "foil9",
+      "Count": 9,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "YS16",
+      "Name": "Yuya",
+      "Year": 2016,
+      "Kind": "deck",
+      "Count": 43,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "BLLR",
+      "Name": "Light's Revenge",
+      "Year": 2017,
+      "Kind": "legend5",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "DPDG",
+      "Name": "Duelist Pack",
+      "Year": 2017,
+      "Kind": "duelist",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "FUEN",
+      "Name": "Fusion Enforcers",
+      "Year": 2017,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "LEDU",
+      "Name": "Legendary Duelists",
+      "Year": 2017,
+      "Kind": "ld5",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "SDCL",
+      "Name": "Cyberse Link",
+      "Year": 2017,
+      "Kind": "deck",
+      "Count": 43,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDPD",
+      "Name": "Pendulum Domination",
+      "Year": 2017,
+      "Kind": "deck",
+      "Count": 43,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SP17",
+      "Name": "Star Pack Battle Royal",
+      "Year": 2017,
+      "Kind": "star3",
+      "Count": 3,
+      "Boxes": 50,
+      "Price": 35
+    },
+    {
+      "Code": "SPWA",
+      "Name": "Spirit Warriors",
+      "Year": 2017,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "SR03",
+      "Name": "Machine Reactor",
+      "Year": 2017,
+      "Kind": "deck",
+      "Count": 42,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SR04",
+      "Name": "Dinosmasher's Fury",
+      "Year": 2017,
+      "Kind": "deck",
+      "Count": 42,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "YS17",
+      "Name": "Link Strike",
+      "Year": 2017,
+      "Kind": "deck",
+      "Count": 43,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "BLRR",
+      "Name": "Relentless Revenge",
+      "Year": 2018,
+      "Kind": "legend5",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "HISU",
+      "Name": "Hidden Summoners",
+      "Year": 2018,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "LED2",
+      "Name": "Ancient Millennium",
+      "Year": 2018,
+      "Kind": "ld5",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "LED3",
+      "Name": "White Dragon Abyss",
+      "Year": 2018,
+      "Kind": "ld5",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "SDPL",
+      "Name": "Powercode Link",
+      "Year": 2018,
+      "Kind": "deck",
+      "Count": 43,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SP18",
+      "Name": "Star Pack VRAINS",
+      "Year": 2018,
+      "Kind": "star3",
+      "Count": 3,
+      "Boxes": 50,
+      "Price": 35
+    },
+    {
+      "Code": "SPDS",
+      "Name": "Dark Saviors",
+      "Year": 2018,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "SR05",
+      "Name": "Wave of Light",
+      "Year": 2018,
+      "Kind": "deck",
+      "Count": 41,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SR06",
+      "Name": "Lair of Darkness",
+      "Year": 2018,
+      "Kind": "deck",
+      "Count": 41,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SR07",
+      "Name": "Zombie Horde",
+      "Year": 2018,
+      "Kind": "deck",
+      "Count": 42,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "YS18",
+      "Name": "Codebreaker",
+      "Year": 2018,
+      "Kind": "deck",
+      "Count": 45,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "BLHR",
+      "Name": "Hero's Revenge",
+      "Year": 2019,
+      "Kind": "legend5",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "FIGA",
+      "Name": "Fists of the Gadgets",
+      "Year": 2019,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "INCH",
+      "Name": "Infinity Chasers",
+      "Year": 2019,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "LED4",
+      "Name": "Sisters of the Rose",
+      "Year": 2019,
+      "Kind": "ld5",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "LED5",
+      "Name": "Immortal Destiny",
+      "Year": 2019,
+      "Kind": "ld5",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "MYFI",
+      "Name": "Mystic Fighters",
+      "Year": 2019,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "SDRR",
+      "Name": "Rokket Revolt",
+      "Year": 2019,
+      "Kind": "deck",
+      "Count": 46,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDSB",
+      "Name": "Soulburner",
+      "Year": 2019,
+      "Kind": "deck",
+      "Count": 46,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SR08",
+      "Name": "Order of the Spellcasters",
+      "Year": 2019,
+      "Kind": "deck",
+      "Count": 41,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "BLAR",
+      "Name": "Armageddon",
+      "Year": 2020,
+      "Kind": "legend5",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "GEIM",
+      "Name": "Genesis Impact",
+      "Year": 2020,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "LED6",
+      "Name": "Magical Hero",
+      "Year": 2020,
+      "Kind": "ld5",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "LED7",
+      "Name": "Rage of Ra",
+      "Year": 2020,
+      "Kind": "ld5",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "MP20",
+      "Name": "Tin of Lost Memories",
+      "Year": 2020,
+      "Kind": "tin18",
+      "Count": 54,
+      "Boxes": 0,
+      "Price": 150
+    },
+    {
+      "Code": "SDCH",
+      "Name": "Spirit Charmers",
+      "Year": 2020,
+      "Kind": "charmdeck",
+      "Count": 42,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDSA",
+      "Name": "Sacred Beasts",
+      "Year": 2020,
+      "Kind": "deck",
+      "Count": 46,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDSH",
+      "Name": "Shaddoll Showdown",
+      "Year": 2020,
+      "Kind": "deck",
+      "Count": 49,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SESL",
+      "Name": "Secret Slayers",
+      "Year": 2020,
+      "Kind": "arsenal",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "SR10",
+      "Name": "Mechanized Madness",
+      "Year": 2020,
+      "Kind": "deck",
+      "Count": 42,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "TOCH",
+      "Name": "Toon Chaos",
+      "Year": 2020,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "ANGU",
+      "Name": "Ancient Guardians",
+      "Year": 2021,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "BROL",
+      "Name": "Brothers of Legend",
+      "Year": 2021,
+      "Kind": "legend5",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "EGS1",
+      "Name": "Slifer the Sky Dragon",
+      "Year": 2021,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "EGS2",
+      "Name": "Obelisk the Tormentor",
+      "Year": 2021,
+      "Kind": "deck",
+      "Count": 40,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "KICO",
+      "Name": "King's Court",
+      "Year": 2021,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "LED8",
+      "Name": "Synchro Storm",
+      "Year": 2021,
+      "Kind": "ld5",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "MP21",
+      "Name": "Tin of Ancient Battles",
+      "Year": 2021,
+      "Kind": "tin18",
+      "Count": 54,
+      "Boxes": 0,
+      "Price": 150
+    },
+    {
+      "Code": "SDCS",
+      "Name": "Cyber Strike",
+      "Year": 2021,
+      "Kind": "deck",
+      "Count": 48,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDFC",
+      "Name": "Freezing Chains",
+      "Year": 2021,
+      "Kind": "deck",
+      "Count": 46,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "BLCR",
+      "Name": "Crystal Revenge",
+      "Year": 2022,
+      "Kind": "legend5",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "GRCR",
+      "Name": "Grand Creators",
+      "Year": 2022,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "LED9",
+      "Name": "Duels from the Deep",
+      "Year": 2022,
+      "Kind": "ld5",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "MP22",
+      "Name": "Tin of the Pharaoh",
+      "Year": 2022,
+      "Kind": "tin18",
+      "Count": 54,
+      "Boxes": 0,
+      "Price": 150
+    },
+    {
+      "Code": "SDAZ",
+      "Name": "Albaz Strike",
+      "Year": 2022,
+      "Kind": "deck",
+      "Count": 46,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDCB",
+      "Name": "Legend of the Crystal Beasts",
+      "Year": 2022,
+      "Kind": "deck",
+      "Count": 46,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SR13",
+      "Name": "Dark World",
+      "Year": 2022,
+      "Kind": "deck",
+      "Count": 45,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "TAMA",
+      "Name": "Tactical Masters",
+      "Year": 2022,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "AMDE",
+      "Name": "Amazing Defenders",
+      "Year": 2023,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "BLMR",
+      "Name": "Monstrous Revenge",
+      "Year": 2023,
+      "Kind": "legend5",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "LD10",
+      "Name": "Soulburning Volcano",
+      "Year": 2023,
+      "Kind": "ld5",
+      "Count": 5,
+      "Boxes": 36,
+      "Price": 35
+    },
+    {
+      "Code": "MAZE",
+      "Name": "Maze of Memories",
+      "Year": 2023,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "RA01",
+      "Name": "Rarity Collection",
+      "Year": 2023,
+      "Kind": "ra01",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "SDBT",
+      "Name": "Beware of Traptrix",
+      "Year": 2023,
+      "Kind": "deck",
+      "Count": 48,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDCK",
+      "Name": "The Crimson King",
+      "Year": 2023,
+      "Kind": "deck",
+      "Count": 49,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "SDFK",
+      "Name": "Fire Kings",
+      "Year": 2023,
+      "Kind": "deck",
+      "Count": 48,
+      "Boxes": 0,
+      "Price": 300
+    },
+    {
+      "Code": "VASM",
+      "Name": "Valiant Smashers",
+      "Year": 2023,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "WISU",
+      "Name": "Wild Survivors",
+      "Year": 2023,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "BLTR",
+      "Name": "Terminal Revenge",
+      "Year": 2024,
+      "Kind": "legend5",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "CRBR",
+      "Name": "Crossover Breakers",
+      "Year": 2024,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "MP24",
+      "Name": "Dueling Mirrors",
+      "Year": 2024,
+      "Kind": "tin24",
+      "Count": 39,
+      "Boxes": 0,
+      "Price": 150
+    },
+    {
+      "Code": "MZMI",
+      "Name": "Maze of Millennia",
+      "Year": 2024,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "RA02",
+      "Name": "Rarity Collection",
+      "Year": 2024,
+      "Kind": "ra02",
+      "Count": 9,
+      "Boxes": 18,
+      "Price": 100
+    },
+    {
+      "Code": "RA03",
+      "Name": "Quarter Century Bonanza",
+      "Year": 2024,
+      "Kind": "bonanza",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "BLMM",
+      "Name": "Monster Mayhem",
+      "Year": 2025,
+      "Kind": "mayhem",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "CH01",
+      "Name": "The Fallen",
+      "Year": 2025,
+      "Kind": "bonusdeck",
+      "Count": 51,
+      "Boxes": 0,
+      "Price": 300,
+      "Bonus": "Starlight Rare"
+    },
+    {
+      "Code": "JUSH",
+      "Name": "Justice Hunters",
+      "Year": 2025,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "MP25",
+      "Name": "2025 Mega",
+      "Year": 2025,
+      "Kind": "tin13",
+      "Count": 39,
+      "Boxes": 0,
+      "Price": 150
+    },
+    {
+      "Code": "MZTM",
+      "Name": "Maze of the Master",
+      "Year": 2025,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "PHRE",
+      "Name": "Phantom Revenge",
+      "Year": 2025,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "RA04",
+      "Name": "Quarter Century Stampede",
+      "Year": 2025,
+      "Kind": "bonanza",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "SDWD",
+      "Name": "Blue-Eyes White Destiny",
+      "Year": 2025,
+      "Kind": "bonusdeck",
+      "Count": 51,
+      "Boxes": 0,
+      "Price": 300,
+      "ExtraCopies": {
+        "Sage with Eyes of Blue": 2,
+        "Dictator of D.": 1,
+        "Effect Veiler": 1,
+        "Ultimate Fusion": 1,
+        "The Melody of Awakening Dragon": 1,
+        "Trade-In": 1
+      },
+      "Bonus": "Quarter Century Secret Rare"
+    },
+    {
+      "Code": "BLGG",
+      "Name": "Glorious Gallery",
+      "Year": 2026,
+      "Kind": "legend5",
+      "Count": 5,
+      "Boxes": 24,
+      "Price": 50
+    },
+    {
+      "Code": "CH02",
+      "Name": "Spirit Charmers",
+      "Year": 2026,
+      "Kind": "bonusdeck",
+      "Count": 51,
+      "Boxes": 0,
+      "Price": 300,
+      "Bonus": "Starlight Rare"
+    },
+    {
+      "Code": "GLVI",
+      "Name": "Glorious Victors",
+      "Year": 2026,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    },
+    {
+      "Code": "MZMU",
+      "Name": "Maze of Muertos",
+      "Year": 2026,
+      "Kind": "rare7",
+      "Count": 7,
+      "Boxes": 24,
+      "Price": 75
+    }
+  ],
+  "MuseumGroups": [
+    {
+      "Id": "ZEXAL",
+      "Name": "ZEXAL (2011–2013)",
+      "RewardId": 0
+    },
+    {
+      "Id": "ARCV",
+      "Name": "ARC-V (2014–2016)",
+      "RewardId": 0
+    },
+    {
+      "Id": "VRAINS",
+      "Name": "VRAINS (2017–2019)",
+      "RewardId": 0
+    },
+    {
+      "Id": "MODERN",
+      "Name": "Era moderna (2020–2026)",
+      "RewardId": 0
+    }
+  ]
+}

@@ -8,6 +8,9 @@ using System.Security.Cryptography;
 
 static class Program {
     [STAThread] static void Main(string[] args) {
+        if(args.Contains("--self-test-v013")){try{V06Tests.Run();V07Tests.Run();V08Tests.Run();ProtocolObserver.SelfTest();ProtocolObserver.GroupSelfTest();GroupRules.SelfTest();ExpansionRules.SelfTest("historical_expansion.json");ShopSearchV012.SelfTest();V013Tests.Run();File.WriteAllText("resultado-teste-v013.txt","OK: regressão, probabilidades, pity, fontes e receitas.");}catch(Exception e){File.WriteAllText("resultado-teste-v013.txt",e.ToString());Environment.ExitCode=1;}return;}
+        if(args.Contains("--self-test-v012")){try{V06Tests.Run();V07Tests.Run();V08Tests.Run();ProtocolObserver.SelfTest();ProtocolObserver.GroupSelfTest();GroupRules.SelfTest();ExpansionRules.SelfTest("historical_expansion.json");ShopSearchV012.SelfTest();File.WriteAllText("resultado-teste-v012.txt","OK: testes anteriores, catálogo e filtros da loja.");}catch(Exception e){File.WriteAllText("resultado-teste-v012.txt",e.ToString());Environment.ExitCode=1;}return;}
+        if(args.Contains("--self-test-v011")){try{V06Tests.Run();V07Tests.Run();V08Tests.Run();ProtocolObserver.SelfTest();ProtocolObserver.GroupSelfTest();GroupRules.SelfTest();ExpansionRules.SelfTest("historical_expansion.json");File.WriteAllText("resultado-teste-v011.txt","OK: testes anteriores e expansão histórica.");}catch(Exception e){File.WriteAllText("resultado-teste-v011.txt",e.ToString());Environment.ExitCode=1;}return;}
         if(args.Contains("--self-test-v09")){try{V06Tests.Run();V07Tests.Run();V08Tests.Run();ProtocolObserver.SelfTest();ProtocolObserver.GroupSelfTest();GroupRules.SelfTest();File.WriteAllText("resultado-teste-v09.txt","OK: testes anteriores, protocolo 1x1 e grupo, equipes, resultado e comprovante.");}catch(Exception e){File.WriteAllText("resultado-teste-v09.txt",e.ToString());Environment.ExitCode=1;}return;}
         if(args.Contains("--self-test-v08")){try{V06Tests.Run();V07Tests.Run();V08Tests.Run();File.WriteAllText("resultado-teste-v08.txt","OK: testes anteriores, produtos históricos e recompensas.");}catch(Exception e){File.WriteAllText("resultado-teste-v08.txt",e.ToString());Environment.ExitCode=1;}return;}
         if(args.Contains("--self-test-v07")){try{V06Tests.Run();V07Tests.Run();File.WriteAllText("resultado-teste-v07.txt","OK: raridades, save, backup, crafting, proteção das 3 cópias, limites, época e leitura CDB.");}catch(Exception e){File.WriteAllText("resultado-teste-v07.txt",e.ToString());Environment.ExitCode=1;}return;}
@@ -23,7 +26,7 @@ public class Card {
     public int Id {get;set;} public string Name {get;set;}=""; public string Type {get;set;}="";
     public List<int> Arts {get;set;}=new();
     public List<string> Sets {get;set;}=new(); public List<CardPrinting> Prints {get;set;}=new();
-    public string FirstTcg {get;set;}="";
+    public string FirstTcg {get;set;}=""; public string MasterDuelRarity {get;set;}="";
 }
 public class CatalogCorrection { public string Region {get;set;}=""; public string Date {get;set;}=""; public Card Card {get;set;}=new(); }
 public class Stage { public string Date {get;set;}=""; public string Name {get;set;}=""; public int Cost {get;set;} }
@@ -35,7 +38,7 @@ public class CatalogSnapshot { public int RarityVersion {get;set;} public List<C
 public class Product { public string Name {get;set;}=""; public string Code {get;set;}=""; public string Date {get;set;}=""; public string Image {get;set;}=""; }
 public record PackOption(string Name, int Category, Product? Product=null, ShopRule? Rule=null) { public override string ToString()=>Name; }
 public class StarterDefinition { public string Name {get;set;}="Starter Deck Yugi"; public List<string> Cards {get;set;}=new(); }
-public class SaveData { public HashSet<string> GroupReceiptIds {get;set;}=new(); public List<GroupGuestEvidence> GroupGuestEvidence {get;set;}=new(); public HashSet<string> Collectibles {get;set;}=new(); public HashSet<string> MuseumRewards {get;set;}=new(); public Dictionary<int,Dictionary<string,int>> OwnedPrints {get;set;}=new();
+public class SaveData { public Dictionary<string,PityCounter> Pity {get;set;}=new(); public HashSet<string> GroupReceiptIds {get;set;}=new(); public List<GroupGuestEvidence> GroupGuestEvidence {get;set;}=new(); public HashSet<string> Collectibles {get;set;}=new(); public HashSet<string> MuseumRewards {get;set;}=new(); public Dictionary<int,Dictionary<string,int>> OwnedPrints {get;set;}=new();
     public string Cutoff {get;set;}=""; public int Year {get;set;}=2004; public string Region {get;set;}="tcg";
     public int Coins {get;set;}=100; public int Wins {get;set;} public int Losses {get;set;}
     public bool Starter {get;set;} public List<int> StarterIds {get;set;}=new(); public Dictionary<int,int> Owned {get;set;}=new();
@@ -77,7 +80,7 @@ public partial class Campaign : Form {
     static bool ValidDate(string? x,out DateTime d)=>DateTime.TryParseExact(x,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out d)&&d.Year>=2002;
     static string Key(string x)=>new string(x.Where(char.IsLetterOrDigit).Select(char.ToUpperInvariant).ToArray());
     static bool SeparateFormat(string n)=>n.Contains("Speed Duel",StringComparison.OrdinalIgnoreCase)||n.Contains("Rush Duel",StringComparison.OrdinalIgnoreCase)||n.Contains("Duel Links",StringComparison.OrdinalIgnoreCase)||n.Contains("Master Duel",StringComparison.OrdinalIgnoreCase);
-    void ReadShop(){shop=JsonSerializer.Deserialize<ShopConfig>(File.ReadAllText(Path.Combine(Path.GetDirectoryName(configPath)!,"produtos.json")),new JsonSerializerOptions{PropertyNameCaseInsensitive=true})??throw new Exception("produtos.json inválido");
+    void ReadShop(){pity=PityConfig.Read(Path.Combine(ShopRoot,"pity.json"));shop=JsonSerializer.Deserialize<ShopConfig>(File.ReadAllText(Path.Combine(Path.GetDirectoryName(configPath)!,"produtos.json")),new JsonSerializerOptions{PropertyNameCaseInsensitive=true})??throw new Exception("produtos.json inválido");
         if(shop.DeckPrice<1||shop.BoxDiscountPercent<0||shop.BoxDiscountPercent>90||shop.Products.Any(x=>x.Price<0||x.PackSize<1||x.PackSize>30||x.PacksPerBox<1||x.PacksPerBox>36||x.ExpectedCount<0||x.ExpectedCount>75)||shop.Products.GroupBy(x=>x.Code,StringComparer.OrdinalIgnoreCase).Any(g=>g.Count()>1))throw new Exception("Configuração de produtos inválida.");}
     PackOption? SelectedPack=>pack.SelectedItem as PackOption;
     readonly HttpClient http=new(){Timeout=TimeSpan.FromSeconds(120)};
@@ -105,6 +108,7 @@ public partial class Campaign : Form {
         state=existing?JsonSerializer.Deserialize<SaveData>(File.ReadAllText(savePath))??throw new Exception("Save inválido; não foi substituído."):new();
         lastSaved=JsonSerializer.Serialize(state,json);
         saveStatus.Text=existing?"Save carregado: "+File.GetLastWriteTime(savePath).ToString("dd/MM HH:mm:ss"):"Novo save";
+        if(existing&&!File.Exists(savePath+".v013.bak"))File.Copy(savePath,savePath+".v013.bak");
         if(existing&&!File.Exists(savePath+".v06.bak"))File.Copy(savePath,savePath+".v06.bak");
         ReadEconomy();ReadShop();ReadMuseum();ReadLegendary();ScanLegendary();
         if(existing&&!File.Exists(savePath+".v09.bak"))File.Copy(savePath,savePath+".v09.bak");
@@ -166,18 +170,18 @@ public partial class Campaign : Form {
         }
     }
     void SetPool(List<Card> cards){pool=cards;byId=new();foreach(var c in cards)byId[c.Id]=c;foreach(var c in cards)foreach(var id in c.Arts)byId.TryAdd(id,c);}
-    void SetFull(CatalogSnapshot snap){rarityVersion=snap.RarityVersion;allCards=snap.Cards;products=snap.Products;allById=new();foreach(var c in allCards)allById[c.Id]=c;foreach(var c in allCards)foreach(var id in c.Arts)allById.TryAdd(id,c);}
+    void SetFull(CatalogSnapshot snap){rarityVersion=snap.RarityVersion;allCards=snap.Cards;products=snap.Products;foreach(var c in allCards)RarityV013.Resolve(c);IndexRarityDates();allById=new();foreach(var c in allCards)allById[c.Id]=c;foreach(var c in allCards)foreach(var id in c.Arts)allById.TryAdd(id,c);}
     List<Card> ForDate(DateTime date)=>allCards.Where(c=>Legendary(c.Id)==null&&ValidDate(c.FirstTcg,out var d)&&d<=date&&d<=DateTime.Today).ToList();
     void LoadCached(){if(!File.Exists(FullCache))return;try{var snap=JsonSerializer.Deserialize<CatalogSnapshot>(File.ReadAllText(FullCache))??new();if(snap.Cards.Count<1000||snap.Products.Count<100)throw new Exception("Cache incompleto.");SetFull(snap);SetPool(ForDate(Cutoff));}catch{SetFull(new());SetPool(new());}}
     IEnumerable<Card> ProductCards(Product pr)=>pool.Where(c=>c.Sets.Any(n=>Key(n)==Key(pr.Name)));
-    ShopRule? RuleFor(Product pr){var exact=shop.Products.FirstOrDefault(x=>x.Code.Equals(pr.Code,StringComparison.OrdinalIgnoreCase));if(exact!=null)return exact;
+    ShopRule? RuleFor(Product pr){var exact=shop.Products.FirstOrDefault(x=>x.Code.Equals(pr.Code,StringComparison.OrdinalIgnoreCase));if(exact!=null&&Key(exact.Name)==Key(pr.Name))return exact;
         if(shop.CoreBoosterCodes.Contains(pr.Code,StringComparer.OrdinalIgnoreCase))return new ShopRule{Code=pr.Code,Kind="booster"};return null;}
     Card[] FixedDeck(Product pr,ShopRule rule,IEnumerable<Card> available){var candidates=available.ToList();Card[] result;
         if(rule.Cards.Count>0){var names=candidates.GroupBy(c=>Key(c.Name)).ToDictionary(g=>g.Key,g=>g.First());var list=new List<Card>();foreach(string n in rule.Cards){if(!names.TryGetValue(Key(n),out var c))return Array.Empty<Card>();list.Add(c);}result=list.ToArray();}
         else result=candidates.Where(c=>c.Sets.Any(n=>Key(n)==Key(pr.Name))).GroupBy(c=>c.Id).Select(g=>g.First()).ToArray();
         int main=result.Count(c=>!ExtraCard(c));return result.Length==rule.ExpectedCount&&main>=20&&main<=60&&result.Length-main<=15&&result.GroupBy(c=>c.Id).All(g=>g.Count()<=3)?result:Array.Empty<Card>();}
     static bool IsBoosterVariant(string name)=>new[]{"Sneak Peek","Premiere","Special Edition","Super Edition","Advance Edition","Deluxe Edition","promotional","participation"," tin","preview","reprint","anniversary"}.Any(marker=>name.Contains(marker,StringComparison.OrdinalIgnoreCase))||name.EndsWith(" Plus",StringComparison.OrdinalIgnoreCase);
-    void FillPacks(){var previous=SelectedPack?.Name;var names=new List<PackOption>{new("Booster da era (campanha)",0),new("Monstros (campanha)",1),new("Magias e armadilhas (campanha)",2),new("Extra Deck (campanha)",3)};
+    void FillPacks(){RefreshExpansion();var previous=SelectedPack?.Name;var names=new List<PackOption>{new("Booster da era (campanha)",0),new("Monstros (campanha)",1),new("Magias e armadilhas (campanha)",2),new("Extra Deck (campanha)",3)};
         if(state.Region=="tcg"){
             // A code can be shared by the main set, pre-release promos, tins and special editions.
             // Validate real shop products BEFORE grouping, leaving the historical date catalog untouched.
@@ -185,7 +189,7 @@ public partial class Campaign : Form {
                 .Select(pr=>(Product:pr,Rule:RuleFor(pr)))
                 .Where(x=>x.Rule!=null)
                 .Where(x=>x.Rule!.Kind=="deck"?FixedDeck(x.Product,x.Rule!,pool).Length>0:
-                    x.Rule!.Kind=="booster"&&!IsBoosterVariant(x.Product.Name)&&ProductCards(x.Product).Count()>=x.Rule!.PackSize)
+                    x.Rule!.Kind=="booster"&&!IsBoosterVariant(x.Product.Name)&&CoreAvailable(x.Product))
                 .OrderBy(x=>x.Product.Date).ThenBy(x=>x.Product.Name)
                 .GroupBy(x=>x.Product.Code,StringComparer.OrdinalIgnoreCase).Select(g=>g.First());
             foreach(var entry in eligible){var pr=entry.Product;var rule=entry.Rule!;
@@ -228,13 +232,14 @@ public partial class Campaign : Form {
         foreach(var el in doc.RootElement.GetProperty("data").EnumerateArray()){
             string t=el.GetProperty("type").GetString()??"";if(t.Contains("Token",StringComparison.OrdinalIgnoreCase)||t.Contains("Skill",StringComparison.OrdinalIgnoreCase)||t.Contains("Rush",StringComparison.OrdinalIgnoreCase))continue;
             var c=new Card{Id=el.GetProperty("id").GetInt32(),Name=el.GetProperty("name").GetString()??"",Type=t};
+            if(el.TryGetProperty("misc_info",out var rarityMisc)&&rarityMisc.ValueKind==JsonValueKind.Array&&rarityMisc.GetArrayLength()>0&&rarityMisc[0].TryGetProperty("md_rarity",out var md)&&md.ValueKind==JsonValueKind.String)c.MasterDuelRarity=RarityV013.MasterDuel(md.GetString());
             if(el.TryGetProperty("card_images",out var images))foreach(var im in images.EnumerateArray())c.Arts.Add(im.GetProperty("id").GetInt32());
             DateTime earliest=DateTime.MaxValue;bool normalPrint=false, separatePrint=false;
             if(el.TryGetProperty("card_sets",out var sets))foreach(var set in sets.EnumerateArray())if(set.TryGetProperty("set_name",out var sn)&&sn.ValueKind==JsonValueKind.String){string name=sn.GetString()??"";if(SeparateFormat(name)){separatePrint=true;continue;}normalPrint=true;
                 string print=set.TryGetProperty("set_code",out var code)&&code.ValueKind==JsonValueKind.String?code.GetString()??"":"";
                 var dt=PrintDate(name,print);if(dt.HasValue&&dt.Value<earliest)earliest=dt.Value;if(dates.ContainsKey(Key(name)))c.Sets.Add(name);
                 string rarity=set.TryGetProperty("set_rarity",out var rr)&&rr.ValueKind==JsonValueKind.String?rr.GetString()??"":"";
-                if(rarity!=""&&print!="")c.Prints.Add(new CardPrinting{SetName=name,Code=print,Rarity=rarity});}
+                if(print!="")c.Prints.Add(new CardPrinting{SetName=name,Code=print,Rarity=rarity});}
             // A valid first TCG date also covers promos/products absent from the set endpoint; never accept 1990 placeholders.
             if((normalPrint||!separatePrint)&&el.TryGetProperty("misc_info",out var misc)&&misc.GetArrayLength()>0&&misc[0].TryGetProperty("tcg_date",out var original)&&original.ValueKind==JsonValueKind.String&&ValidDate(original.GetString(),out var first)&&first<earliest)earliest=first;
             if(earliest!=DateTime.MaxValue)c.FirstTcg=earliest.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture);cards.Add(c);
@@ -250,19 +255,19 @@ public partial class Campaign : Form {
         if(cards.Count<1000)throw new Exception("Catálogo completo inválido ou incompleto; nada foi cobrado.");
         var initialNames=cards.Where(c=>ValidDate(c.FirstTcg,out var dt)&&dt<=new DateTime(2003,12,31)).Select(c=>Key(c.Name)).ToHashSet();
         var absent=ReadStarter().Cards.Where(n=>!initialNames.Contains(Key(n))).ToArray();if(absent.Length>0)throw new Exception("Catálogo inicial incompleto: "+string.Join(", ",absent));
-        var snap=new CatalogSnapshot{Cards=cards,Products=prods,RarityVersion=1};string tmp=FullCache+".tmp";File.WriteAllText(tmp,JsonSerializer.Serialize(snap));File.Move(tmp,FullCache,true);return snap;
+        foreach(var c in cards)RarityV013.Resolve(c);var snap=new CatalogSnapshot{Cards=cards,Products=prods,RarityVersion=2};string tmp=FullCache+".tmp";File.WriteAllText(tmp,JsonSerializer.Serialize(snap));File.Move(tmp,FullCache,true);return snap;
     }
     async Task LoadEra(bool progressing=false){if(loading||(state.Pending!=""&&(progressing||pool.Count>0)))return;try{ReadEconomy();ReadShop();}catch(Exception ex){status.Text=ex.Message;return;}
         var next=progressing?NextStage():null;if(progressing&&(!state.Starter||next==null||state.Coins<next.Cost)){RefreshUi();return;}
         string date=next?.Date??state.Cutoff;if(next!=null&&MessageBox.Show($"Desbloquear {next.Name} por {next.Cost} moedas?", "Avançar",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
         loading=true;RefreshUi();status.Text="Carregando catálogo de cartas...";
         try{if(state.Region!="tcg")throw new Exception("Esta campanha usa exclusivamente TCG.");
-            if(allCards.Count==0||(!progressing&&state.Pending==""&&(state.Starter||rarityVersion==0)))SetFull(await DownloadCatalog());
+            if(allCards.Count==0||(!progressing&&state.Pending==""&&(state.Starter||rarityVersion<2)))SetFull(await DownloadCatalog());
             var cutoff=DateTime.ParseExact(date,"yyyy-MM-dd",CultureInfo.InvariantCulture);var cards=ForDate(cutoff);
             if(cards.Count==0)throw new Exception("Catálogo vazio.");
             var names=cards.Select(c=>Key(c.Name)).ToHashSet();var missing=ReadStarter().Cards.Where(n=>!names.Contains(Key(n))).ToArray();if(missing.Length>0)throw new Exception("Catálogo inicial incompleto: "+string.Join(", ",missing));
             if(next!=null){state.Coins-=next.Cost;state.Cutoff=date;state.Year=Cutoff.Year;Log($"PROGRESSÃO: {next.Name} (-{next.Cost} moedas).");}
-            SetPool(cards);Save();FillPacks();if(!state.Starter&&state.Pending=="")RegisterStarter();else{AutoExport();status.Text="Catálogo TCG carregado. Cartas liberadas: "+pool.Count+". Produtos não classificados não são vendidos.";}
+            SetPool(cards);Save();FillPacks();AuditRarities();if(!state.Starter&&state.Pending=="")RegisterStarter();else{AutoExport();status.Text="Catálogo TCG carregado. Cartas liberadas: "+pool.Count+". Produtos não classificados não são vendidos.";}
         }catch(Exception e){status.Text="Falha no catálogo: "+e.Message;}finally{loading=false;RefreshUi();}
     }
     void ExportAnnual(){ScanLegendary();if(allCards.Count==0)throw new Exception("Carregue o catálogo.");string dir=Path.Combine(Home,"listas-anuais-v4");Directory.CreateDirectory(dir);
@@ -377,14 +382,14 @@ public partial class Campaign : Form {
         string cutoff=state.Cutoff;
         if(MessageBox.Show(owner,$"Comprar {selected.Name} ({size} cartas) por {price} moedas?","Loja",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
         if(loading||state.Pending!=""||state.Cutoff!=cutoff||state.Coins<price||!state.Starter)throw new Exception("O estado da campanha mudou; tente novamente.");
-        var drawn=DrawProduct(selected);if(drawn.Length!=size||size==0)throw new Exception("Produto incompleto; nada foi cobrado.");
+        pity=PityConfig.Read(Path.Combine(ShopRoot,"pity.json"));var stagedPity=CopyPity();var drawn=DrawProduct(selected,stagedPity);if(drawn.Length!=size||size==0)throw new Exception("Produto incompleto; nada foi cobrado.");
         // Stage the complete purchase before committing a single durable save.
         foreach(var g in drawn.GroupBy(x=>x.Card.Id))if((long)state.Owned.GetValueOrDefault(g.Key)+g.Count()>int.MaxValue)throw new Exception("Limite de coleção excedido.");
-        state.Coins-=price;foreach(var pull in drawn){int id=pull.Card.Id;state.Owned[id]=state.Owned.GetValueOrDefault(id)+1;if(pull.Rarity!="Sem registro"){if(!state.OwnedPrints.TryGetValue(id,out var counts))state.OwnedPrints[id]=counts=new();string key=pull.Code+" | "+pull.Rarity;counts[key]=counts.GetValueOrDefault(key)+1;}}
+        state.Pity=stagedPity;state.Coins-=price;foreach(var pull in drawn){int id=pull.Card.Id;state.Owned[id]=state.Owned.GetValueOrDefault(id)+1;if(pull.Rarity!="Sem registro"){if(!state.OwnedPrints.TryGetValue(id,out var counts))state.OwnedPrints[id]=counts=new();string key=RarityV013.InventoryCode(pull)+" | "+pull.Rarity;counts[key]=counts.GetValueOrDefault(key)+1;}}
         if(selected.Category==7&&selected.Rule?.HistoricalId is string itemId&&itemId!="")state.Collectibles.Add(itemId);
-        Log($"COMPRA {selected.Name} (-{price}): {drawn.Length} cartas. "+string.Join(" | ",drawn.Select(c=>c.Card.Name+" ["+c.Rarity+"]")));Save();RefreshUi();AutoExport();
-        if(selected.Category==5)try{ExportPurchasedDeck(drawn.Select(x=>x.Card).ToArray(),selected.Product!);}catch(Exception ex){Log("Deck comprado, exportação falhou: "+ex.Message);Save();}
-        using(var reveal=new RevealForm(drawn.Select(x=>x.Card).ToArray(),selected.Name,LoadCardImage,drawn.Select(x=>x.Rarity).ToArray())){EDOTheme.Dialog(reveal);reveal.ShowDialog(owner);}status.Text=$"Compra salva. {drawn.Length} cartas adicionadas à coleção.";
+        Log($"COMPRA {selected.Name} (-{price}): {drawn.Length} cartas. "+string.Join(" | ",drawn.Select(c=>c.Card.Name+" ["+RarityV013.Label(c)+"]")));Save();RefreshUi();AutoExport();
+        if(selected.Category==5)try{ExportPurchasedDeck((IsHistorical(selected)&&(Historical(selected).Kind is "bonusdeck" or "charmdeck" or "starterplus")?drawn.Take(drawn.Length-(Historical(selected).Kind=="starterplus"?10:1)):drawn.AsEnumerable()).Select(x=>x.Card).ToArray(),selected.Product!);}catch(Exception ex){Log("Deck comprado, exportação falhou: "+ex.Message);Save();}
+        using(var reveal=new RevealForm(drawn.Select(x=>x.Card).ToArray(),selected.Name,LoadCardImage,drawn.Select(RarityV013.Label).ToArray())){EDOTheme.Dialog(reveal);reveal.ShowDialog(owner);}status.Text=$"Compra salva. {drawn.Length} cartas adicionadas à coleção.";
     }
     void ExportPurchasedDeck(Card[] cards,Product pr){if(!Directory.Exists(state.Edo))return;string dir=Path.Combine(state.Edo,"deck");Directory.CreateDirectory(dir);string name="Campanha - "+new string(pr.Name.Select(c=>Path.GetInvalidFileNameChars().Contains(c)?'_':c).ToArray());string path=Path.Combine(dir,name+".ydk");for(int i=2;File.Exists(path);i++)path=Path.Combine(dir,name+" ("+i+").ydk");File.WriteAllLines(path,new[]{"#created by EDO Campanha","#main"}.Concat(cards.Where(c=>!ExtraCard(c)).Select(c=>c.Id.ToString())).Concat(new[]{"#extra"}).Concat(cards.Where(ExtraCard).Select(c=>c.Id.ToString())).Concat(new[]{"!side"}),new UTF8Encoding(false));}
     async Task<Image?> CachedImage(string kind,string key,string url){try{if(!Uri.TryCreate(url,UriKind.Absolute,out var uri)||uri.Scheme!="https"||uri.Host!="images.ygoprodeck.com")return null;string dir=Path.Combine(Home,"imagens",kind);Directory.CreateDirectory(dir);string file=Path.Combine(dir,Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(key)))+".jpg");
