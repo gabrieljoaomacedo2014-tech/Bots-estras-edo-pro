@@ -1,1 +1,0 @@
-OK: raridades, save, backup, crafting, proteção das 3 cópias, limites, época e leitura CDB.

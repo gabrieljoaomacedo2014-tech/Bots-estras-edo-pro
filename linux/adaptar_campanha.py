@@ -11,8 +11,7 @@ Mudanças aplicadas:
   1. Program.cs: encontra e abre o executável Linux "EDOPro" (sem .exe).
   2. LocalDuelMonitor.cs: sem Npcap, lê a captura .pcap feita pelo tcpdump (EDOCAMP_PCAP).
      GroupV09.cs (v0.9+): reconhece os WindBots do Linux pela lista EDOCAMP_WINDBOTS.
-  4. Extensões: os .cs de EDO-Campanha/extensoes/ (Quick Duel e Editar decks, que usam o
-     EDOPro modificado) são copiados para o build e ligados ao dashboard v0.1.x.
+  4. Quick Duel e Editar decks já integram o código comum; não precisam de patch no dashboard.
   3. Campanha.csproj: inclui o SQLite (e_sqlite3) para substituir o winsqlite3.dll
      do Windows 10/11, que o Wine não tem (usado pela forja Legendary, v0.7+).
 
@@ -103,18 +102,6 @@ PATCHES = [
      "    internal static bool IsWindBot(string client,int clientPort,string server,int serverPort){\n",
      WINDBOT_LINUX,
      "reconhecer WindBots rodando no Linux (duelos em grupo)"),
-    ("DashboardV010.cs",
-     'var actions=DashboardLayout(5,1);foreach(var _ in Enumerable.Range(0,5))actions.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,20));var quickNetwork=new Button{Text="Rede / equipe"};quickNetwork.Click+=(_,_)=>SelectDashboardPage("network");foreach(var b in new[]{launch,manualSave,sync,advance,quickNetwork})EDOTheme.Button(b,b==launch);launch.Text="▶ Abrir EDOPro";manualSave.Text="Salvar jogo";sync.Text="Carregar catálogo";int ai=0;foreach(var b in new[]{launch,manualSave,sync,advance,quickNetwork})actions.Controls.Add(b,ai++,0);quickPanel=Section("⚡  Ações rápidas",actions);',
-     'quickPanel=Section("⚡  Ações rápidas",BuildQuickActions()); /* [extensão] Quick Duel / Editar decks */',
-     "botões Quick Duel e Editar decks no dashboard"),
-    ("DashboardV010.cs",
-     "FixedRows(dashboardContent,122,78,-1)",
-     "FixedRows(dashboardContent,160,78,-1)",
-     "altura do painel de ações rápidas (2 linhas)"),
-    ("DashboardV010.cs",
-     "dashboardContent.RowStyles[0].Height=fullCollection?0:122",
-     "dashboardContent.RowStyles[0].Height=fullCollection?0:160",
-     "altura do painel de ações rápidas ao trocar de página"),
     ("Campanha.csproj",
      "</Project>",
      SQLITE_REF,
@@ -133,10 +120,9 @@ def main() -> int:
     if dst.exists():
         shutil.rmtree(dst)
     shutil.copytree(src, dst, ignore=IGNORAR)
-    extensoes = src.parent / "extensoes"
-    for cs in sorted(extensoes.glob("*.cs")) if extensoes.is_dir() else []:
-        shutil.copy2(cs, dst / cs.name)
-        print(f"  ok  extensão {cs.name}")
+    if not (dst / "MotorEdoPro.cs").is_file():
+        print("ERRO: integração do motor ausente (MotorEdoPro.cs). Atualize a fonte da Campanha.")
+        return 1
 
     falhas = []
     for arquivo, original, adaptado, descricao in PATCHES:

@@ -44,7 +44,7 @@ sudo apt install curl p7zip-full build-essential
 ```
 
 O código fica em `../edopro-src` (branch `campanha`); a modificação está em
-`linux/edopro/modo-campanha.patch` e o código da Campanha em `EDO-Campanha/extensoes/`.
+`linux/edopro/modo-campanha.patch` e o código da Campanha em `EDO-Campanha/Campanha/MotorEdoPro.cs` (código compartilhado com Windows).
 
 ## Atualizar quando a main mudar
 
@@ -89,7 +89,7 @@ Siga o `EDO-Campanha/LEIA-ME-v09.txt`; no Linux muda só isto:
 
 ## Como a adaptação funciona
 
-O código em `EDO-Campanha/Campanha/` fica **igual ao da main**. Na hora de compilar,
+O código em `EDO-Campanha/Campanha/` é **compartilhado entre Windows e Linux**, incluindo os botões do motor. Na hora de compilar,
 `linux/adaptar_campanha.py` copia o código para `EDO-Campanha/out-linux-wine/fonte/` e aplica:
 
 1. **Abrir EDOPro**: procura também o executável Linux `EDOPro` (sem `.exe`) e o inicia
