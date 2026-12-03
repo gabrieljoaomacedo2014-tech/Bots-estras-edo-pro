@@ -1,0 +1,79 @@
+name: Compilar campanha Windows
+on:
+  push:
+    branches: [integracao-linux-v013]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  campanha:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Compilar e testar
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location EDO-Campanha/Campanha
+          dotnet publish Campanha.csproj -c Release -r win-x64 --self-contained true -o "$env:RUNNER_TEMP/campanha-app"
+          if ($LASTEXITCODE -ne 0) { throw 'Falha na compilacao' }
+          Remove-Item resultado-teste-v013.txt -ErrorAction SilentlyContinue
+          $p = Start-Process "$env:RUNNER_TEMP/campanha-app/Campanha.exe" -ArgumentList '--self-test-v013' -WorkingDirectory (Get-Location).Path -Wait -PassThru
+          if (Test-Path resultado-teste-v013.txt) { Get-Content resultado-teste-v013.txt }
+          if ($p.ExitCode -ne 0 -or !(Test-Path resultado-teste-v013.txt) -or !((Get-Content resultado-teste-v013.txt -Raw).StartsWith('OK:'))) { throw 'Autotestes falharam' }
+      - name: Preparar pacote
+        shell: pwsh
+        run: |
+          $dst = "$env:RUNNER_TEMP/EDO-Campanha-Windows"
+          New-Item -ItemType Directory -Force "$dst/Campanha" | Out-Null
+          Get-ChildItem EDO-Campanha/Campanha -Force | Where-Object { $_.Name -notin @('bin','obj','monitor.json') } | Copy-Item -Destination "$dst/Campanha" -Recurse -Force
+          Copy-Item "$env:RUNNER_TEMP/campanha-app" "$dst/app" -Recurse
+          Copy-Item windows/ABRIR-CAMPANHA.bat,windows/INSTALAR-MOTOR.bat,windows/INSTALAR-MOTOR.ps1,windows/LEIA-ME-WINDOWS.txt "$dst"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EDO-Campanha-Windows
+          path: ${{ runner.temp }}/EDO-Campanha-Windows
+          if-no-files-found: error
+  motor:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Obter EDOPro e aplicar patch
+        shell: bash
+        run: |
+          git clone --depth 1 --branch 41.0.2 --recurse-submodules --shallow-submodules https://github.com/edo9300/edopro.git "$RUNNER_TEMP/edopro-src"
+          cd "$RUNNER_TEMP/edopro-src"
+          git apply --check "$GITHUB_WORKSPACE/linux/edopro/modo-campanha.patch"
+          git apply "$GITHUB_WORKSPACE/linux/edopro/modo-campanha.patch"
+      - name: Compilar motor Win32
+        shell: bash
+        env:
+          TRAVIS_OS_NAME: windows
+          TARGET_OS: windows
+          ARCH: x86
+          BUILD_CONFIG: release
+          VS_GEN: vs2022
+          PREMAKE_VERSION: 5.0.0-beta2
+          DXSDK_DIR: /c/edo-d3d9sdk
+          VCPKG_ROOT: /c/edo-vcpkg
+          VCPKG_CACHE_ZIP_URL: https://github.com/edo9300/edopro-vcpkg-cache/releases/download/20261129/installed_x86-windows-static-vs2022.zip
+          PICS_URL: 'https://pics.projectignis.org:2096/pics/{}.jpg'
+          FIELDS_URL: 'https://pics.projectignis.org:2096/field/{}.png'
+          COVERS_URL: 'https://pics.projectignis.org:2096/pics/cover/{}.jpg'
+        run: |
+          cd "$RUNNER_TEMP/edopro-src"
+          ./travis/install-premake5.sh
+          ./travis/dependencies.sh
+          ./travis/build.sh
+          test -s bin/release/ygoprodll.exe
+          mkdir -p "$RUNNER_TEMP/EDOPro-campanha-Windows"
+          cp bin/release/ygoprodll.exe "$RUNNER_TEMP/EDOPro-campanha-Windows/EDOPro-campanha.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EDOPro-campanha-Windows
+          path: ${{ runner.temp }}/EDOPro-campanha-Windows
+          if-no-files-found: error
