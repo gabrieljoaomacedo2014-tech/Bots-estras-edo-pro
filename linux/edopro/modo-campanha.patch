@@ -1,9 +1,8 @@
 diff --git a/gframe/campaign_mode.cpp b/gframe/campaign_mode.cpp
 new file mode 100644
-index 0000000..d97a607
 --- /dev/null
 +++ b/gframe/campaign_mode.cpp
-@@ -0,0 +1,369 @@
+@@ -0,0 +1,400 @@
 +#include "campaign_mode.h"
 +#include <chrono>
 +#include <cstdlib>
@@ -56,8 +55,15 @@ index 0000000..d97a607
 +bool screenshotTaken = false;
 +bool screenshotPending = false;
 +
++double lastAttempt = -1;
++void Trace(const char* msg) {
++	std::ofstream out("campanha-quickduel.log", std::ios::app);
++	out << msg << std::endl;
++}
 +void SetStep(Step s) {
 +	step = s;
++	lastAttempt = -1;
++	std::ofstream("campanha-quickduel.log", std::ios::app) << "step=" << static_cast<int>(s) << std::endl;
 +	stepTime = std::chrono::steady_clock::now();
 +}
 +
@@ -80,6 +86,7 @@ index 0000000..d97a607
 +}
 +
 +void Fail(const std::wstring& message) {
++	std::ofstream("campanha-quickduel.log", std::ios::app) << BufferIO::EncodeUTF8(message) << std::endl;
 +	ErrorLog("[campanha] {}", BufferIO::EncodeUTF8(message));
 +	mainGame->PopupMessage(epro::format(L"Modo campanha: {}", message));
 +	SetStep(Step::Error);
@@ -205,6 +212,7 @@ index 0000000..d97a607
 +		ErrorLog("[campanha] falha ao ler o duelo: {}", e.what());
 +		return false;
 +	}
++	std::ofstream("campanha-quickduel.log", std::ios::trunc) << "Quick Duel hotfix 1" << std::endl;
 +	SetStep(Step::WaitCore);
 +	return true;
 +}
@@ -249,7 +257,6 @@ index 0000000..d97a607
 +				SetStep(Step::DeckEdit);
 +				return;
 +			}
-+			Click(mainGame->btnLanMode);
 +			SetStep(Step::OpenLan);
 +		}
 +		return;
@@ -266,23 +273,46 @@ index 0000000..d97a607
 +		}
 +		return;
 +	case Step::OpenLan:
-+		if(SecondsInStep() > 0.3) {
-+			Click(mainGame->btnCreateHost);
++		if(mainGame->wLanWindow->isVisible() && mainGame->btnCreateHost->isEnabled()) {
++			Trace("LAN visible; Host enabled");
 +			SetStep(Step::OpenHost);
++		} else if(SecondsInStep() > 10) {
++			return Fail(L"menu LAN indisponivel apos 10 segundos");
++		} else if(mainGame->wMainMenu->isVisible() && mainGame->btnLanMode->isEnabled() &&
++		          !mainGame->wMessage->isVisible() && !mainGame->wACMessage->isVisible() &&
++		          SecondsInStep() - lastAttempt > 1) {
++			lastAttempt = SecondsInStep();
++			Trace("click LAN");
++			Click(mainGame->btnLanMode);
 +		}
 +		return;
 +	case Step::OpenHost:
-+		if(SecondsInStep() > 0.3) {
-+			if(!mainGame->wCreateHost->isVisible())
-+				return Fail(L"a tela de criar sala não abriu (apelido vazio?)");
++		if(mainGame->wCreateHost->isVisible()) {
++			Trace("host configuration visible");
 +			Configure();
 +			SetStep(Step::Configure);
++		} else if(SecondsInStep() > 10) {
++			if(!*mainGame->ebNickName->getText())
++				return Fail(L"apelido vazio no menu LAN");
++			return Fail(L"Host nao abriu apos 10 segundos; consulte campanha-quickduel.log");
++		} else if(mainGame->wLanWindow->isVisible() && mainGame->btnCreateHost->isVisible() &&
++		          mainGame->btnCreateHost->isEnabled() && *mainGame->ebNickName->getText() &&
++		          !mainGame->wMessage->isVisible() && !mainGame->wACMessage->isVisible() &&
++		          SecondsInStep() - lastAttempt > 1) {
++			lastAttempt = SecondsInStep();
++			Trace("click Host; nickname present");
++			Click(mainGame->btnCreateHost);
 +		}
 +		return;
 +	case Step::Configure:
-+		if(SecondsInStep() > 0.2) {
++		if(SecondsInStep() > 0.5 && mainGame->wCreateHost->isVisible() &&
++		   mainGame->btnHostConfirm->isVisible() && mainGame->btnHostConfirm->isEnabled() &&
++		   !mainGame->wMessage->isVisible() && !mainGame->wACMessage->isVisible()) {
++			Trace("confirm local host");
 +			Click(mainGame->btnHostConfirm);
 +			SetStep(Step::WaitLobby);
++		} else if(SecondsInStep() > 10) {
++			return Fail(L"confirmacao da sala indisponivel apos 10 segundos");
 +		}
 +		return;
 +	case Step::WaitLobby:
