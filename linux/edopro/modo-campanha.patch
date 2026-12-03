@@ -2,7 +2,7 @@ diff --git a/gframe/campaign_mode.cpp b/gframe/campaign_mode.cpp
 new file mode 100644
 --- /dev/null
 +++ b/gframe/campaign_mode.cpp
-@@ -0,0 +1,400 @@
+@@ -0,0 +1,443 @@
 +#include "campaign_mode.h"
 +#include <chrono>
 +#include <cstdlib>
@@ -13,6 +13,7 @@ new file mode 100644
 +#include "bufferio.h"
 +#include "config.h"
 +#include "duelclient.h"
++#include "deck_manager.h"
 +#include "game.h"
 +#include "game_config.h"
 +#include "logging.h"
@@ -212,7 +213,7 @@ new file mode 100644
 +		ErrorLog("[campanha] falha ao ler o duelo: {}", e.what());
 +		return false;
 +	}
-+	std::ofstream("campanha-quickduel.log", std::ios::trunc) << "Quick Duel hotfix 1" << std::endl;
++	std::ofstream("campanha-quickduel.log", std::ios::trunc) << "Campaign engine hotfix 2" << std::endl;
 +	SetStep(Step::WaitCore);
 +	return true;
 +}
@@ -223,6 +224,46 @@ new file mode 100644
 +
 +bool DeckEditLocked() {
 +	return cfg.deckEdit && Active();
++}
++
++bool EnsureCollectionList(bool force) {
++	if(!DeckEditLocked() || !mainGame->is_building)
++		return true;
++	auto* combo = mainGame->cbDBLFList;
++	auto& lists = gdeckManager->_lfList;
++	auto valid = [&](int index) {
++		return index >= 0 && static_cast<size_t>(index) < lists.size() &&
++		       lists[index].whitelist && lists[index].listName == cfg.lflist;
++	};
++	int index = combo->getSelected();
++	if(!valid(index)) {
++		index = -1;
++		for(size_t i = 0; i < lists.size(); ++i) {
++			if(valid(static_cast<int>(i))) {
++				index = static_cast<int>(i);
++				break;
++			}
++		}
++	}
++	if(index < 0 || static_cast<irr::u32>(index) >= combo->getItemCount()) {
++		Trace("Collection whitelist missing: editor closed");
++		ErrorLog("[campanha] collection whitelist missing: {}", BufferIO::EncodeUTF8(cfg.lflist));
++		SetStep(Step::Error);
++		mainGame->device->closeDevice();
++		return false;
++	}
++	if(force || combo->getSelected() != index || mainGame->deckBuilder.filterList != &lists[index]) {
++		combo->setSelected(index);
++		mainGame->deckBuilder.filterList = &lists[index];
++		mainGame->ReloadCBLimit();
++		mainGame->cbLimit->setSelected(0);
++		mainGame->deckBuilder.StartFilter(true);
++		std::ofstream("campanha-quickduel.log", std::ios::app)
++			<< "Collection whitelist applied: " << BufferIO::EncodeUTF8(cfg.lflist)
++			<< "; entries=" << lists[index].content.size() << std::endl;
++	}
++	combo->setEnabled(false);
++	return true;
 +}
 +
 +bool DeckAllowed(epro::wstringview deck) {
@@ -255,6 +296,7 @@ new file mode 100644
 +					return Fail(L"banlist da coleção não encontrada: " + cfg.lflist + L" (abra a Campanha e carregue o catálogo)");
 +				Click(mainGame->btnDeckEdit);
 +				SetStep(Step::DeckEdit);
++				EnsureCollectionList(true);
 +				return;
 +			}
 +			SetStep(Step::OpenLan);
@@ -262,7 +304,8 @@ new file mode 100644
 +		return;
 +	case Step::DeckEdit:
 +		// A banlist da coleção não pode ser trocada; ao sair do editor, o EDOPro fecha.
-+		mainGame->cbDBLFList->setEnabled(false);
++		if(!EnsureCollectionList())
++			return;
 +		if(!screenshotTaken && std::getenv("EDOCAMP_SHOT") && SecondsInStep() > 4) {
 +			screenshotTaken = true;
 +			screenshotPending = true;
@@ -405,10 +448,9 @@ new file mode 100644
 +}
 diff --git a/gframe/campaign_mode.h b/gframe/campaign_mode.h
 new file mode 100644
-index 0000000..68dd68d
 --- /dev/null
 +++ b/gframe/campaign_mode.h
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,33 @@
 +#ifndef CAMPAIGN_MODE_H
 +#define CAMPAIGN_MODE_H
 +
@@ -426,6 +468,8 @@ index 0000000..68dd68d
 +bool Active();
 +// Editor de decks travado na banlist da coleção (mode "deckedit").
 +bool DeckEditLocked();
++// Restore the collection whitelist after repository refreshes.
++bool EnsureCollectionList(bool force = false);
 +// Chamado a cada quadro pelo laço principal (thread da interface).
 +void Tick();
 +// Filtro da lista de decks da sala.
@@ -453,7 +497,6 @@ index 4b785ef..4ad468b 100644
  };
  
 diff --git a/gframe/deck_con.cpp b/gframe/deck_con.cpp
-index 86296d5..524754b 100644
 --- a/gframe/deck_con.cpp
 +++ b/gframe/deck_con.cpp
 @@ -5,6 +5,7 @@
@@ -490,6 +533,26 @@ index 86296d5..524754b 100644
  							push_side(pointer);
  					}
  				}
+@@ -1141,8 +1142,17 @@
+ 	for(const auto& res : searched_terms) {
+ 		results.insert(results.end(), res.second.begin(), res.second.end());
+ 	}
+-	SortList();
+-	auto ip = std::unique(results.begin(), results.end());
++	// Campaign: also filter direct numeric-ID lookups and the "All" option.
++	if(CampaignMode::DeckEditLocked()) {
++		results.erase(std::remove_if(results.begin(), results.end(), [&](const CardDataC* card) {
++			if(!filterList || !filterList->whitelist || !card)
++				return true;
++			auto it = filterList->GetLimitationIterator(card);
++			return it == filterList->content.end() || it->second <= 0;
++		}), results.end());
++	}
++	SortList();
++	auto ip = std::unique(results.begin(), results.end());
+ 	results.resize(std::distance(results.begin(), ip));
+ 	result_string = epro::to_wstring(results.size());
+ 	scroll_pos = 0;
 diff --git a/gframe/duelclient.cpp b/gframe/duelclient.cpp
 index d8c2414..a390da9 100644
 --- a/gframe/duelclient.cpp
@@ -559,7 +622,6 @@ index 2e57a04..22c9c96 100644
  #pragma GCC diagnostic pop
  #endif
 diff --git a/gframe/game.cpp b/gframe/game.cpp
-index 8af0208..56273ce 100644
 --- a/gframe/game.cpp
 +++ b/gframe/game.cpp
 @@ -7,6 +7,7 @@
@@ -595,6 +657,18 @@ index 8af0208..56273ce 100644
  		cbDeck->addItem(Utils::ToUnicodeIfNeeded(file).data());
  	}
  	for(irr::u32 i = 0; i < cbDeck->getItemCount(); ++i) {
+@@ -2487,8 +2492,9 @@
+ 			cbDBLFList->setSelected(deckIndex);
+ 		}
+ 	}
+-	deckBuilder.filterList = &gdeckManager->_lfList[cbDBLFList->getSelected()];
+-	cbFilterBanlist->setSelected(prevFilter);
++	deckBuilder.filterList = &gdeckManager->_lfList[cbDBLFList->getSelected()];
++	CampaignMode::EnsureCollectionList(true);
++	cbFilterBanlist->setSelected(prevFilter);
+ }
+ void Game::RefreshAiDecks() {
+ 	gBot.bots.clear();
 diff --git a/gframe/gframe.cpp b/gframe/gframe.cpp
 index 926cff8..f355b0a 100644
 --- a/gframe/gframe.cpp
