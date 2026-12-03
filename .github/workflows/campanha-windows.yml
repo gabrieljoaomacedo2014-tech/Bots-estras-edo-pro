@@ -68,6 +68,11 @@ jobs:
           cd "$RUNNER_TEMP/edopro-src"
           ./travis/install-premake5.sh
           ./travis/dependencies.sh
+          # Irrlicht's current Windows sources use C++17 if-init statements.
+          # Set the dialect only on its C++ project, leaving gframe's dialect intact.
+          grep -q 'warnings "Default"' irrlicht/premake5.lua
+          sed -i '/warnings "Default"/a\  cppdialect "C++17"' irrlicht/premake5.lua
+          grep -q 'cppdialect "C++17"' irrlicht/premake5.lua
           ./travis/build.sh
           test -s bin/release/ygoprodll.exe
           mkdir -p "$RUNNER_TEMP/EDOPro-campanha-Windows"
