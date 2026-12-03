@@ -43,18 +43,32 @@ export VCPKG_ROOT="$FONTE/vcpkg"
 export VCPKG_CACHE_7Z_URL=https://github.com/edo9300/edopro-vcpkg-cache/releases/latest/download/installed_x64-linux.7z
 [ -x premake5 ] || ./travis/install-premake5.sh
 [ -d "$VCPKG_ROOT/installed" ] || ./travis/dependencies.sh
-echo "== Compilando (alguns minutos na primeira vez)"
-./premake5 gmake2 --architecture=x64 --os=linux --bundled-font=NotoSansJP-Regular.otf --no-core=true \
-    --vcpkg-root="$VCPKG_ROOT" --sound=sfml --no-joystick=true --pics=\"\" --fields=\"\" --covers=\"\" \
-    --discord=\"\" --update-url=\"\" >/dev/null
-make -C build -j"$(nproc)" config=release_x64 ygoprodll >/dev/null
-
 EDOPRO_DIR="${EDOPRO_DIR:-}"
 if [ -z "$EDOPRO_DIR" ]; then
     for d in "$REPO/../EDOPro" "$HOME/ProjectIgnis" "$HOME/EDOPro"; do
         [ -f "$d/EDOPro" ] && { EDOPRO_DIR="$(cd "$d" && pwd)"; break; }
     done
 fi
+
+# Endereços padrão de download das imagens das cartas ("url": "default" no configs.json).
+# No build oficial eles vêm de segredos do CI; aqui são lidos do EDOPro oficial instalado.
+url_oficial(){ [ -n "$EDOPRO_DIR" ] && strings "$EDOPRO_DIR/EDOPro" 2>/dev/null | grep -m1 -E "$1" || true; }
+BASE_IMG='https://pics.projectignis.org:2096'
+PICS_URL="$(url_oficial '^https?://.*/pics/\{\}\.jpg$')"
+FIELDS_URL="$(url_oficial '^https?://.*/field/\{\}\.png$')"
+COVERS_URL="$(url_oficial '^https?://.*/pics/cover/\{\}\.jpg$')"
+[ -n "$PICS_URL" ] || PICS_URL="$BASE_IMG/pics/{}.jpg"
+[ -n "$FIELDS_URL" ] || FIELDS_URL="$BASE_IMG/field/{}.png"
+[ -n "$COVERS_URL" ] || COVERS_URL="$BASE_IMG/pics/cover/{}.jpg"
+
+echo "== Compilando (alguns minutos na primeira vez)"
+./premake5 gmake2 --architecture=x64 --os=linux --bundled-font=NotoSansJP-Regular.otf --no-core=true \
+    --vcpkg-root="$VCPKG_ROOT" --sound=sfml --no-joystick=true \
+    --pics=\"$PICS_URL\" --fields=\"$FIELDS_URL\" --covers=\"$COVERS_URL\" \
+    --discord=\"\" --update-url=\"\" >/dev/null
+# Os endereços entram como #define: força recompilar quem os usa.
+touch gframe/data_handler.cpp 2>/dev/null || true
+make -C build -j"$(nproc)" config=release_x64 ygoprodll >/dev/null
 if [ -z "$EDOPRO_DIR" ]; then
     echo "Compilado em $FONTE/bin/x64/release/ygoprodll. Copie para a pasta do EDOPro como EDOPro-campanha."
     exit 0
