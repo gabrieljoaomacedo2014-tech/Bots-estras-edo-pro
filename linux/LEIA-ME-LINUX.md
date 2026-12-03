@@ -23,6 +23,29 @@ git clone -b linux-version https://github.com/gabrieljoaomacedo2014-tech/Bots-es
 Se o EDOPro não estiver em `../EDOPro`, `~/ProjectIgnis` ou `~/EDOPro`, defina
 `EDOPRO_DIR=/caminho/do/EDOPro`.
 
+## Quick Duel e Editar decks (EDOPro como motor)
+
+Dois botões em *Ações rápidas* do dashboard usam um EDOPro modificado, o `EDOPro-campanha`,
+instalado ao lado do EDOPro original (que continua intacto):
+
+- **Quick Duel**: sorteia um duelista `[ANO] ...` até o ano da campanha e abre o EDOPro direto na
+  sala, com o bot sentado e as regras da era travadas. Só aparecem os seus decks válidos para a
+  sua coleção e época; você escolhe o deck e clica Ready, e o duelo começa sozinho. As recompensas
+  vêm do monitor, como num duelo normal. Ao fim, o EDOPro fecha.
+- **Editar decks**: abre o editor de decks do EDOPro travado na banlist *Campanha - Minha Colecao*:
+  só dá para pôr no deck cartas da sua coleção, nas quantidades que você tem. Ao sair do editor,
+  o EDOPro fecha.
+
+Para compilar e instalar o `EDOPro-campanha` (uma vez, ou depois de mudar o patch):
+
+```bash
+sudo apt install curl p7zip-full build-essential
+./linux/edopro/compilar-edopro.sh
+```
+
+O código fica em `../edopro-src` (branch `campanha`); a modificação está em
+`linux/edopro/modo-campanha.patch` e o código da Campanha em `EDO-Campanha/extensoes/`.
+
 ## Atualizar quando a main mudar
 
 ```bash

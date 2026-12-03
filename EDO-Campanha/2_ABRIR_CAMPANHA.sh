@@ -22,7 +22,7 @@ command -v python3 >/dev/null || { echo "python3 não encontrado. Instale com: s
 [ -f "$ADAPTER" ] || { echo "Adaptador não encontrado: $ADAPTER"; exit 1; }
 
 # Recompila se o exe não existir ou se o código/adaptador for mais novo que ele.
-if [ ! -f "$EXE" ] || [ -n "$(find "$SRC" "$ADAPTER" -maxdepth 1 \( -name '*.cs' -o -name '*.csproj' -o -name '*.py' \) -newer "$EXE")" ]; then
+if [ ! -f "$EXE" ] || [ -n "$(find "$SRC" "$DIR/extensoes" "$ADAPTER" -maxdepth 1 \( -name '*.cs' -o -name '*.csproj' -o -name '*.py' \) -newer "$EXE")" ]; then
     echo "Adaptando a Campanha para Linux..."
     python3 "$ADAPTER" "$SRC" "$OUT/fonte"
     echo "Compilando Campanha para Windows (win-x64)..."
