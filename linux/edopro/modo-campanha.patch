@@ -1,0 +1,692 @@
+diff --git a/gframe/campaign_mode.cpp b/gframe/campaign_mode.cpp
+new file mode 100644
+--- /dev/null
++++ b/gframe/campaign_mode.cpp
+@@ -0,0 +1,443 @@
++#include "campaign_mode.h"
++#include <chrono>
++#include <cstdlib>
++#include <fstream>
++#include <string>
++#include <vector>
++#include <nlohmann/json.hpp>
++#include "bufferio.h"
++#include "config.h"
++#include "duelclient.h"
++#include "deck_manager.h"
++#include "game.h"
++#include "game_config.h"
++#include "logging.h"
++#include "network.h"
++#include "utils.h"
++#include "utils_gui.h"
++#include "windbot.h"
++#include <IrrlichtDevice.h>
++#include <IGUIButton.h>
++#include <IGUICheckBox.h>
++#include <IGUIComboBox.h>
++#include <IGUIEditBox.h>
++#include <IGUIWindow.h>
++#include <IGUIStaticText.h>
++
++namespace ygo {
++namespace CampaignMode {
++namespace {
++
++struct Config {
++	bool deckEdit = false;
++	std::wstring botName;
++	std::wstring lflist;
++	int startLP = -1, startHand = -1, drawCount = -1, timeLimit = -1, allowedCards = -1;
++	int noCheckDeckContent = -1, noCheckDeckSize = -1;
++	std::vector<std::wstring> decks;
++	std::string resultFile;
++	bool exitAfterDuel = false;
++};
++
++enum class Step { Off, WaitCore, OpenLan, OpenHost, Configure, WaitLobby, Lobby, Dueling, DeckEdit, Finished, Error };
++
++Config cfg;
++Step step = Step::Off;
++std::chrono::steady_clock::time_point stepTime;
++std::chrono::steady_clock::time_point duelEndTime;
++bool duelEnded = false;
++bool botLaunched = false;
++bool startSent = false;
++bool screenshotTaken = false;
++bool screenshotPending = false;
++
++double lastAttempt = -1;
++void Trace(const char* msg) {
++	std::ofstream out("campanha-quickduel.log", std::ios::app);
++	out << msg << std::endl;
++}
++void SetStep(Step s) {
++	step = s;
++	lastAttempt = -1;
++	std::ofstream("campanha-quickduel.log", std::ios::app) << "step=" << static_cast<int>(s) << std::endl;
++	stepTime = std::chrono::steady_clock::now();
++}
++
++double SecondsInStep() {
++	return std::chrono::duration<double>(std::chrono::steady_clock::now() - stepTime).count();
++}
++
++void Click(irr::gui::IGUIElement* button) {
++	irr::SEvent event{};
++	event.EventType = irr::EET_GUI_EVENT;
++	event.GUIEvent.Caller = button;
++	event.GUIEvent.Element = nullptr;
++	event.GUIEvent.EventType = irr::gui::EGET_BUTTON_CLICKED;
++	mainGame->device->postEventFromUser(event);
++}
++
++void SetNumber(irr::gui::IGUIEditBox* box, int value) {
++	if(value >= 0)
++		box->setText(epro::format(L"{}", value).data());
++}
++
++void Fail(const std::wstring& message) {
++	std::ofstream("campanha-quickduel.log", std::ios::app) << BufferIO::EncodeUTF8(message) << std::endl;
++	ErrorLog("[campanha] {}", BufferIO::EncodeUTF8(message));
++	mainGame->PopupMessage(epro::format(L"Modo campanha: {}", message));
++	SetStep(Step::Error);
++}
++
++void Configure() {
++	SetNumber(mainGame->ebStartLP, cfg.startLP);
++	SetNumber(mainGame->ebStartHand, cfg.startHand);
++	SetNumber(mainGame->ebDrawCount, cfg.drawCount);
++	SetNumber(mainGame->ebTimeLimit, cfg.timeLimit);
++	// Campanha: sempre 1 contra 1, Best of 1, sem Relay e sem senha.
++	mainGame->ebTeam1->setText(L"1");
++	mainGame->ebTeam2->setText(L"1");
++	mainGame->ebBestOf->setText(L"1");
++	mainGame->btnRelayMode->setPressed(false);
++	mainGame->ebServerPass->setText(L"");
++	if(cfg.allowedCards >= 0 && cfg.allowedCards < static_cast<int>(mainGame->cbRule->getItemCount()))
++		mainGame->cbRule->setSelected(cfg.allowedCards);
++	if(cfg.noCheckDeckContent >= 0)
++		mainGame->chkNoCheckDeckContent->setChecked(cfg.noCheckDeckContent != 0);
++	if(cfg.noCheckDeckSize >= 0)
++		mainGame->chkNoCheckDeckSize->setChecked(cfg.noCheckDeckSize != 0);
++	if(!cfg.lflist.empty()) {
++		bool found = false;
++		for(irr::u32 i = 0; i < mainGame->cbHostLFList->getItemCount(); ++i) {
++			if(cfg.lflist == mainGame->cbHostLFList->getItem(i)) {
++				mainGame->cbHostLFList->setSelected(static_cast<irr::s32>(i));
++				found = true;
++				break;
++			}
++		}
++		if(!found)
++			ErrorLog("[campanha] banlist nao encontrada: {}", BufferIO::EncodeUTF8(cfg.lflist));
++	}
++}
++
++bool LaunchBot() {
++	for(const auto& bot : mainGame->gBot.bots) {
++		if(bot.name != cfg.botName)
++			continue;
++		int port = 7911;
++		try {
++			port = std::stoi(gGameConfig->serverport);
++		} catch(...) {}
++		auto res = bot.Launch(port, mainGame->dInfo.secret.pass, true, 0, nullptr);
++#if EDOPRO_LINUX || EDOPRO_MACOS
++		if(res > 0)
++			mainGame->gBot.windbotsPids.push_back(res);
++#endif
++		return res;
++	}
++	return false;
++}
++
++// Na sala: só o deck e o Ready ficam disponíveis. Reaplicado a cada quadro porque
++// as mensagens do servidor reativam alguns botões.
++void LockLobby() {
++	mainGame->btnHostPrepWindBot->setVisible(false);
++	if(mainGame->gBot.window->isVisible())
++		mainGame->gBot.window->setVisible(false);
++	mainGame->btnHostPrepDuelist->setEnabled(false);
++	mainGame->btnHostPrepOB->setEnabled(false);
++	mainGame->btnHostPrepStart->setVisible(false);
++	for(auto* kick : mainGame->btnHostPrepKick)
++		kick->setVisible(false);
++}
++
++void WriteResult(const char* result, int reason) {
++	if(cfg.resultFile.empty())
++		return;
++	nlohmann::json j;
++	j["result"] = result;
++	j["reason"] = reason;
++	j["bot"] = BufferIO::EncodeUTF8(cfg.botName);
++	const auto sel = mainGame->cbDeckSelect->getSelected();
++	j["deck"] = sel >= 0 ? BufferIO::EncodeUTF8(mainGame->cbDeckSelect->getItem(sel)) : "";
++	const auto tmp = cfg.resultFile + ".tmp";
++	{
++		std::ofstream out(tmp, std::ios::trunc);
++		out << j.dump(2);
++	}
++	std::rename(tmp.data(), cfg.resultFile.data());
++}
++
++}
++
++bool Load(epro::path_stringview file) {
++	try {
++		std::ifstream in{ epro::path_string(file) };
++		if(!in.is_open())
++			throw std::runtime_error("arquivo nao encontrado");
++		const auto j = nlohmann::json::parse(in);
++		auto str = [&](const char* key) {
++			return j.contains(key) ? BufferIO::DecodeUTF8(j.at(key).get<std::string>()) : std::wstring{};
++		};
++		auto num = [&](const char* key) {
++			if(!j.contains(key))
++				return -1;
++			const auto& v = j.at(key);
++			return v.is_boolean() ? (v.get<bool>() ? 1 : 0) : v.get<int>();
++		};
++		cfg.deckEdit = j.value("mode", std::string("duel")) == "deckedit";
++		cfg.botName = str("bot");
++		cfg.lflist = str("lflist");
++		cfg.startLP = num("startLP");
++		cfg.startHand = num("startHand");
++		cfg.drawCount = num("drawCount");
++		cfg.timeLimit = num("timeLimit");
++		cfg.allowedCards = num("allowedCards");
++		cfg.noCheckDeckContent = num("noCheckDeckContent");
++		cfg.noCheckDeckSize = num("noCheckDeckSize");
++		if(j.contains("decks"))
++			for(const auto& d : j.at("decks"))
++				cfg.decks.push_back(BufferIO::DecodeUTF8(d.get<std::string>()));
++		if(j.contains("resultFile"))
++			cfg.resultFile = j.at("resultFile").get<std::string>();
++		cfg.exitAfterDuel = j.value("exitAfterDuel", false);
++		if(cfg.deckEdit && cfg.lflist.empty())
++			throw std::runtime_error("campo \"lflist\" obrigatorio no modo deckedit");
++		if(!cfg.deckEdit && cfg.botName.empty())
++			throw std::runtime_error("campo \"bot\" obrigatorio");
++	} catch(const std::exception& e) {
++		ErrorLog("[campanha] falha ao ler o duelo: {}", e.what());
++		return false;
++	}
++	std::ofstream("campanha-quickduel.log", std::ios::trunc) << "Campaign engine hotfix 2" << std::endl;
++	SetStep(Step::WaitCore);
++	return true;
++}
++
++bool Active() {
++	return step != Step::Off;
++}
++
++bool DeckEditLocked() {
++	return cfg.deckEdit && Active();
++}
++
++bool EnsureCollectionList(bool force) {
++	if(!DeckEditLocked() || !mainGame->is_building)
++		return true;
++	auto* combo = mainGame->cbDBLFList;
++	auto& lists = gdeckManager->_lfList;
++	auto valid = [&](int index) {
++		return index >= 0 && static_cast<size_t>(index) < lists.size() &&
++		       lists[index].whitelist && lists[index].listName == cfg.lflist;
++	};
++	int index = combo->getSelected();
++	if(!valid(index)) {
++		index = -1;
++		for(size_t i = 0; i < lists.size(); ++i) {
++			if(valid(static_cast<int>(i))) {
++				index = static_cast<int>(i);
++				break;
++			}
++		}
++	}
++	if(index < 0 || static_cast<irr::u32>(index) >= combo->getItemCount()) {
++		Trace("Collection whitelist missing: editor closed");
++		ErrorLog("[campanha] collection whitelist missing: {}", BufferIO::EncodeUTF8(cfg.lflist));
++		SetStep(Step::Error);
++		mainGame->device->closeDevice();
++		return false;
++	}
++	if(force || combo->getSelected() != index || mainGame->deckBuilder.filterList != &lists[index]) {
++		combo->setSelected(index);
++		mainGame->deckBuilder.filterList = &lists[index];
++		mainGame->ReloadCBLimit();
++		mainGame->cbLimit->setSelected(0);
++		mainGame->deckBuilder.StartFilter(true);
++		std::ofstream("campanha-quickduel.log", std::ios::app)
++			<< "Collection whitelist applied: " << BufferIO::EncodeUTF8(cfg.lflist)
++			<< "; entries=" << lists[index].content.size() << std::endl;
++	}
++	combo->setEnabled(false);
++	return true;
++}
++
++bool DeckAllowed(epro::wstringview deck) {
++	if(!Active() || cfg.decks.empty())
++		return true;
++	for(const auto& d : cfg.decks)
++		if(deck == d)
++			return true;
++	return false;
++}
++
++void Tick() {
++	switch(step) {
++	case Step::Off:
++	case Step::Error:
++	case Step::Finished:
++		return;
++	case Step::WaitCore:
++		if(mainGame->coreloaded && mainGame->wMainMenu->isVisible() && SecondsInStep() > 0.5) {
++			if(cfg.deckEdit) {
++				bool found = false;
++				for(irr::u32 i = 0; i < mainGame->cbDBLFList->getItemCount(); ++i) {
++					if(cfg.lflist == mainGame->cbDBLFList->getItem(i)) {
++						mainGame->cbDBLFList->setSelected(static_cast<irr::s32>(i));
++						found = true;
++						break;
++					}
++				}
++				if(!found)
++					return Fail(L"banlist da coleção não encontrada: " + cfg.lflist + L" (abra a Campanha e carregue o catálogo)");
++				Click(mainGame->btnDeckEdit);
++				SetStep(Step::DeckEdit);
++				EnsureCollectionList(true);
++				return;
++			}
++			SetStep(Step::OpenLan);
++		}
++		return;
++	case Step::DeckEdit:
++		// A banlist da coleção não pode ser trocada; ao sair do editor, o EDOPro fecha.
++		if(!EnsureCollectionList())
++			return;
++		if(!screenshotTaken && std::getenv("EDOCAMP_SHOT") && SecondsInStep() > 4) {
++			screenshotTaken = true;
++			screenshotPending = true;
++		}
++		if(!mainGame->is_building && SecondsInStep() > 1) {
++			SetStep(Step::Finished);
++			mainGame->device->closeDevice();
++		}
++		return;
++	case Step::OpenLan:
++		if(mainGame->wLanWindow->isVisible() && mainGame->btnCreateHost->isEnabled()) {
++			Trace("LAN visible; Host enabled");
++			SetStep(Step::OpenHost);
++		} else if(SecondsInStep() > 10) {
++			return Fail(L"menu LAN indisponivel apos 10 segundos");
++		} else if(mainGame->wMainMenu->isVisible() && mainGame->btnLanMode->isEnabled() &&
++		          !mainGame->wMessage->isVisible() && !mainGame->wACMessage->isVisible() &&
++		          SecondsInStep() - lastAttempt > 1) {
++			lastAttempt = SecondsInStep();
++			Trace("click LAN");
++			Click(mainGame->btnLanMode);
++		}
++		return;
++	case Step::OpenHost:
++		if(mainGame->wCreateHost->isVisible()) {
++			Trace("host configuration visible");
++			Configure();
++			SetStep(Step::Configure);
++		} else if(SecondsInStep() > 10) {
++			if(!*mainGame->ebNickName->getText())
++				return Fail(L"apelido vazio no menu LAN");
++			return Fail(L"Host nao abriu apos 10 segundos; consulte campanha-quickduel.log");
++		} else if(mainGame->wLanWindow->isVisible() && mainGame->btnCreateHost->isVisible() &&
++		          mainGame->btnCreateHost->isEnabled() && *mainGame->ebNickName->getText() &&
++		          !mainGame->wMessage->isVisible() && !mainGame->wACMessage->isVisible() &&
++		          SecondsInStep() - lastAttempt > 1) {
++			lastAttempt = SecondsInStep();
++			Trace("click Host; nickname present");
++			Click(mainGame->btnCreateHost);
++		}
++		return;
++	case Step::Configure:
++		if(SecondsInStep() > 0.5 && mainGame->wCreateHost->isVisible() &&
++		   mainGame->btnHostConfirm->isVisible() && mainGame->btnHostConfirm->isEnabled() &&
++		   !mainGame->wMessage->isVisible() && !mainGame->wACMessage->isVisible()) {
++			Trace("confirm local host");
++			Click(mainGame->btnHostConfirm);
++			SetStep(Step::WaitLobby);
++		} else if(SecondsInStep() > 10) {
++			return Fail(L"confirmacao da sala indisponivel apos 10 segundos");
++		}
++		return;
++	case Step::WaitLobby:
++		if(mainGame->dInfo.isInLobby && mainGame->wHostPrepare->isVisible()) {
++			SetStep(Step::Lobby);
++		} else if(SecondsInStep() > 10) {
++			Fail(L"não foi possível criar a sala local");
++		}
++		return;
++	case Step::Lobby: {
++		std::unique_lock<epro::mutex> lock(mainGame->gMutex);
++		if(mainGame->dInfo.isInDuel || mainGame->dInfo.isStarted) {
++			SetStep(Step::Dueling);
++			return;
++		}
++		if(!mainGame->dInfo.isInLobby)
++			return;
++		LockLobby();
++		if(!botLaunched && SecondsInStep() > 0.5) {
++			botLaunched = true;
++			if(!LaunchBot()) {
++				lock.unlock();
++				return Fail(L"duelista não encontrado no WindBot: " + cfg.botName);
++			}
++		}
++		if(!screenshotTaken && std::getenv("EDOCAMP_SHOT") && SecondsInStep() > 6) {
++			screenshotTaken = true;
++			screenshotPending = true;
++		}
++		// Os dois prontos: começa sozinho (o botão Start fica escondido).
++		if(!startSent && mainGame->btnHostPrepStart->isEnabled()) {
++			startSent = true;
++			DuelClient::SendPacketToServer(CTOS_HS_START);
++		}
++		if(startSent && !mainGame->btnHostPrepStart->isEnabled())
++			startSent = false;
++		return;
++	}
++	case Step::Dueling:
++		if(duelEnded && cfg.exitAfterDuel &&
++		   std::chrono::duration<double>(std::chrono::steady_clock::now() - duelEndTime).count() > 3) {
++			SetStep(Step::Finished);
++			mainGame->device->closeDevice();
++		}
++		return;
++	}
++}
++
++void OnWin(int winner, int reason) {
++	if(!Active())
++		return;
++	WriteResult(winner == 0 ? "WIN" : winner == 1 ? "LOSS" : "DRAW", reason);
++}
++
++void BeforePresent() {
++	if(!screenshotPending)
++		return;
++	screenshotPending = false;
++	// Depuração: estado da sala em texto (captura de tela não funciona em Wayland/GLES).
++	nlohmann::json j;
++	j["lobbyVisible"] = mainGame->wHostPrepare->isVisible();
++	j["deckEditorOpen"] = mainGame->is_building;
++	{
++		const auto sel = mainGame->cbDBLFList->getSelected();
++		j["editorBanlist"] = sel >= 0 ? BufferIO::EncodeUTF8(mainGame->cbDBLFList->getItem(sel)) : "";
++	}
++	j["editorBanlistEnabled"] = mainGame->cbDBLFList->isEnabled();
++	j["editorDeckName"] = BufferIO::EncodeUTF8(mainGame->ebDeckname->getText());
++	for(int i = 0; i < 2; ++i)
++		j["seats"].push_back(BufferIO::EncodeUTF8(mainGame->stHostPrepDuelist[i]->getText()));
++	for(irr::u32 i = 0; i < mainGame->cbDeckSelect->getItemCount(); ++i)
++		j["decks"].push_back(BufferIO::EncodeUTF8(mainGame->cbDeckSelect->getItem(i)));
++	j["deckSelectEnabled"] = mainGame->cbDeckSelect->isEnabled();
++	j["readyVisible"] = mainGame->btnHostPrepReady->isVisible();
++	j["startVisible"] = mainGame->btnHostPrepStart->isVisible();
++	j["addBotVisible"] = mainGame->btnHostPrepWindBot->isVisible();
++	j["toObserverEnabled"] = mainGame->btnHostPrepOB->isEnabled();
++	j["botPanelVisible"] = mainGame->gBot.window->isVisible();
++	std::ofstream("campanha-debug.json", std::ios::trunc) << j.dump(2);
++}
++
++void OnDuelEnd() {
++	if(!Active())
++		return;
++	duelEnded = true;
++	duelEndTime = std::chrono::steady_clock::now();
++}
++
++}
++}
+diff --git a/gframe/campaign_mode.h b/gframe/campaign_mode.h
+new file mode 100644
+--- /dev/null
++++ b/gframe/campaign_mode.h
+@@ -0,0 +1,33 @@
++#ifndef CAMPAIGN_MODE_H
++#define CAMPAIGN_MODE_H
++
++#include "text_types.h"
++
++// [campanha] Modo campanha: o EDOPro é aberto pelo app EDO/Campanha com
++//   EDOPro -campaign duelo.json
++// e vai direto para uma sala local já configurada, com o WindBot do duelista
++// sentado. O jogador só escolhe o deck (entre os permitidos) e clica Ready; o
++// duelo começa sozinho e o resultado é gravado em JSON para o app ler.
++namespace ygo {
++namespace CampaignMode {
++
++bool Load(epro::path_stringview file);
++bool Active();
++// Editor de decks travado na banlist da coleção (mode "deckedit").
++bool DeckEditLocked();
++// Restore the collection whitelist after repository refreshes.
++bool EnsureCollectionList(bool force = false);
++// Chamado a cada quadro pelo laço principal (thread da interface).
++void Tick();
++// Filtro da lista de decks da sala.
++bool DeckAllowed(epro::wstringview deck);
++// winner: 0 = jogador local, 1 = adversário, 2 = empate.
++void OnWin(int winner, int reason);
++void OnDuelEnd();
++// Antes de apresentar o quadro (para capturas de tela de depuração: EDOCAMP_SHOT=1).
++void BeforePresent();
++
++}
++}
++
++#endif //CAMPAIGN_MODE_H
+diff --git a/gframe/cli_args.h b/gframe/cli_args.h
+index 4b785ef..4ad468b 100644
+--- a/gframe/cli_args.h
++++ b/gframe/cli_args.h
+@@ -13,6 +13,7 @@ enum LAUNCH_PARAM {
+ 	WANTS_TO_RUN_AS_ADMIN,
+ 	REPOS_READ_ONLY,
+ 	ONLY_CLONE_REPOS,
++	CAMPAIGN, // [campanha] -campaign duelo.json
+ 	COUNT,
+ };
+ 
+diff --git a/gframe/deck_con.cpp b/gframe/deck_con.cpp
+--- a/gframe/deck_con.cpp
++++ b/gframe/deck_con.cpp
+@@ -5,6 +5,7 @@
+ #include <irrlicht.h>
+ #include "config.h"
+ #include "deck_con.h"
++#include "campaign_mode.h"
+ #include "utils.h"
+ #include "data_manager.h"
+ #include "deck_manager.h"
+@@ -619,7 +620,7 @@ bool DeckBuilder::OnEvent(const irr::SEvent& event) {
+ 	}
+ 	case irr::EET_MOUSE_INPUT_EVENT: {
+ 		bool isroot = mainGame->env->getRootGUIElement()->getElementFromPoint(mouse_pos) == mainGame->env->getRootGUIElement();
+-		const bool forceInput = gGameConfig->ignoreDeckContents || event.MouseInput.Shift;
++		const bool forceInput = !CampaignMode::DeckEditLocked() && (gGameConfig->ignoreDeckContents || event.MouseInput.Shift);
+ 		switch(event.MouseInput.Event) {
+ 		case irr::EMIE_LMOUSE_PRESSED_DOWN: {
+ 			if(is_draging)
+@@ -714,13 +715,13 @@ bool DeckBuilder::OnEvent(const irr::SEvent& event) {
+ 					pop_side(hovered_seq);
+ 				} else {
+ 					auto pointer = gDataManager->GetCardData(hovered_code);
+-					if(!pointer || (!gGameConfig->ignoreDeckContents && !check_limit(pointer)))
++					if(!pointer || ((!gGameConfig->ignoreDeckContents || CampaignMode::DeckEditLocked()) && !check_limit(pointer)))
+ 						break;
+ 					if (event.MouseInput.Shift) {
+-						push_side(pointer, -1, gGameConfig->ignoreDeckContents);
++						push_side(pointer, -1, gGameConfig->ignoreDeckContents && !CampaignMode::DeckEditLocked());
+ 					}
+ 					else {
+-						if (!push_main(pointer, -1, gGameConfig->ignoreDeckContents) && !push_extra(pointer, -1, gGameConfig->ignoreDeckContents))
++						if (!push_main(pointer, -1, gGameConfig->ignoreDeckContents && !CampaignMode::DeckEditLocked()) && !push_extra(pointer, -1, gGameConfig->ignoreDeckContents && !CampaignMode::DeckEditLocked()))
+ 							push_side(pointer);
+ 					}
+ 				}
+@@ -1141,8 +1142,17 @@
+ 	for(const auto& res : searched_terms) {
+ 		results.insert(results.end(), res.second.begin(), res.second.end());
+ 	}
+-	SortList();
+-	auto ip = std::unique(results.begin(), results.end());
++	// Campaign: also filter direct numeric-ID lookups and the "All" option.
++	if(CampaignMode::DeckEditLocked()) {
++		results.erase(std::remove_if(results.begin(), results.end(), [&](const CardDataC* card) {
++			if(!filterList || !filterList->whitelist || !card)
++				return true;
++			auto it = filterList->GetLimitationIterator(card);
++			return it == filterList->content.end() || it->second <= 0;
++		}), results.end());
++	}
++	SortList();
++	auto ip = std::unique(results.begin(), results.end());
+ 	results.resize(std::distance(results.begin(), ip));
+ 	result_string = epro::to_wstring(results.size());
+ 	scroll_pos = 0;
+diff --git a/gframe/duelclient.cpp b/gframe/duelclient.cpp
+index d8c2414..a390da9 100644
+--- a/gframe/duelclient.cpp
++++ b/gframe/duelclient.cpp
+@@ -16,6 +16,7 @@
+ #include "game_config.h"
+ #include <irrlicht.h>
+ #include "duelclient.h"
++#include "campaign_mode.h"
+ #include "client_card.h"
+ #include "materials.h"
+ #include "image_manager.h"
+@@ -1004,6 +1005,7 @@ void DuelClient::HandleSTOCPacketLanAsync(const std::vector<uint8_t>& data) {
+ 		break;
+ 	}
+ 	case STOC_DUEL_END: {
++		CampaignMode::OnDuelEnd();
+ 		gSoundManager->StopSounds();
+ 		{
+ 			std::unique_lock<epro::mutex> lock(mainGame->gMutex);
+@@ -1601,6 +1603,7 @@ int DuelClient::ClientAnalyze(const uint8_t* msg, uint32_t len) {
+ 	case MSG_WIN: {
+ 		uint8_t player = BufferIO::Read<uint8_t>(pbuf);
+ 		uint8_t type = BufferIO::Read<uint8_t>(pbuf);
++		CampaignMode::OnWin(player < 2 ? mainGame->LocalPlayer(player) : 2, type);
+ 		std::unique_lock<epro::mutex> lock(mainGame->gMutex);
+ 		mainGame->showcarddif = 110;
+ 		mainGame->showcardp = 0;
+diff --git a/gframe/edopro_main.cpp b/gframe/edopro_main.cpp
+index d9e1e0c..cfafd06 100644
+--- a/gframe/edopro_main.cpp
++++ b/gframe/edopro_main.cpp
+@@ -38,6 +38,8 @@ auto GetOption(epro::path_stringview option) {
+ 	}
+ 	if(option == EPRO_TEXT("i-want-to-be-admin"sv))
+ 		return LAUNCH_PARAM::WANTS_TO_RUN_AS_ADMIN;
++	if(option == EPRO_TEXT("campaign"sv))
++		return LAUNCH_PARAM::CAMPAIGN;
+ 	return LAUNCH_PARAM::COUNT;
+ }
+ 
+diff --git a/gframe/fmt.h b/gframe/fmt.h
+index 2e57a04..22c9c96 100644
+--- a/gframe/fmt.h
++++ b/gframe/fmt.h
+@@ -26,6 +26,22 @@ static_assert(FMT_VERSION >= 50000, "Fmt 5.0.0 or greater is required");
+ #include <fmt/time.h>
+ #endif
+ 
++#if FMT_VERSION >= 120000
++// [campanha] fmt 12 removeu fmt::localtime; recriado para o código existente.
++#include <ctime>
++namespace fmt {
++inline std::tm localtime(std::time_t t) {
++	std::tm tm{};
++#ifdef _WIN32
++	localtime_s(&tm, &t);
++#else
++	localtime_r(&t, &tm);
++#endif
++	return tm;
++}
++}
++#endif
++
+ #ifdef __GNUC__
+ #pragma GCC diagnostic pop
+ #endif
+diff --git a/gframe/game.cpp b/gframe/game.cpp
+--- a/gframe/game.cpp
++++ b/gframe/game.cpp
+@@ -7,6 +7,7 @@
+ #include "image_downloader.h"
+ #include "config.h"
+ #include "game.h"
++#include "campaign_mode.h"
+ #include "server_lobby.h"
+ #include "sound_manager.h"
+ #include "image_manager.h"
+@@ -2019,6 +2020,7 @@ bool Game::MainLoop() {
+ 	}
+ 	while(!restart && device->run()) {
+ 		DispatchQueue();
++		CampaignMode::Tick();
+ 		if(should_reload_skin) {
+ 			should_reload_skin = false;
+ 			if(Utils::ToPathString(gSettings.cbCurrentSkin->getItem(gSettings.cbCurrentSkin->getSelected())) != gGameConfig->skin) {
+@@ -2193,6 +2195,7 @@ bool Game::MainLoop() {
+ 				stHintMsg->setText(gDataManager->GetSysString(1392).data());
+ 			}
+ 		}
++		CampaignMode::BeforePresent();
+ 		driver->endScene();
+ 		gMutex.unlock();
+ 		if(closeDuelWindow)
+@@ -2461,6 +2464,8 @@ void Game::RefreshDeck(irr::gui::IGUIComboBox* cbDeck) {
+ 	cbDeck->clear();
+ 	for(auto& file : Utils::FindFiles(EPRO_TEXT("./deck/"), { EPRO_TEXT("ydk") })) {
+ 		file.erase(file.size() - 4);
++		if(!CampaignMode::DeckAllowed(Utils::ToUnicodeIfNeeded(file)))
++			continue;
+ 		cbDeck->addItem(Utils::ToUnicodeIfNeeded(file).data());
+ 	}
+ 	for(irr::u32 i = 0; i < cbDeck->getItemCount(); ++i) {
+@@ -2487,8 +2492,9 @@
+ 			cbDBLFList->setSelected(deckIndex);
+ 		}
+ 	}
+-	deckBuilder.filterList = &gdeckManager->_lfList[cbDBLFList->getSelected()];
+-	cbFilterBanlist->setSelected(prevFilter);
++	deckBuilder.filterList = &gdeckManager->_lfList[cbDBLFList->getSelected()];
++	CampaignMode::EnsureCollectionList(true);
++	cbFilterBanlist->setSelected(prevFilter);
+ }
+ void Game::RefreshAiDecks() {
+ 	gBot.bots.clear();
+diff --git a/gframe/gframe.cpp b/gframe/gframe.cpp
+index 926cff8..f355b0a 100644
+--- a/gframe/gframe.cpp
++++ b/gframe/gframe.cpp
+@@ -9,6 +9,7 @@
+ #include <ISceneManager.h>
+ #include "client_updater.h"
+ #include "cli_args.h"
++#include "campaign_mode.h"
+ #include "config.h"
+ #include "data_handler.h"
+ #include "logging.h"
+@@ -42,6 +43,8 @@ void CheckArguments(const args_t& args) {
+ 		ygo::GUIUtils::SetCheckbox(ygo::mainGame->device, ygo::mainGame->tabSettings.chkEnableSound, false);
+ 		ygo::GUIUtils::SetCheckbox(ygo::mainGame->device, ygo::mainGame->tabSettings.chkEnableMusic, false);
+ 	}
++	if(args[LAUNCH_PARAM::CAMPAIGN].enabled && !ygo::CampaignMode::Load(args[LAUNCH_PARAM::CAMPAIGN].argument))
++		ygo::mainGame->PopupMessage(L"Modo campanha: arquivo do duelo inválido (veja error.log).");
+ }
+ 
+ inline void ThreadsStartup() {

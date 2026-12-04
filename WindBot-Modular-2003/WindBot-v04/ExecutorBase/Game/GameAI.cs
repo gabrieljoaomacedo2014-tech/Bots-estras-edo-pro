@@ -118,6 +118,7 @@ namespace WindBot.Game
         {
             _activatedCards.Clear();
             campaignUses.Clear();
+            campaignEffectId=0;
             Executor.OnNewTurn();
         }
 
@@ -126,6 +127,7 @@ namespace WindBot.Game
         /// </summary>
         public void OnNewPhase()
         {
+            campaignEffectId=0;
             m_selector.Clear();
             m_position.Clear();
             m_selector_pointer = -1;
@@ -164,6 +166,7 @@ namespace WindBot.Game
         /// <param name="player">Player who is currently chaining.</param>
         public void OnChaining(ClientCard card, int player)
         {
+            campaignEffectId=player==0 && card!=null?card.Id:0;
             Executor.OnChaining(player,card);
         }
 
@@ -186,6 +189,7 @@ namespace WindBot.Game
         /// </summary>
         public void OnChainEnd()
         {
+            campaignEffectId=0;
             m_selector.Clear();
             m_selector_pointer = -1;
             Executor.OnChainEnd();

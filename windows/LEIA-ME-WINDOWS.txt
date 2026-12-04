@@ -1,0 +1,13 @@
+EDO CAMPANHA WINDOWS - PREVIEW v0.1.3 integrada
+1. Extraia EDO-Campanha-Windows.zip em pasta nova.
+2. Feche a campanha antiga e o EDOPro. Preserve o save e as configuracoes locais.
+3. Extraia EDOPro-campanha-Windows.zip na mesma pasta que INSTALAR-MOTOR.bat.
+4. Execute INSTALAR-MOTOR.bat e informe a raiz do EDOPro (padrao C:\ProjectIgnis).
+   O EDOPro original nao e substituido. Requer instalacao existente do EDOPro 41.0.2
+   e WindBot, Npcap para validacao e recompensas, e dados do jogo.
+5. Execute ABRIR-CAMPANHA.bat. Selecione a raiz do EDOPro e carregue o catalogo.
+6. Teste Quick Duel e Editar decks. O save continua em %LOCALAPPDATA%\EDOProgression.
+   O pacote nao altera seus bots locais. Preserve economia.json e configuracoes pessoais.
+   A compilacao e autotestes nao substituem testes de duelos reais.
+Fonte: https://github.com/gabrieljoaomacedo2014-tech/Bots-estras-edo-pro/tree/integracao-linux-v013
+Motor: https://github.com/edo9300/edopro/tree/41.0.2 + linux/edopro/modo-campanha.patch
