@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Campanha/0.1.5.3": {
+        "runtime": {
+          "Campanha.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Campanha/0.1.5.3": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

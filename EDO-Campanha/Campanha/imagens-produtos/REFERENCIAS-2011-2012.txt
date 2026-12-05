@@ -1,0 +1,19 @@
+STOR-BOX | https://tcgplayer-cdn.tcgplayer.com/product/57200_200w.jpg
+STOR | https://tcgplayer-cdn.tcgplayer.com/product/39329_200w.jpg
+EXVC-BOX | https://tcgplayer-cdn.tcgplayer.com/product/57191_200w.jpg
+EXVC | https://tcgplayer-cdn.tcgplayer.com/product/46796_200w.jpg
+GENF-BOX | https://tcgplayer-cdn.tcgplayer.com/product/48165_200w.jpg
+GENF | https://tcgplayer-cdn.tcgplayer.com/product/48164_200w.jpg
+PHSW-BOX | https://tcgplayer-cdn.tcgplayer.com/product/57236_200w.jpg
+PHSW | https://tcgplayer-cdn.tcgplayer.com/product/57385_200w.jpg
+ORCS-BOX | https://tcgplayer-cdn.tcgplayer.com/product/57897_200w.jpg
+GAOV-BOX | https://tcgplayer-cdn.tcgplayer.com/product/59112_200w.jpg
+REDU-BOX | https://tcgplayer-cdn.tcgplayer.com/product/60114_200w.jpg
+REDU | https://tcgplayer-cdn.tcgplayer.com/product/60115_200w.jpg
+ABYR-BOX | https://tcgplayer-cdn.tcgplayer.com/product/67306_200w.jpg
+ABYR | https://tcgplayer-cdn.tcgplayer.com/product/67303_200w.jpg
+SDDL | https://www.yugioh-card.com/en/wp-content/uploads/2023/03/jacket_SDDL.png
+SDLS | https://www.yugioh-card.com/en/wp-content/uploads/2023/03/jacket_SDLS.png
+SDGU | https://www.yugioh-card.com/en/wp-content/uploads/2023/03/jacket_SDGU.png
+
+Fontes: https://ygocompare.com/sets/ (embalagens TCGplayer); https://www.yugioh-card.com/en/products/past_products/structure-decks-archive/ (Konami).

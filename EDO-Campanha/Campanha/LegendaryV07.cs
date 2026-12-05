@@ -116,6 +116,7 @@ public partial class Campaign {
     IEnumerable<(int id,int limit)> LegendaryRows(DateTime date,bool owned,bool filter=false)=>AvailableLegendary(date).Where(d=>!owned||state.Owned.GetValueOrDefault(d.Id)>0).Select(d=>(d.Id,owned&&!filter?AllowedCopies(d.Id,true):d.MaxCopies));
     void OpenForge(){if(loading)return;ScanLegendary();using var win=new ForgeWindow(this);EDOTheme.Dialog(win);win.ShowDialog(this);RefreshUi();}
     void Forge(LegendaryDefinition def,IWin32Window owner){
+        if(editorSession||quickActiveV015)throw new Exception("Feche o editor ou Quick Duel antes de forjar.");
         if(def.Source!="craft"||loading||state.Pending!=""||!state.Starter)throw new Exception("Carta exclusiva de coleção ou campanha indisponível.");
         ScanLegendary();var normals=NormalIds();var specials=SpecialIds();if(!localLegendary.ContainsKey(def.Id))throw new Exception("ID não encontrado no banco local do EDOPro. "+legendaryScanMessage);
         if(!LegendaryRules.Unlocked(def,Cutoff)||state.Owned.GetValueOrDefault(def.Id)>=def.MaxCopies)throw new Exception("Carta bloqueada ou limite atingido.");
@@ -123,7 +124,7 @@ public partial class Campaign {
         string detail=string.Join("\n",plan.GroupBy(x=>x.Id).Select(g=>$"{g.Sum(x=>x.Count)}x {allById.GetValueOrDefault(g.Key)?.Name??g.Key.ToString()}"));
         if(MessageBox.Show(owner,$"Forjar {def.Name} por {def.CraftCost} excedentes? Nenhuma moeda será gasta.\n\n{detail}\n\nAs três primeiras cópias serão preservadas.","Confirmar fabricação",MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes)return;
         // The monitor timer may run during a modal dialog; revalidate current state and inputs.
-        if(loading||state.Pending!="")throw new Exception("O estado da campanha mudou; tente novamente.");
+        if(loading||editorSession||quickActiveV015||state.Pending!="")throw new Exception("O estado da campanha mudou; tente novamente.");
         ScanLegendary();var current=LegendaryRules.Plan(state,normals,specials,def.CraftCost);
         if(!current.SequenceEqual(plan))throw new Exception("Os materiais mudaram; confirme novamente.");
         state=LegendaryRules.Craft(state,def,normals,specials,Cutoff,localLegendary.ContainsKey(def.Id));

@@ -8,6 +8,8 @@ using System.Security.Cryptography;
 
 static class Program {
     [STAThread] static void Main(string[] args) {
+        if(args.Contains("--self-test-v015")){try{Campaign.MusicSelfTestV016();V06Tests.Run();V07Tests.Run();V08Tests.Run();ProtocolObserver.SelfTest();ProtocolObserver.GroupSelfTest();GroupRules.SelfTest();ExpansionRules.SelfTest("historical_expansion.json");ShopSearchV012.SelfTest();V013Tests.Run();DuelPreferences.SelfTest();QuickLobbyExitGuard.SelfTest();EnginePreviewV015.SelfTest();PersistentProtocolV015.SelfTest();File.WriteAllText("resultado-teste-v015.txt","OK: regressão, regras, monitor e requisitos de pré-carga persistente.");}catch(Exception e){File.WriteAllText("resultado-teste-v015.txt",e.ToString());Environment.ExitCode=1;}return;}
+        if(args.Contains("--self-test-v014")){try{V06Tests.Run();V07Tests.Run();V08Tests.Run();ProtocolObserver.SelfTest();ProtocolObserver.GroupSelfTest();GroupRules.SelfTest();ExpansionRules.SelfTest("historical_expansion.json");ShopSearchV012.SelfTest();V013Tests.Run();DuelPreferences.SelfTest();QuickLobbyExitGuard.SelfTest();File.WriteAllText("resultado-teste-v014.txt","OK: regressão, regras de PV, recuperação do editor e saída do Host (v2).");}catch(Exception e){File.WriteAllText("resultado-teste-v014.txt",e.ToString());Environment.ExitCode=1;}return;}
         if(args.Contains("--self-test-v013")){try{V06Tests.Run();V07Tests.Run();V08Tests.Run();ProtocolObserver.SelfTest();ProtocolObserver.GroupSelfTest();GroupRules.SelfTest();ExpansionRules.SelfTest("historical_expansion.json");ShopSearchV012.SelfTest();V013Tests.Run();File.WriteAllText("resultado-teste-v013.txt","OK: regressão, probabilidades, pity, fontes e receitas.");}catch(Exception e){File.WriteAllText("resultado-teste-v013.txt",e.ToString());Environment.ExitCode=1;}return;}
         if(args.Contains("--self-test-v012")){try{V06Tests.Run();V07Tests.Run();V08Tests.Run();ProtocolObserver.SelfTest();ProtocolObserver.GroupSelfTest();GroupRules.SelfTest();ExpansionRules.SelfTest("historical_expansion.json");ShopSearchV012.SelfTest();File.WriteAllText("resultado-teste-v012.txt","OK: testes anteriores, catálogo e filtros da loja.");}catch(Exception e){File.WriteAllText("resultado-teste-v012.txt",e.ToString());Environment.ExitCode=1;}return;}
         if(args.Contains("--self-test-v011")){try{V06Tests.Run();V07Tests.Run();V08Tests.Run();ProtocolObserver.SelfTest();ProtocolObserver.GroupSelfTest();GroupRules.SelfTest();ExpansionRules.SelfTest("historical_expansion.json");File.WriteAllText("resultado-teste-v011.txt","OK: testes anteriores e expansão histórica.");}catch(Exception e){File.WriteAllText("resultado-teste-v011.txt",e.ToString());Environment.ExitCode=1;}return;}
@@ -40,6 +42,7 @@ public record PackOption(string Name, int Category, Product? Product=null, ShopR
 public class StarterDefinition { public string Name {get;set;}="Starter Deck Yugi"; public List<string> Cards {get;set;}=new(); }
 public class SaveData { public Dictionary<string,PityCounter> Pity {get;set;}=new(); public HashSet<string> GroupReceiptIds {get;set;}=new(); public List<GroupGuestEvidence> GroupGuestEvidence {get;set;}=new(); public HashSet<string> Collectibles {get;set;}=new(); public HashSet<string> MuseumRewards {get;set;}=new(); public Dictionary<int,Dictionary<string,int>> OwnedPrints {get;set;}=new();
     public string Cutoff {get;set;}=""; public int Year {get;set;}=2004; public string Region {get;set;}="tcg";
+    public int DuelStartLP {get;set;}=8000;
     public int Coins {get;set;}=100; public int Wins {get;set;} public int Losses {get;set;}
     public bool Starter {get;set;} public List<int> StarterIds {get;set;}=new(); public Dictionary<int,int> Owned {get;set;}=new();
     public string Edo {get;set;}=""; public string Pending {get;set;}="";
@@ -129,7 +132,7 @@ public partial class Campaign : Form {
         newGame.Click+=async (_,_)=>{Safe(NewGame);if(!state.Starter&&!loading&&state.Pending=="")await LoadEra();};
         groupNetwork.Click+=(_,_)=>Safe(GroupSettings);groupClaim.Click+=(_,_)=>Safe(ImportGroup);
         museumButton.Click+=(_,_)=>Safe(OpenMuseum);shopButton.Click+=(_,_)=>Safe(OpenShop);forgeButton.Click+=(_,_)=>Safe(OpenForge);manualSave.Click+=(_,_)=>Safe(()=>{Save();status.Text="Save gravado • "+DateTime.Now.ToString("HH:mm:ss");});
-        launch.Click+=(_,_)=>Safe(LaunchEdo); annual.Click+=(_,_)=>Safe(ExportAnnual);
+        launch.Click+=async (_,_)=>await OpenOriginalPreviewV015Async(); annual.Click+=(_,_)=>Safe(ExportAnnual);
         search.TextChanged+=(_,_)=>RefreshCollection();onlyOwned.CheckedChanged+=(_,_)=>RefreshCollection();
         pack.SelectedIndexChanged+=(_,_)=>RefreshUi();
         settings.Click+=(_,_)=>Safe(()=>System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("notepad.exe", "\""+Path.GetFullPath(configPath)+"\""){UseShellExecute=true})); starter.Click+=async (_,_)=>await LoadEra(); arm.Click+=(_,_)=>Safe(StartMonitor); buy.Click+=(_,_)=>Safe(Buy); export.Click+=(_,_)=>Safe(Export); folder.Click+=(_,_)=>Safe(ChooseFolder); cancel.Click+=(_,_)=>Safe(Cancel);view.Click+=(_,_)=>System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Home){UseShellExecute=true});
@@ -141,11 +144,11 @@ public partial class Campaign : Form {
         if(File.Exists(pendingPath))File.Delete(pendingPath);RefreshUi();
         FormClosed+=(_,_)=>{timer.Stop();monitor?.Dispose();try{if(state.Pending==""&&File.Exists(pendingPath))File.Delete(pendingPath);}catch{}};
         status.Text=pool.Count==0?"Clique em Carregar catálogo. Internet na primeira consulta.":rarityVersion==0?"Catálogo antigo: clique em Carregar catálogo para ativar raridades. Duelos continuam disponíveis.":"Catálogo local carregado. Duelos 1x1 e grupos, Best of 1.";
-        Shown+=async (_,_)=>{if(pool.Count==0||(!state.Starter&&state.Pending==""))await LoadEra();else{Safe(ExportStarterDeck);AutoExport();}Safe(StartMonitor);};
+        Shown+=async (_,_)=>{if(pool.Count==0||(!state.Starter&&state.Pending==""))await LoadEra();else{Safe(ExportStarterDeck);AutoExport();}Safe(StartMonitor);if(!IsDisposed&&!Disposing)InitializeWarmV015();};
     }
-    void NewGame(){if(loading||state.Pending!="")return;ReadEconomy();if(MessageBox.Show("Iniciar nova campanha TCG com todas as cartas anteriores a 2004 disponíveis? O save atual será arquivado e a coleção ativa começará do zero. Os bots não serão alterados.","Nova campanha",MessageBoxButtons.YesNo,MessageBoxIcon.Warning)!=DialogResult.Yes)return;
+    void NewGame(){if(editorSession||quickActiveV015)throw new Exception("Feche o editor de decks antes de reiniciar a campanha.");if(loading||state.Pending!="")return;ReadEconomy();if(MessageBox.Show("Iniciar nova campanha TCG com todas as cartas anteriores a 2004 disponíveis? O save atual será arquivado e a coleção ativa começará do zero. Os bots não serão alterados.","Nova campanha",MessageBoxButtons.YesNo,MessageBoxIcon.Warning)!=DialogResult.Yes)return;
         if(File.Exists(savePath))File.Copy(savePath,Path.Combine(Home,"save-arquivado-"+DateTime.Now.ToString("yyyyMMdd-HHmmssfff")+".json"));
-        string edo=state.Edo;state=new SaveData{Cutoff=economy.Stages[0].Date,Region="tcg",Edo=edo};state.Year=Cutoff.Year;SetPool(new());LoadCached();Save();FillPacks();RefreshUi();AutoExport();status.Text="Nova campanha. Preparando deck inicial gratuito do Yugi.";StartMonitor();}
+        string edo=state.Edo;state=new SaveData{Cutoff=economy.Stages[0].Date,Region="tcg",Edo=edo};state.Year=Cutoff.Year;SetPool(new());LoadCached();Save();FillPacks();RefreshUi();RefreshDuelRules();AutoExport();status.Text="Nova campanha. Preparando deck inicial gratuito do Yugi.";StartMonitor();}
     void Safe(Action a){try{a();}catch(Exception e){RefreshUi();status.Text="Erro: "+e.Message;}}
     readonly Label saveStatus=new(){AutoSize=true,ForeColor=Color.LightGreen};
     string lastSaved="";
@@ -257,7 +260,7 @@ public partial class Campaign : Form {
         var absent=ReadStarter().Cards.Where(n=>!initialNames.Contains(Key(n))).ToArray();if(absent.Length>0)throw new Exception("Catálogo inicial incompleto: "+string.Join(", ",absent));
         foreach(var c in cards)RarityV013.Resolve(c);var snap=new CatalogSnapshot{Cards=cards,Products=prods,RarityVersion=2};string tmp=FullCache+".tmp";File.WriteAllText(tmp,JsonSerializer.Serialize(snap));File.Move(tmp,FullCache,true);return snap;
     }
-    async Task LoadEra(bool progressing=false){if(loading||(state.Pending!=""&&(progressing||pool.Count>0)))return;try{ReadEconomy();ReadShop();}catch(Exception ex){status.Text=ex.Message;return;}
+    async Task LoadEra(bool progressing=false){if(editorSession||quickActiveV015){status.Text="Feche o editor ou Quick Duel antes de atualizar a era.";return;}if(loading||(state.Pending!=""&&(progressing||pool.Count>0)))return;try{ReadEconomy();ReadShop();}catch(Exception ex){status.Text=ex.Message;return;}
         var next=progressing?NextStage():null;if(progressing&&(!state.Starter||next==null||state.Coins<next.Cost)){RefreshUi();return;}
         string date=next?.Date??state.Cutoff;if(next!=null&&MessageBox.Show($"Desbloquear {next.Name} por {next.Cost} moedas?", "Avançar",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
         loading=true;RefreshUi();status.Text="Carregando catálogo de cartas...";
@@ -299,7 +302,7 @@ public partial class Campaign : Form {
         for(int i=0;File.Exists(file);i++){if(File.ReadAllLines(file).SequenceEqual(lines))return;file=Path.Combine(dir,$"Campanha - Yugi 2002 (original {i+1}).ydk");}
         File.WriteAllLines(file,lines,new UTF8Encoding(false));}
     string? FindEdoExe(){if(!Directory.Exists(state.Edo))return null;foreach(var name in new[]{"EDOPro.exe","ygoprodll.exe","ygopro.exe"}){string p=Path.Combine(state.Edo,name);if(File.Exists(p))return p;}return null;}
-    void LaunchEdo(){if(loading)return;IdleToken();if(FindEdoExe()==null){if(state.Pending!="")throw new Exception("Caminho do EDOPro inválido. Cancele o duelo pendente e selecione a pasta correta.");ChooseFolder();}
+    void LaunchEdo(){if(editorSession)throw new Exception("Feche o editor de decks antes de abrir outra sessão.");if(loading)return;IdleToken();if(FindEdoExe()==null){if(state.Pending!="")throw new Exception("Caminho do EDOPro inválido. Cancele o duelo pendente e selecione a pasta correta.");ChooseFolder();}
         string exe=FindEdoExe()??throw new Exception("Selecione a raiz que contém EDOPro.exe e WindBot.");
         string processName=Path.GetFileNameWithoutExtension(exe);var running=System.Diagnostics.Process.GetProcessesByName(processName);bool already=running.Length>0;foreach(var proc in running)proc.Dispose();
         if(already){status.Text="EDOPro já aberto. Se as listas foram atualizadas, feche e abra novamente antes do próximo duelo.";return;}
@@ -377,7 +380,7 @@ public partial class Campaign : Form {
     int Reward(string engine,int[] ids){string hash=DeckHash(ids);bool Match(RewardRule x)=>string.IsNullOrWhiteSpace(x.Engine)||x.Engine.Equals(engine,StringComparison.OrdinalIgnoreCase);
         return economy.BotRewards.FirstOrDefault(x=>Match(x)&&!string.IsNullOrWhiteSpace(x.DeckHash)&&x.DeckHash.Equals(hash,StringComparison.OrdinalIgnoreCase))?.Coins??economy.BotRewards.FirstOrDefault(x=>!string.IsNullOrWhiteSpace(x.Engine)&&Match(x)&&string.IsNullOrWhiteSpace(x.DeckHash))?.Coins??economy.DefaultWin;}
     void Buy(){if(SelectedPack is PackOption selected)BuyProduct(selected,this);}
-    void BuyProduct(PackOption selected,IWin32Window owner){ReadEconomy();if(loading||pool.Count==0||!state.Starter||state.Pending!="")throw new Exception("Finalize o duelo ou carregamento antes de comprar.");
+    void BuyProduct(PackOption selected,IWin32Window owner){ReadEconomy();if(editorSession||quickActiveV015)throw new Exception("Feche o editor ou Quick Duel antes de comprar.");if(loading||pool.Count==0||!state.Starter||state.Pending!="")throw new Exception("Finalize o duelo ou carregamento antes de comprar.");
         int price=PackPrice(selected),size=PackCount(selected);if(state.Coins<price)throw new Exception("Moedas insuficientes.");
         string cutoff=state.Cutoff;
         if(MessageBox.Show(owner,$"Comprar {selected.Name} ({size} cartas) por {price} moedas?","Loja",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
@@ -398,9 +401,11 @@ public partial class Campaign : Form {
         return await CachedImage("cartas",c.Id.ToString(),$"https://images.ygoprodeck.com/images/cards/{c.Id}.jpg");}
     async Task PreviewPack(){int version=++imageVersion;var selected=SelectedPack;var previous=packPicture.Image;packPicture.Image=null;previous?.Dispose();if(selected==null)return;var im=await LoadProductArt(selected);if(version!=imageVersion||IsDisposed){im?.Dispose();return;}packPicture.Image=im;}
     void AutoExport(){if(!Directory.Exists(state.Edo)||pool.Count==0)return;try{Export();}catch(Exception ex){Log("Não foi possível atualizar listas: "+ex.Message);Save();}}
-    void ChooseFolder(){using var dlg=new FolderBrowserDialog{Description="Selecione a pasta raiz ProjectIgnis (contém WindBot e deck)"};if(dlg.ShowDialog()!=DialogResult.OK)return;if(!Directory.Exists(Path.Combine(dlg.SelectedPath,"WindBot")))throw new Exception("Pasta WindBot não encontrada.");state.Edo=dlg.SelectedPath;ScanLegendary();Save();AutoExport();ExportStarterDeck();status.Text="EDOPro: "+state.Edo;StartMonitor();}
+    void ChooseFolder(){if(editorSession||quickActiveV015)throw new Exception("Encerre a sessão do motor antes de mudar a pasta.");using var dlg=new FolderBrowserDialog{Description="Selecione a pasta raiz ProjectIgnis (contém WindBot e deck)"};if(dlg.ShowDialog()!=DialogResult.OK)return;if(!Directory.Exists(Path.Combine(dlg.SelectedPath,"WindBot")))throw new Exception("Pasta WindBot não encontrada.");state.Edo=dlg.SelectedPath;ScanLegendary();Save();AutoExport();ExportStarterDeck();status.Text="EDOPro: "+state.Edo;StartMonitor();}
     void Export(){ScanLegendary();if(!Directory.Exists(state.Edo))throw new Exception("Selecione a pasta do EDOPro primeiro.");string dir=Path.Combine(state.Edo,"lflists");Directory.CreateDirectory(dir);
-        void Write(string file,string name,IEnumerable<(int id,int limit)> rows){var lines=new List<string>{"# EDO Campaign", "!"+name,"$whitelist"};lines.AddRange(rows.GroupBy(x=>x.id).Select(g=>$"{g.Key} {g.Max(x=>x.limit)}"));File.WriteAllLines(Path.Combine(dir,file),lines,new UTF8Encoding(false));}
+        void Write(string file,string name,IEnumerable<(int id,int limit)> rows){var lines=new List<string>{"# EDO Campaign", "!"+name,"$whitelist"};lines.AddRange(rows.GroupBy(x=>x.id).Select(g=>$"{g.Key} {g.Max(x=>x.limit)}"));var target=Path.Combine(dir,file);var content=string.Join(Environment.NewLine,lines)+Environment.NewLine;
+            if(File.Exists(target)&&File.ReadAllText(target)==content)return;
+            var tmp=target+".tmp";File.WriteAllText(tmp,content,new UTF8Encoding(false));File.Move(tmp,target,true);}
         Write("Campanha-Era.lflist.conf",$"Campanha - Era {state.Region.ToUpper()} {state.Cutoff}",pool.SelectMany(c=>c.Arts.Append(c.Id).Select(id=>(id,3))).Where(r=>Legendary(r.id)==null).Concat(LegendaryRows(Cutoff,false)));
         Write("Campanha-Colecao.lflist.conf","Campanha - Minha Colecao",pool.Where(c=>state.Owned.GetValueOrDefault(c.Id)>0).SelectMany(c=>c.Arts.Append(c.Id).Select(id=>(id,Math.Min(3,state.Owned[c.Id])))).Where(r=>Legendary(r.id)==null).Concat(LegendaryRows(Cutoff,true)));
         Write("Campanha-Possuidas.lflist.conf","Campanha - Possuidas (filtro)",pool.Where(c=>state.Owned.GetValueOrDefault(c.Id)>0).SelectMany(c=>c.Arts.Append(c.Id).Select(id=>(id,3))).Where(r=>Legendary(r.id)==null).Concat(LegendaryRows(Cutoff,true,true)));

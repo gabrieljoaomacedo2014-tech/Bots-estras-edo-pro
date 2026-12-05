@@ -83,7 +83,7 @@ public partial class Campaign {
     string MonitorConfig=>Path.Combine(ShopRoot,"monitor.json");
     static string NormalizeGuest(string text){if(string.IsNullOrWhiteSpace(text))return "";if(!IPAddress.TryParse(text.Trim(),out var addr)||addr.AddressFamily!=AddressFamily.InterNetwork||IPAddress.IsLoopback(addr)||addr.Equals(IPAddress.Any)||addr.GetAddressBytes()[0]>=224)throw new Exception("Informe o IPv4 LAN/ZeroTier do anfitrião (sem porta).");return addr.ToString();}
     string GuestHost(){if(!File.Exists(MonitorConfig))return "";using var d=JsonDocument.Parse(File.ReadAllText(MonitorConfig));return d.RootElement.TryGetProperty("HostIPv4",out var p)?NormalizeGuest(p.GetString()??""):"";}
-    void GroupSettings(){if(loading||state.Pending!="")throw new Exception("Finalize o duelo antes de configurar a rede.");
+    void GroupSettings(){if(loading||editorSession||quickActiveV015||state.Pending!="")throw new Exception("Finalize o duelo antes de configurar a rede.");
         using var w=new Form{Text="Duelos em grupo • rede",Size=new Size(530,365),StartPosition=FormStartPosition.CenterParent,FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,MinimizeBox=false};
         var panel=new FlowLayoutPanel{Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,WrapContents=false,Padding=new Padding(14)};
         var ip=new TextBox{Width=440,Text=GuestHost(),PlaceholderText="Vazio = anfitrião"};var info=new Label{AutoSize=true,MaximumSize=new Size(460,0),Text="Anfitrião: deixe vazio. Convidado: informe o IPv4 LAN/ZeroTier do anfitrião. Use a porta da sala (geralmente 7911). Abra a campanha antes de criar/entrar na sala. Use somente rede privada de confiança."};
