@@ -1,6 +1,6 @@
 # EDO Campanha v0.1.5.3 — notas da próxima atualização
 
-Pacote local revisado em 05/12/2026. Estas notas registram a versão recebida; a publicação integral dos arquivos ainda está pendente. A versão anterior continua disponível na branch main até a sincronização do pacote.
+Pacote local revisado em 05/12/2026. Estas notas registram a versão recebida; a publicação integral dos arquivos ainda está pendente. A branch `edo-campanha` é o destino da atualização integral. No momento, ela ainda contém os arquivos da versão anterior; o pacote v0.1.5.3 não foi enviado. A branch `main` e as branches Linux são preservadas.
 
 ## Novidades verificadas no pacote
 
