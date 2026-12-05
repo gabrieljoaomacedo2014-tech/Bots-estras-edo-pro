@@ -15,12 +15,18 @@ internal static class LinuxHost {
 
     static bool IsNative(string exe) => !Path.GetExtension(exe).Equals(".exe", StringComparison.OrdinalIgnoreCase);
 
-    // Caminho Windows do Wine (Z:\home\...) para caminho Linux (/home/...).
+    // Caminho Windows do Wine (C:\users\..., Z:\home\...) para caminho Linux, pela função do próprio Wine.
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+    static extern IntPtr wine_get_unix_file_name(string dos);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern IntPtr GetProcessHeap();
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern bool HeapFree(IntPtr heap, uint flags, IntPtr mem);
     static string Unix(string path) {
         var full = Path.GetFullPath(path);
-        if (full.Length >= 2 && char.ToUpperInvariant(full[0]) == 'Z' && full[1] == ':')
-            return full[2..].Replace('\\', '/') is { Length: > 0 } p ? p : "/";
-        return full.Replace('\\', '/');
+        string dir = Path.GetDirectoryName(full) ?? full, name = Path.GetFileName(full);
+        var ptr = wine_get_unix_file_name(dir);
+        if (ptr == IntPtr.Zero) throw new Exception("Wine não converteu o caminho: " + dir);
+        try { return System.Runtime.InteropServices.Marshal.PtrToStringUTF8(ptr)!.TrimEnd('/') + "/" + name; }
+        finally { HeapFree(GetProcessHeap(), 0, ptr); }
     }
 
     // ProcessStartInfo para iniciar o motor; binários Linux passam pela ponte.
