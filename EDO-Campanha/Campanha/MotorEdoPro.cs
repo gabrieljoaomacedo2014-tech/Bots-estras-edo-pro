@@ -11,7 +11,7 @@ using System.Windows.Forms;
 //   - numa sala local com o WindBot do duelista sentado (Quick Duel), ou
 //   - no editor de decks travado na banlist "Minha Coleção" (Editar decks).
 // O duelo passa pela sala local normal, então o monitor da campanha valida e paga como sempre.
-// Este arquivo não existe na main: o linux/adaptar_campanha.py o copia para o build.
+// Integração comum: Windows (.exe) e Linux (binário nativo pelo Wine).
 public partial class Campaign {
     const string EngineName = "EDOPro-campanha";
     const string EngineSession = "campanha-sessao.json";
@@ -42,7 +42,7 @@ public partial class Campaign {
 
     string? FindEngine() {
         if (!Directory.Exists(state.Edo)) return null;
-        foreach (var name in new[] { EngineName, EngineName + ".exe" }) {
+        foreach (var name in new[] { EngineName + ".exe", EngineName }) {
             var path = Path.Combine(state.Edo, name);
             if (File.Exists(path)) return path;
         }
@@ -62,7 +62,11 @@ public partial class Campaign {
         if (state.Pending != "") throw new Exception("Há um duelo em andamento. Termine-o antes.");
         var exe = FindEngine() ?? throw new Exception(
             "EDOPro do modo campanha não encontrado na pasta do EDOPro (" + EngineName + ").\n" +
-            "No Linux, compile com: linux/edopro/compilar-edopro.sh");
+            "No Linux, compile com linux/edopro/compilar-edopro.sh. No Windows, é necessário o EDOPro-campanha.exe compilado com o patch do motor; o EDOPro normal continua disponível.");
+        var running = Process.GetProcessesByName(Path.GetFileNameWithoutExtension(exe));
+        bool already = running.Length > 0;
+        foreach (var proc in running) proc.Dispose();
+        if (already) throw new Exception("Feche o EDOPro-campanha anterior antes de iniciar outra sessão.");
         File.WriteAllText(Path.Combine(state.Edo, EngineSession), spec.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
         var psi = new ProcessStartInfo(exe) { WorkingDirectory = state.Edo, UseShellExecute = false };
         psi.ArgumentList.Add("-campaign");
@@ -85,7 +89,12 @@ public partial class Campaign {
 
     void QuickDuel() {
         if (pool.Count == 0 || !state.Starter) throw new Exception("Carregue o catálogo e receba o deck inicial antes do Quick Duel.");
+        if (loading || state.Pending != "") throw new Exception("Finalize o carregamento ou duelo atual.");
+        if (!monitorReady) throw new Exception("Ative o monitor de duelos antes de iniciar o Quick Duel.");
+        if (GuestHost() != "") throw new Exception("Para Quick Duel local, limpe o IP de anfitrião em Rede / equipe e reative o monitor.");
         Export(); // atualiza as banlists da era e da coleção
+        ExportStarterDeck();
+        IdleToken();
         var botsFile = Path.Combine(state.Edo, "WindBot", "bots.json");
         if (!File.Exists(botsFile)) throw new Exception("WindBot/bots.json não encontrado na pasta do EDOPro.");
         var year = Cutoff.Year;

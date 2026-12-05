@@ -18,6 +18,16 @@ Projeto experimental de campanha local para Project Ignis: EDOPro, inspirado em 
 
 A v0.1.3 é experimental e mantém as regras da v0.9. Não é um servidor público nem um sistema antitrapaça. Não suporta Relay, PvP ou melhor de três no modo cooperativo. Os comprovantes são para amigos de confiança.
 
+## Integração experimental do motor e Linux
+
+A atualização da branch `linux-version` integra Quick Duel e Editar decks ao dashboard comum, preservando o botão Abrir EDOPro e a validação de duelos existente. O EDOPro modificado é um executável separado, instalado ao lado do EDOPro original; não substitua o original.
+
+- Linux: consulte [instalação, monitor tcpdump e compilação do motor](linux/LEIA-ME-LINUX.md).
+- Windows: os novos botões exigem `EDOPro-campanha.exe` na raiz do Project Ignis, compilado com [o patch do modo campanha](linux/edopro/modo-campanha.patch). O executável Windows modificado ainda não foi compilado/validado nesta integração. O EDOPro normal permanece disponível.
+- Os novos botões não concedem recompensas diretamente; a campanha continua usando o monitor e as validações existentes.
+
+Esta integração preserva a v0.1.3 e requer testes em ambos os sistemas antes de uma versão estável.
+
 ## Instalação (Windows)
 
 Use a pasta atualizada [EDO-Campanha/](EDO-Campanha/). Consulte [LEIA-ME v0.1.3](EDO-Campanha/LEIA-ME-v013.txt) e [auditoria de receitas](EDO-Campanha/AUDITORIA-v013-RECEITAS.csv). A auditoria integral ainda está pendente.
