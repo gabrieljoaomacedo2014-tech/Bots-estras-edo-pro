@@ -22,7 +22,7 @@ command -v python3 >/dev/null || { echo "python3 não encontrado. Instale com: s
 [ -f "$ADAPTER" ] || { echo "Adaptador não encontrado: $ADAPTER"; exit 1; }
 
 # Recompila se o exe não existir ou se o código/adaptador for mais novo que ele.
-if [ ! -f "$EXE" ] || [ -n "$(find "$SRC" "$ADAPTER" -maxdepth 1 \( -name '*.cs' -o -name '*.csproj' -o -name '*.py' \) -newer "$EXE")" ]; then
+if [ ! -f "$EXE" ] || [ -n "$(find "$SRC" "$ADAPTER" "$(dirname "$ADAPTER")/campanha" -maxdepth 1 \( -name '*.cs' -o -name '*.csproj' -o -name '*.py' \) -newer "$EXE")" ]; then
     echo "Adaptando a Campanha para Linux..."
     python3 "$ADAPTER" "$SRC" "$OUT/fonte"
     echo "Compilando Campanha para Windows (win-x64)..."
@@ -65,6 +65,20 @@ PROBE_PORT="${PORTS%% *}"
 # duelos locais, LAN/ZeroTier para duelos em grupo) num .pcap que a Campanha lê (EDOCAMP_PCAP).
 PCAP="$WINE_SAVE/monitor.pcap"
 TCPDUMP_PID=""; VIGIA_PID=""
+
+# O Wine não enxerga processos Linux (EDOPro, EDOPro-campanha): a lista dos nomes vai para
+# EDOCAMP_PROCS a cada segundo (música pausa com o EDOPro aberto, "EDOPro já aberto" etc.).
+PROCS="$WINE_SAVE/processos.txt"
+(   trap 'exit 0' TERM
+    while :; do
+        ps -eo args= 2>/dev/null | awk '{n=$1; sub(".*/","",n); print n}' | sort -u > "$PROCS.tmp"
+        mv -f "$PROCS.tmp" "$PROCS"
+        sleep 1
+    done ) &
+PROCS_PID=$!
+export EDOCAMP_PROCS="$(winepath -w "$PROCS" 2>/dev/null)"
+trap 'kill "$PROCS_PID" 2>/dev/null' EXIT
+trap 'exit 130' INT TERM HUP
 if command -v tcpdump >/dev/null; then
     rm -f "$PCAP"
     # O AppArmor do Ubuntu proíbe o tcpdump de gravar em pastas ocultas (~/.wine) e de receber
@@ -100,6 +114,7 @@ if command -v tcpdump >/dev/null; then
             export EDOCAMP_WINDBOTS="$(winepath -w "$BOTS" 2>/dev/null)"
         fi
         parar_captura(){
+            kill "$PROCS_PID" 2>/dev/null
             [ -n "$VIGIA_PID" ] && kill "$VIGIA_PID" 2>/dev/null
             kill "$TCPDUMP_PID" 2>/dev/null; sleep 0.3
             (exec 3<>/dev/tcp/127.0.0.1/"$PROBE_PORT") 2>/dev/null || true

@@ -16,7 +16,8 @@ git clone -b linux-version https://github.com/gabrieljoaomacedo2014-tech/Bots-es
 | Windows (.bat)              | Linux                                               |
 |-----------------------------|-----------------------------------------------------|
 | `2_ABRIR_CAMPANHA.bat`      | `./EDO-Campanha/2_ABRIR_CAMPANHA.sh`                |
-| `1_TESTAR_v013.bat` (e anteriores) | `./EDO-Campanha/2_ABRIR_CAMPANHA.sh --self-test-v013` (troque pela versão; resultado em `Campanha/resultado-teste-v013.txt`) |
+| `EDO Campanha.exe`, `ABRIR-CAMPANHA.bat` (v0.1.5.3) | `./EDO-Campanha/2_ABRIR_CAMPANHA.sh` (os `.exe` de `app-v0153*/` e `motor/` são só para Windows) |
+| `1_TESTAR_v013.bat` (e anteriores) | `./EDO-Campanha/2_ABRIR_CAMPANHA.sh --self-test-v015` (troque pela versão; resultado em `Campanha/resultado-teste-v015.txt`) |
 | `1_COMPILAR.bat` + `2_INSTALAR_BOTS.bat` | `./linux/atualizar-da-main.sh` (compila e instala o WindBot) |
 | `1_INSTALAR_BOTS_2004.bat`, `1_INSTALAR_2005.bat`… | `python3 linux/instalar_bots.py <pacote.rar>` |
 
@@ -45,6 +46,15 @@ sudo apt install curl p7zip-full build-essential
 
 O código fica em `../edopro-src` (branch `campanha`); a modificação está em
 `linux/edopro/modo-campanha.patch` e o código da Campanha em `EDO-Campanha/Campanha/MotorEdoPro.cs` (código compartilhado com Windows).
+
+## v0.1.5.3 no Linux
+
+- **Música**: toca pelo Wine (MCI). Botão *♪ Música* na barra lateral; pausa sozinha com o
+  EDOPro aberto. Para jogar sem música, desligue no botão (fica salvo).
+- **Motor**: o Quick Duel e o editor usam o `EDOPro-campanha` nativo (com o *editorfix* da
+  v0.1.5.3 já no patch). O `motor/EDOPro-campanha.exe` do repositório é o de Windows.
+- **Fotos dos produtos**: as de `Campanha/imagens-produtos/` têm prioridade; as que você já
+  baixou ficam no cache do save e continuam valendo para o que não vier no pacote.
 
 ## Atualizar quando a main mudar
 
@@ -100,7 +110,12 @@ O código em `EDO-Campanha/Campanha/` é **compartilhado entre Windows e Linux**
 3. **Duelos em grupo (v0.9+)**: o anfitrião só aceita como bot uma conexão aberta por um processo
    `WindBot.exe`. No Linux o WindBot roda no Mono, fora do Wine, então o script lista essas
    conexões a cada segundo (`ss`) e a Campanha consulta a lista (`EDOCAMP_WINDBOTS`).
-4. **Forja Legendary (v0.7+)**: o `winsqlite3.dll` do Windows 10/11 não existe no Wine;
+4. **Motor (v0.1.5+)**: no Wine, iniciar um programa Linux não devolve o processo, e a Campanha
+   precisa dele para acompanhar o editor e o Quick Duel. O `EDOPro-campanha` é iniciado por uma
+   "ponte" (`linux/campanha/LinuxHost.cs`: a própria `Campanha.exe --linux-bridge`) que espera o
+   motor fechar. O script também lista os processos Linux (`EDOCAMP_PROCS`) para a Campanha
+   saber quando o EDOPro está aberto.
+5. **Forja Legendary (v0.7+)**: o `winsqlite3.dll` do Windows 10/11 não existe no Wine;
    o `e_sqlite3.dll` (mesma API) é incluído no build com esse nome.
 
 Também: a pasta de save do Wine (`~/.wine/.../AppData/Local/EDOProgression`) é ligada a

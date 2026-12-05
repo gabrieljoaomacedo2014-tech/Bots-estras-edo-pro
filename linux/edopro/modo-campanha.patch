@@ -1,8 +1,9 @@
 diff --git a/gframe/campaign_mode.cpp b/gframe/campaign_mode.cpp
 new file mode 100644
+index 0000000..bfcda10
 --- /dev/null
 +++ b/gframe/campaign_mode.cpp
-@@ -0,0 +1,443 @@
+@@ -0,0 +1,472 @@
 +#include "campaign_mode.h"
 +#include <chrono>
 +#include <cstdlib>
@@ -55,6 +56,7 @@ new file mode 100644
 +bool startSent = false;
 +bool screenshotTaken = false;
 +bool screenshotPending = false;
++bool editorWaitReported = false;
 +
 +double lastAttempt = -1;
 +void Trace(const char* msg) {
@@ -213,7 +215,7 @@ new file mode 100644
 +		ErrorLog("[campanha] falha ao ler o duelo: {}", e.what());
 +		return false;
 +	}
-+	std::ofstream("campanha-quickduel.log", std::ios::trunc) << "Campaign engine hotfix 2" << std::endl;
++	std::ofstream("campanha-quickduel.log", std::ios::trunc) << "Campaign engine editorfix 3" << std::endl;
 +	SetStep(Step::WaitCore);
 +	return true;
 +}
@@ -282,25 +284,49 @@ new file mode 100644
 +	case Step::Finished:
 +		return;
 +	case Step::WaitCore:
-+		if(mainGame->coreloaded && mainGame->wMainMenu->isVisible() && SecondsInStep() > 0.5) {
-+			if(cfg.deckEdit) {
-+				bool found = false;
-+				for(irr::u32 i = 0; i < mainGame->cbDBLFList->getItemCount(); ++i) {
-+					if(cfg.lflist == mainGame->cbDBLFList->getItem(i)) {
-+						mainGame->cbDBLFList->setSelected(static_cast<irr::s32>(i));
-+						found = true;
-+						break;
-+					}
-+				}
-+				if(!found)
-+					return Fail(L"banlist da coleção não encontrada: " + cfg.lflist + L" (abra a Campanha e carregue o catálogo)");
-+				Click(mainGame->btnDeckEdit);
++		if(cfg.deckEdit) {
++			// An accepted UI event, not the act of posting it, starts the session.
++			if(mainGame->is_building) {
++				Trace("Deck editor actually opened");
 +				SetStep(Step::DeckEdit);
 +				EnsureCollectionList(true);
 +				return;
 +			}
-+			SetStep(Step::OpenLan);
++			if(SecondsInStep() > 30 && !editorWaitReported) {
++				editorWaitReported = true;
++				Trace("Deck editor still waiting after 30s; no automatic process close");
++			}
++			// Let the core, modal windows and menu transition finish first.
++			if(!mainGame->coreloaded || !mainGame->wMainMenu->isVisible() ||
++			   !mainGame->btnDeckEdit->isVisible() || !mainGame->btnDeckEdit->isEnabled() ||
++			   mainGame->wMessage->isVisible() || mainGame->wACMessage->isVisible() ||
++			   mainGame->wQuery->isVisible() || mainGame->wFileSave->isVisible() ||
++			   mainGame->wRules->isVisible() || SecondsInStep() < 0.5 ||
++			   SecondsInStep() - lastAttempt < 1.0)
++				return;
++			lastAttempt = SecondsInStep();
++			bool found = false;
++			for(irr::u32 i = 0; i < mainGame->cbDBLFList->getItemCount(); ++i) {
++				if(i < gdeckManager->_lfList.size() && gdeckManager->_lfList[i].whitelist &&
++				   cfg.lflist == mainGame->cbDBLFList->getItem(i)) {
++					mainGame->cbDBLFList->setSelected(static_cast<irr::s32>(i));
++					found = true;
++					break;
++				}
++			}
++			if(!found) {
++				// Fail closed: never allow editing with an unrelated banlist.
++				Trace("Collection whitelist missing before editor startup");
++				SetStep(Step::Error);
++				mainGame->device->closeDevice();
++				return;
++			}
++			Trace("Requesting deck editor; waiting for acknowledgement");
++			Click(mainGame->btnDeckEdit);
++			return;
 +		}
++		if(mainGame->coreloaded && mainGame->wMainMenu->isVisible() && SecondsInStep() > 0.5)
++			SetStep(Step::OpenLan);
 +		return;
 +	case Step::DeckEdit:
 +		// A banlist da coleção não pode ser trocada; ao sair do editor, o EDOPro fecha.
@@ -310,7 +336,11 @@ new file mode 100644
 +			screenshotTaken = true;
 +			screenshotPending = true;
 +		}
-+		if(!mainGame->is_building && SecondsInStep() > 1) {
++		// The editor must have actually opened (Step::DeckEdit is reached only then).
++		// A hand-test or temporary UI transition is not an editor exit.
++		if(!mainGame->is_building && !mainGame->dInfo.isInDuel &&
++		   !mainGame->dInfo.isStarted && mainGame->wMainMenu->isVisible()) {
++			Trace("Confirmed editor return to main menu; closing cold session normally");
 +			SetStep(Step::Finished);
 +			mainGame->device->closeDevice();
 +		}
@@ -448,6 +478,7 @@ new file mode 100644
 +}
 diff --git a/gframe/campaign_mode.h b/gframe/campaign_mode.h
 new file mode 100644
+index 0000000..0b3dd09
 --- /dev/null
 +++ b/gframe/campaign_mode.h
 @@ -0,0 +1,33 @@
@@ -497,6 +528,7 @@ index 4b785ef..4ad468b 100644
  };
  
 diff --git a/gframe/deck_con.cpp b/gframe/deck_con.cpp
+index 86296d5..5b37d3a 100644
 --- a/gframe/deck_con.cpp
 +++ b/gframe/deck_con.cpp
 @@ -5,6 +5,7 @@
@@ -533,12 +565,10 @@ diff --git a/gframe/deck_con.cpp b/gframe/deck_con.cpp
  							push_side(pointer);
  					}
  				}
-@@ -1141,8 +1142,17 @@
+@@ -1141,6 +1142,15 @@ void DeckBuilder::FilterCards(bool force_refresh) {
  	for(const auto& res : searched_terms) {
  		results.insert(results.end(), res.second.begin(), res.second.end());
  	}
--	SortList();
--	auto ip = std::unique(results.begin(), results.end());
 +	// Campaign: also filter direct numeric-ID lookups and the "All" option.
 +	if(CampaignMode::DeckEditLocked()) {
 +		results.erase(std::remove_if(results.begin(), results.end(), [&](const CardDataC* card) {
@@ -548,11 +578,9 @@ diff --git a/gframe/deck_con.cpp b/gframe/deck_con.cpp
 +			return it == filterList->content.end() || it->second <= 0;
 +		}), results.end());
 +	}
-+	SortList();
-+	auto ip = std::unique(results.begin(), results.end());
+ 	SortList();
+ 	auto ip = std::unique(results.begin(), results.end());
  	results.resize(std::distance(results.begin(), ip));
- 	result_string = epro::to_wstring(results.size());
- 	scroll_pos = 0;
 diff --git a/gframe/duelclient.cpp b/gframe/duelclient.cpp
 index d8c2414..a390da9 100644
 --- a/gframe/duelclient.cpp
@@ -622,6 +650,7 @@ index 2e57a04..22c9c96 100644
  #pragma GCC diagnostic pop
  #endif
 diff --git a/gframe/game.cpp b/gframe/game.cpp
+index 8af0208..3fdf362 100644
 --- a/gframe/game.cpp
 +++ b/gframe/game.cpp
 @@ -7,6 +7,7 @@
@@ -657,18 +686,14 @@ diff --git a/gframe/game.cpp b/gframe/game.cpp
  		cbDeck->addItem(Utils::ToUnicodeIfNeeded(file).data());
  	}
  	for(irr::u32 i = 0; i < cbDeck->getItemCount(); ++i) {
-@@ -2487,8 +2492,9 @@
- 			cbDBLFList->setSelected(deckIndex);
+@@ -2488,6 +2493,7 @@ void Game::RefreshLFLists() {
  		}
  	}
--	deckBuilder.filterList = &gdeckManager->_lfList[cbDBLFList->getSelected()];
--	cbFilterBanlist->setSelected(prevFilter);
-+	deckBuilder.filterList = &gdeckManager->_lfList[cbDBLFList->getSelected()];
+ 	deckBuilder.filterList = &gdeckManager->_lfList[cbDBLFList->getSelected()];
 +	CampaignMode::EnsureCollectionList(true);
-+	cbFilterBanlist->setSelected(prevFilter);
+ 	cbFilterBanlist->setSelected(prevFilter);
  }
  void Game::RefreshAiDecks() {
- 	gBot.bots.clear();
 diff --git a/gframe/gframe.cpp b/gframe/gframe.cpp
 index 926cff8..f355b0a 100644
 --- a/gframe/gframe.cpp

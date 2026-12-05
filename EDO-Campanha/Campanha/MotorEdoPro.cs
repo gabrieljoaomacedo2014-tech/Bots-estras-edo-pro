@@ -26,8 +26,8 @@ public partial class Campaign {
         FixedRows(actions, 50, 50);
         var quickNetwork = new Button { Text = "Rede / equipe" };
         quickNetwork.Click += (_, _) => SelectDashboardPage("network");
-        quickDuelButton.Click += (_, _) => Safe(QuickDuel);
-        deckEditButton.Click += (_, _) => Safe(OpenDeckEditor);
+        quickDuelButton.Click += async (_, _) => await QuickDuelPreviewV015Async();
+        deckEditButton.Click += async (_, _) => { if(UsePersistentV015)OpenPersistentEditorV015();else await OpenDeckEditorAsync(); };
         foreach (var b in new[] { quickDuelButton, deckEditButton, launch, sync, manualSave, advance, quickNetwork })
             EDOTheme.Button(b, b == quickDuelButton);
         launch.Text = "▶ Abrir EDOPro"; manualSave.Text = "Salvar jogo"; sync.Text = "Carregar catálogo";
@@ -57,7 +57,7 @@ public partial class Campaign {
         return line?[1..].Trim() ?? throw new Exception($"Banlist {file} sem nome.");
     }
 
-    void StartEngine(JsonObject spec, string message) {
+    Process StartEngine(JsonObject spec, string message, bool editor = false, bool hidden = false, bool quiet = false) {
         if (loading) throw new Exception("Aguarde o carregamento terminar.");
         if (state.Pending != "") throw new Exception("Há um duelo em andamento. Termine-o antes.");
         var exe = FindEngine() ?? throw new Exception(
@@ -67,13 +67,19 @@ public partial class Campaign {
         bool already = running.Length > 0;
         foreach (var proc in running) proc.Dispose();
         if (already) throw new Exception("Feche o EDOPro-campanha anterior antes de iniciar outra sessão.");
+        // Limpa a confirmação de uma sessão anterior antes de iniciar o processo.
+        var trace = Path.Combine(state.Edo, "campanha-quickduel.log");
+        if (File.Exists(trace)) File.Copy(trace, trace + ".previous", true);
+        File.WriteAllText(trace, editor ? "Launcher: opening deck editor\n" : "Launcher: opening Quick Duel\n");
         File.WriteAllText(Path.Combine(state.Edo, EngineSession), spec.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
         var psi = new ProcessStartInfo(exe) { WorkingDirectory = state.Edo, UseShellExecute = false };
+        if(hidden&&OperatingSystem.IsWindows())psi.WindowStyle=ProcessWindowStyle.Hidden;
         psi.ArgumentList.Add("-campaign");
         psi.ArgumentList.Add(EngineSession);
-        Process.Start(psi)?.Dispose();
-        status.Text = message;
-        Log(message);
+        var process = Process.Start(psi) ?? throw new Exception("Não foi possível iniciar o motor EDOPro.");
+        if(hidden&&OperatingSystem.IsWindows())EngineWindowV015.Hide(process.Id);
+        if(!quiet){status.Text = message;Log(message);}
+        return process;
     }
 
     static WireDeck? ReadYdk(string path) {
@@ -88,6 +94,7 @@ public partial class Campaign {
     }
 
     void QuickDuel() {
+        if (editorSession) throw new Exception("Feche o editor de decks antes de iniciar um duelo.");
         if (pool.Count == 0 || !state.Starter) throw new Exception("Carregue o catálogo e receba o deck inicial antes do Quick Duel.");
         if (loading || state.Pending != "") throw new Exception("Finalize o carregamento ou duelo atual.");
         if (!monitorReady) throw new Exception("Ative o monitor de duelos antes de iniciar o Quick Duel.");
@@ -119,18 +126,111 @@ public partial class Campaign {
         var spec = new JsonObject {
             ["bot"] = bot,
             ["lflist"] = BanlistName("Campanha-Era.lflist.conf"),
-            ["startLP"] = 8000, ["startHand"] = 5, ["drawCount"] = 1, ["timeLimit"] = 180,
+            ["startLP"] = DuelPreferences.NormalizeLP(state.DuelStartLP), ["startHand"] = 5, ["drawCount"] = 1, ["timeLimit"] = 180,
             ["decks"] = new JsonArray(decks.Select(d => (JsonNode)d!).ToArray()),
             ["resultFile"] = "campanha-resultado.json",
             ["exitAfterDuel"] = true,
         };
-        StartEngine(spec, $"Quick Duel contra {bot}. Escolha seu deck ({decks.Count} válidos) e clique Ready.");
+        int watchedPort = monitor?.Port ?? MonitorPort();
+        var sessionMonitor = monitor;
+        if(sessionMonitor!=null)while(sessionMonitor.HostSignals.TryDequeue(out _)) { }
+        var launchedUtc = DateTime.UtcNow;
+        if(UsePersistentV015){SendPersistentV015(spec,false,$"Quick Duel contra {bot} • {DuelPreferences.NormalizeLP(state.DuelStartLP):N0} PV. Escolha seu deck ({decks.Count} válidos).");return;}
+        var launched = StartEngine(spec, $"Quick Duel contra {bot} • {DuelPreferences.NormalizeLP(state.DuelStartLP):N0} PV. Escolha seu deck ({decks.Count} válidos) e clique Ready.",hidden:WarmEnabledV015);
+        _ = WatchQuickDuelExitAsync(launched, state.Edo, watchedPort, sessionMonitor, launchedUtc, WarmEnabledV015);
     }
 
-    void OpenDeckEditor() {
-        if (pool.Count == 0) throw new Exception("Carregue o catálogo antes de editar decks.");
-        Export(); // a banlist "Minha Coleção" passa a refletir a coleção atual
-        StartEngine(new JsonObject { ["mode"] = "deckedit", ["lflist"] = BanlistName("Campanha-Colecao.lflist.conf") },
-                    "Editor de decks aberto com a sua coleção. Ao sair do editor, o EDOPro fecha.");
+    bool editorSession;
+    long nextEditorLaunchV0153;
+    const int EditorCooldownV0153 = 2500;
+    async Task OpenDeckEditorAsync() {
+        if (editorSession || quickActiveV015 || manualTransitionV015) return;
+        editorSession = true;
+        deckEditButton.Enabled = false;
+        try {
+            if (loading || state.Pending != "") throw new Exception("Finalize o carregamento ou duelo atual.");
+            if (pool.Count == 0) throw new Exception("Carregue o catálogo antes de editar decks.");
+            var delay = nextEditorLaunchV0153 - Environment.TickCount64;
+            if(delay > 0) {
+                status.Text = "Aguardando o encerramento completo da sessão anterior…";
+                await Task.Delay((int)Math.Min(delay, EditorCooldownV0153));
+            }
+            if(IsDisposed||Disposing)return;
+            if(loading||state.Pending!=""||OtherGameRunningV015())
+                throw new Exception("Feche todas as janelas do EDOPro antes de abrir o editor.");
+            Export();
+            var edo = state.Edo;
+            var trace = Path.Combine(edo, "campanha-quickduel.log");
+            var list = BanlistName("Campanha-Colecao.lflist.conf");
+            if(WarmEnabledV015){
+                using var prepared=await TakeWarmEditorV015Async();
+                if(prepared!=null){
+                    status.Text="Editor pré-carregado exibido com Minha Coleção.";
+                    await prepared.WaitForExitAsync();
+                    if(!IsDisposed&&!Disposing){status.Text="Editor encerrado. Preparando próxima abertura.";warmFaultV015=false;}
+                    return;
+                }
+            }
+            await ReleaseWarmV015Async();
+            if(IsDisposed||Disposing)return;
+            if(loading||state.Pending!="")throw new Exception("A campanha mudou durante a abertura.");
+            Export();list=BanlistName("Campanha-Colecao.lflist.conf");
+            for (int attempt = 0; attempt < 2; attempt++) {
+                var spec = new JsonObject { ["mode"] = "deckedit", ["lflist"] = list };
+                var elapsed = Stopwatch.StartNew();
+                using var process = StartEngine(spec, attempt == 0 ? "Abrindo editor de decks com Minha Coleção…" : "O editor fechou antes de abrir. Tentando novamente…", true);
+                // O motor HF2 registra esta confirmação assim que a whitelist é aplicada.
+                // Não reabrir um editor que chegou a abrir e foi fechado normalmente.
+                bool slowNotice = false;
+                while (!process.HasExited) {
+                    await Task.Delay(200);
+                    if(!slowNotice && elapsed.ElapsedMilliseconds >= 30000 && !IsDisposed && !Disposing) {
+                        slowNotice = true;
+                        status.Text = "Editor ainda iniciando. Verifique se existe uma janela de aviso do EDOPro; feche o motor manualmente se necessário.";
+                    }
+                    if (IsDisposed || Disposing) return;
+                    if (DuelPreferences.EditorConfirmed(ReadEditorTrace(trace))) {
+                        status.Text = "Editor aberto com Minha Coleção. Ao sair, o EDOPro fecha normalmente.";
+                        await process.WaitForExitAsync();
+                        EngineExitV0152.Record(edo,process,"Editor confirmado",elapsed.ElapsedMilliseconds,ReadEditorTrace(trace));
+                        ArchiveEditorV0153(trace);
+                        if (IsDisposed || Disposing) return;
+                        status.Text = process.ExitCode==0?"Editor de decks encerrado.":"Editor encerrou com código "+process.ExitCode+". Consulte campanha-processos.log.";warmFaultV015=false;
+                        return;
+                    }
+                }
+                var logText = ReadEditorTrace(trace);
+                EngineExitV0152.Record(edo,process,"Editor tentativa "+(attempt+1),elapsed.ElapsedMilliseconds,logText);
+                ArchiveEditorV0153(trace);
+                if (DuelPreferences.EditorConfirmed(logText)) { status.Text = process.ExitCode==0?"Editor de decks encerrado.":"Editor encerrou com código "+process.ExitCode+". Consulte campanha-processos.log."; return; }
+                if (attempt == 0 && DuelPreferences.CanRetryEditor(logText, elapsed.Elapsed.TotalSeconds, process.ExitCode)) {
+                    try { File.Copy(trace, Path.Combine(edo, "campanha-editor-primeira-tentativa.log"), true); } catch { }
+                    await Task.Delay(EditorCooldownV0153);
+                    if (IsDisposed || Disposing) return;
+                    if (loading || state.Pending != "" || !string.Equals(edo, state.Edo, StringComparison.OrdinalIgnoreCase)) return;
+                    Export(); // lista atualizada antes da única nova tentativa
+                    list = BanlistName("Campanha-Colecao.lflist.conf");
+                    continue;
+                }
+                status.Text = process.ExitCode == 0
+                    ? "Motor encerrou antes de confirmar o editor. Consulte campanha-processos.log; instale o hotfix do motor."
+                    : "Falha do motor: código " + process.ExitCode + " (0x" + unchecked((uint)process.ExitCode).ToString("X8") + "). Consulte campanha-processos.log.";
+                return;
+            }
+        } catch (Exception ex) {
+            if (!IsDisposed && !Disposing) status.Text = "Erro ao abrir editor: " + ex.Message;
+        } finally {
+            nextEditorLaunchV0153 = Environment.TickCount64 + EditorCooldownV0153;
+            editorSession = false;warmNextV015=Environment.TickCount64+1200;
+            if (!IsDisposed && !Disposing) deckEditButton.Enabled = true;
+        }
+    }
+    static void ArchiveEditorV0153(string trace) {
+        try { if(File.Exists(trace)) File.Copy(trace, trace+".last-editor", true); } catch { }
+    }
+    static string ReadEditorTrace(string path) {
+        try { return File.Exists(path) ? File.ReadAllText(path) : ""; }
+        catch (IOException) { return ""; }
+        catch (UnauthorizedAccessException) { return ""; }
     }
 }

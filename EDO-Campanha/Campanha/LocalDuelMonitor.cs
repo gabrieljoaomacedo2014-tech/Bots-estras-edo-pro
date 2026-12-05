@@ -9,10 +9,12 @@ using System.Text;
 internal record WireDeck(int[] MainExtra, int[] Side);
 internal record WireStart(WireDeck? Player, WireDeck? Rival, string RivalName, int Hand, string Error, WireGroup? Group = null);
 internal record WireEvent(string Kind, WireStart? Start = null, string Message = "");
+internal record HostLobbySignal(string Kind,int ClientPort,DateTime Utc);
 internal sealed class LocalDuelMonitor : IDisposable {
     readonly CancellationTokenSource stop = new();
     readonly Task worker;
     public readonly ConcurrentQueue<WireEvent> Events = new();
+    public readonly ConcurrentQueue<HostLobbySignal> HostSignals = new();
     public int Port {get;}
     readonly string guestHost;
     public LocalDuelMonitor(int port,string guestHost="") { Port=port; this.guestHost=guestHost; worker=Task.Run(Run); }
@@ -52,7 +54,7 @@ internal sealed class LocalDuelMonitor : IDisposable {
             if(Open(@"\Device\NPF_"+n.Id,filter))lan++;
         }
         if(guestHost!=""&&lan==0)throw new Exception("Nenhum adaptador IPv4 capturável (ZeroTier/LAN). Confira Npcap e a rede.");
-        var observer=new ProtocolObserver(Port,e=>Events.Enqueue(e),locals,guestHost,GroupTcp.IsWindBot);
+        var observer=new ProtocolObserver(Port,e=>Events.Enqueue(e),locals,guestHost,GroupTcp.IsWindBot,signal=>{HostSignals.Enqueue(signal);while(HostSignals.Count>64)HostSignals.TryDequeue(out _);});
         Events.Enqueue(new("ready",Message:guestHost==""?$"Monitor anfitrião • porta {Port} • {lan} adaptador(es) LAN.":$"Monitor convidado • {guestHost}:{Port} • {lan} adaptador(es)."));
         while(!stop.IsCancellationRequested){bool any=false;foreach(var h in handles){for(int i=0;i<64;i++){int rc=pcap_next_ex(h.Handle,out var hdr,out var data);if(rc==0)break;if(rc<0)throw new Exception(Err(h.Handle));any=true;
             int len=Marshal.ReadInt32(hdr,8);if(len<=0||len>65535)continue;var bytes=new byte[len];Marshal.Copy(data,bytes,0,len);observer.Packet(bytes,h.Link);}}
@@ -63,9 +65,9 @@ internal sealed class LocalDuelMonitor : IDisposable {
 internal sealed class ProtocolObserver {
     readonly int port; readonly Action<WireEvent> emit;
     readonly Dictionary<string,Peer> peers=new();
-    readonly HashSet<string> locals; readonly string guestHost; readonly Func<string,int,string,int,bool> isBot;
+    readonly HashSet<string> locals; readonly string guestHost; readonly Func<string,int,string,int,bool> isBot; readonly Action<HostLobbySignal>? hostSignal;
     Peer? active; DateTime groupDue; readonly List<WireEvent> deferred=new();
-    public ProtocolObserver(int port,Action<WireEvent> emit,HashSet<string>? locals=null,string guestHost="",Func<string,int,string,int,bool>? isBot=null){this.port=port;this.emit=emit;this.locals=locals??new(){"127.0.0.1","::1"};this.guestHost=guestHost;this.isBot=isBot??((_,_,_,_)=>false);}
+    public ProtocolObserver(int port,Action<WireEvent> emit,HashSet<string>? locals=null,string guestHost="",Func<string,int,string,int,bool>? isBot=null,Action<HostLobbySignal>? hostSignal=null){this.hostSignal=hostSignal;this.port=port;this.emit=emit;this.locals=locals??new(){"127.0.0.1","::1"};this.guestHost=guestHost;this.isBot=isBot??((_,_,_,_)=>false);}
     void SendActive(WireEvent e){if(groupDue!=DateTime.MinValue)deferred.Add(e);else emit(e);}
     public void Flush(bool force=false){if(groupDue==DateTime.MinValue||(!force&&DateTime.UtcNow<groupDue))return;groupDue=DateTime.MinValue;if(active!=null)EmitGroup(active);foreach(var e in deferred)emit(e);deferred.Clear();}
     sealed class Direction {
@@ -100,8 +102,24 @@ internal sealed class ProtocolObserver {
         if(!peers.TryGetValue(key,out var peer))return;
         var payload=b.AsSpan(tcp+hdr,end-tcp-hdr).ToArray();var direction=outgoing?peer.ToServer:peer.FromServer;
         direction.Feed(seq,syn,payload,f=>Frame(peer,outgoing,f));
-        if(fin&&!peer.Closed){peer.Closed=true;if(peer==active&&peer.Started){peer.Started=false;SendActive(new("closed"));Flush(true);}}
+        if(fin&&!peer.Closed)ClosePeer(peer);
         if(peers.Count>64)foreach(var k in peers.Where(x=>x.Value.Closed).Select(x=>x.Key).ToArray())peers.Remove(k);
+    }
+    bool IsLocalHost(Peer peer)=>guestHost==""&&peer.LocalClient&&peer.Create&&peer.Joined&&peer.Host&&
+        ((peer.Client=="127.0.0.1"&&peer.Server=="127.0.0.1")||(peer.Client=="::1"&&peer.Server=="::1"));
+    void HostSignal(Peer peer,string kind){if(IsLocalHost(peer))hostSignal?.Invoke(new(kind,peer.ClientPort,DateTime.UtcNow));}
+    void ClosePeer(Peer peer){
+        if(peer.Closed)return;peer.Closed=true;HostSignal(peer,"exit");
+        if(peer==active&&peer.Started){peer.Started=false;SendActive(new("closed"));Flush(true);}
+    }
+    internal static void HostExitSelfTest(){
+        var signals=new List<HostLobbySignal>();var events=new List<WireEvent>();
+        var o=new ProtocolObserver(7911,events.Add,hostSignal:signals.Add);
+        var host=new Peer{Client="127.0.0.1",Server="127.0.0.1",ClientPort=45123,LocalClient=true,Create=true,Joined=true,Host=true};
+        var bot=new Peer{Client="127.0.0.1",Server="127.0.0.1",ClientPort=45124,LocalClient=true,Joined=true};
+        o.ClosePeer(bot);if(signals.Count!=0)throw new Exception("Saída Host: bot não deve fechar o jogo.");
+        o.ClosePeer(host);o.ClosePeer(host);
+        if(signals.Count!=1||signals[0].Kind!="exit"||signals[0].ClientPort!=45123||events.Count!=0)throw new Exception("Saída Host: cancelamento sem recompensa.");
     }
     void Frame(Peer peer,bool outgoing,byte[] f){if(f.Length==0)return;
         if(outgoing){switch(f[0]){
@@ -124,7 +142,7 @@ internal sealed class ProtocolObserver {
                 bool guest=guestHost!="";
                 if((guest?(!peer.LocalClient||peer.Create||peer.Host):(!peer.Create||!peer.Host||!peer.LocalClient))||peer.Started)break;
                 Flush(true);if(active!=null&&active.Started&&active!=peer){active.Started=false;emit(new("closed"));}
-                active=peer;peer.Started=true;peer.LocalPlayer=-1;peer.StartUtc=DateTime.UtcNow;
+                active=peer;peer.Started=true;peer.LocalPlayer=-1;peer.StartUtc=DateTime.UtcNow;HostSignal(peer,"start");
                 if(!peer.Single||guest){groupDue=DateTime.UtcNow.AddMilliseconds(500);break;}
                 var rivals=peers.Values.Where(x=>x!=peer&&!x.Closed&&x.Joined&&x.Seat==1-peer.Seat&&!x.Host&&!x.ToServer.Failed&&!x.FromServer.Failed).ToArray();
                 string reason=!peer.Joined||peer.Seat<0||peer.Seat>1?"Sala 1x1 não identificada.":peer.ToServer.Failed||peer.FromServer.Failed?"Fluxo incompleto.":rivals.Length!=1?"Não foi possível identificar um único adversário.":peer.Deck==null||rivals[0].Deck==null||!peer.Ready||!rivals[0].Ready?"Deck enviado à sala não capturado.":"";

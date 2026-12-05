@@ -11,8 +11,11 @@ Mudanças aplicadas:
   1. Program.cs: encontra e abre o executável Linux "EDOPro" (sem .exe).
   2. LocalDuelMonitor.cs: sem Npcap, lê a captura .pcap feita pelo tcpdump (EDOCAMP_PCAP).
      GroupV09.cs (v0.9+): reconhece os WindBots do Linux pela lista EDOCAMP_WINDBOTS.
-  4. Quick Duel e Editar decks já integram o código comum; não precisam de patch no dashboard.
-  3. Campanha.csproj: inclui o SQLite (e_sqlite3) para substituir o winsqlite3.dll
+  3. Motor (Quick Duel / Editar decks, v0.1.5+): no Wine o Process.Start de um binário Linux
+     não devolve processo; o EDOPro-campanha nativo é iniciado pela "ponte" de
+     linux/campanha/LinuxHost.cs (Campanha.exe --linux-bridge), que espera o motor terminar.
+     Process.GetProcessesByName também passa a ver processos Linux (lista EDOCAMP_PROCS).
+  4. Campanha.csproj: inclui o SQLite (e_sqlite3) para substituir o winsqlite3.dll
      do Windows 10/11, que o Wine não tem (usado pela forja Legendary, v0.7+).
 
 Se algum trecho esperado não for encontrado (o código mudou demais), o script para
@@ -46,7 +49,7 @@ MONITOR_LINUX = r'''    // [linux] Sem Npcap (Wine): o 2_ABRIR_CAMPANHA.sh roda 
         if(magic!=0xa1b2c3d4&&magic!=0xa1b23c4d)throw new Exception("Arquivo de captura inválido.");
         int link=(int)BinaryPrimitives.ReadUInt32LittleEndian(head.AsSpan(20));
         if(link!=0&&link!=1&&link!=108&&link!=113&&link!=276)throw new Exception("Formato de captura não suportado: "+link);
-        var observer=new ProtocolObserver(Port,e=>Events.Enqueue(e),locals,guestHost,GroupTcp.IsWindBot);
+        var observer=new ProtocolObserver(Port,e=>Events.Enqueue(e),locals,guestHost,GroupTcp.IsWindBot,signal=>{HostSignals.Enqueue(signal);while(HostSignals.Count>64)HostSignals.TryDequeue(out _);});
         Events.Enqueue(new("ready",Message:guestHost==""?$"Monitor anfitrião (tcpdump) • porta {Port} • {lan} endereço(s) LAN.":$"Monitor convidado (tcpdump) • {guestHost}:{Port} • {lan} endereço(s) LAN."));
         var rec=new byte[16];
         while(!stop.IsCancellationRequested){
@@ -102,6 +105,14 @@ PATCHES = [
      "    internal static bool IsWindBot(string client,int clientPort,string server,int serverPort){\n",
      WINDBOT_LINUX,
      "reconhecer WindBots rodando no Linux (duelos em grupo)"),
+    ("Program.cs",
+     "[STAThread] static void Main(string[] args) {",
+     "[STAThread] static void Main(string[] args) {if(LinuxHost.RunBridge(args))return; /* [linux] ponte do motor */",
+     "ponte para o motor Linux (--linux-bridge)"),
+    ("MotorEdoPro.cs",
+     "var psi = new ProcessStartInfo(exe) { WorkingDirectory = state.Edo, UseShellExecute = false };",
+     "var psi = LinuxHost.Start(exe, state.Edo); /* [linux] motor nativo pela ponte */",
+     "iniciar o EDOPro-campanha Linux pela ponte"),
     ("Campanha.csproj",
      "</Project>",
      SQLITE_REF,
@@ -137,6 +148,22 @@ def main() -> int:
             continue
         path.write_text(texto.replace(original, adaptado), encoding="utf-8")
         print(f"  ok  {arquivo}: {descricao}")
+
+    # Process.GetProcessesByName não vê processos Linux no Wine: troca em todos os arquivos.
+    trocas = 0
+    for cs in dst.glob("*.cs"):
+        texto = cs.read_text(encoding="utf-8-sig")
+        novo = texto.replace("System.Diagnostics.Process.GetProcessesByName(", "LinuxHost.ByName(")
+        novo = novo.replace("Process.GetProcessesByName(", "LinuxHost.ByName(")
+        if novo != texto:
+            trocas += texto.count("GetProcessesByName(")
+            cs.write_text(novo, encoding="utf-8")
+    print(f"  ok  {trocas} verificações de processo também veem processos Linux")
+
+    extras = Path(__file__).resolve().parent / "campanha"
+    for cs in sorted(extras.glob("*.cs")):
+        shutil.copy2(cs, dst / cs.name)
+        print(f"  ok  {cs.name} (só Linux)")
 
     if falhas:
         print("ERRO: o código da Campanha mudou e estas adaptações precisam ser revistas:")
